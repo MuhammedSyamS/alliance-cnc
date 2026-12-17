@@ -131,8 +131,8 @@ export default function ContactPage({ onBackToHome }) {
                     <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
                       OFFICIAL INQUIRY DESK
                     </span>
-                    <a href="mailto:info@alliancecnc.in" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
-                      info@alliancecnc.in
+                    <a href="mailto:alliancecncworks@gmail.com" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
+                      alliancecncworks@gmail.com
                     </a>
                     <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send CAD DXF / DWG / PDF files</span>
                   </div>

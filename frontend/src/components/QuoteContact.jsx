@@ -54,8 +54,8 @@ export default function QuoteContact({ onNavigateToContact }) {
                   <i className="fa-solid fa-envelope"></i>
                 </div>
                 <div className="channel-text">
-                  <a href="mailto:info@alliancecncwork.com" className="channel-primary-val">
-                    info@alliancecncwork.com
+                  <a href="mailto:alliancecncworks@gmail.com" className="channel-primary-val">
+                    alliancecncworks@gmail.com
                   </a>
                   <span className="channel-secondary-note">We reply within 24 hours</span>
                 </div>

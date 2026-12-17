@@ -118,7 +118,7 @@ export default function Leadership() {
                   <i className="fa-solid fa-envelope text-crimson"></i>
                   <div>
                     <span className="contact-label">Direct Design Desk</span>
-                    <a href="mailto:info@alliancecnc.in" className="contact-val">info@alliancecnc.in</a>
+                    <a href="mailto:alliancecncworks@gmail.com" className="contact-val">alliancecncworks@gmail.com</a>
                   </div>
                 </div>
               </div>
