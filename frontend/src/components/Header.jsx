@@ -13,11 +13,14 @@ export default function Header({
   useEffect(() => {
     if (currentPage !== 'home') {
       setActiveSection(currentPage);
+      setScrolled(true);
       return;
     }
 
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const heroEl = document.getElementById('hero');
+      const halfHero = heroEl ? heroEl.offsetHeight * 0.5 : window.innerHeight * 0.5;
+      setScrolled(window.scrollY >= halfHero);
 
       // ScrollSpy to highlight active nav link on Home page
       const sections = ['hero', 'testimonials', 'about-precision', 'services-overview', 'our-work', 'contact'];
@@ -32,8 +35,13 @@ export default function Header({
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [currentPage]);
 
   useEffect(() => {
@@ -79,9 +87,11 @@ export default function Header({
     onNavigate('contact');
   };
 
+  const isTransparent = currentPage === 'home' && !scrolled && !mobileOpen;
+
   return (
     <>
-      <header className={`craft-header ${scrolled ? 'scrolled' : ''} ${mobileOpen ? 'mobile-menu-open' : ''}`} id="header">
+      <header className={`craft-header ${isTransparent ? 'hero-transparent' : 'scrolled'} ${mobileOpen ? 'mobile-menu-open' : ''}`} id="header">
         <div className="container craft-header-container">
           
           {/* Brand Logo: Logo on top, ALLIANCE directly underneath */}

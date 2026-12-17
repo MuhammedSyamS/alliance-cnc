@@ -1,8 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
 
+const MOBILE_VIDEO_QUERY = '(max-width: 768px) and (orientation: portrait), (max-width: 520px)';
+const LANDSCAPE_VIDEO_SRC = '/assets/video/Alliance-video.mp4';
+const MOBILE_VIDEO_SRC = '/assets/video/Alliance-video-mobile%20phone.mp4';
+
 export default function Hero({ onNavigate }) {
   const [isScrolledDown, setIsScrolledDown] = useState(false);
+  const [isMobileVideo, setIsMobileVideo] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia(MOBILE_VIDEO_QUERY).matches;
+  });
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+
+    const mql = window.matchMedia(MOBILE_VIDEO_QUERY);
+    const updateVideoSource = (e) => {
+      setIsMobileVideo(e.matches);
+    };
+
+    setIsMobileVideo(mql.matches);
+    if (mql.addEventListener) {
+      mql.addEventListener('change', updateVideoSource);
+      return () => mql.removeEventListener('change', updateVideoSource);
+    }
+    mql.addListener(updateVideoSource);
+    return () => mql.removeListener(updateVideoSource);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,13 +48,15 @@ export default function Hero({ onNavigate }) {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    // Run once on initial render
+    // Run once on initial render and whenever video source swaps
     handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [isMobileVideo]);
+
+  const videoSrc = isMobileVideo ? MOBILE_VIDEO_SRC : LANDSCAPE_VIDEO_SRC;
 
   const baselineSpecs = [
     { tag: 'PRIORITY CAPABILITY', detail: 'CNC Cutting (Primary Priority)' },
@@ -43,16 +70,17 @@ export default function Hero({ onNavigate }) {
       {/* Cinematic Machine & Craft Video Backdrop (Shown ONLY on 1st screen, fades & pauses when scrolled down) */}
       <div className={`minimal-hero-bg ${isScrolledDown ? 'is-scrolled-hidden' : ''}`}>
         <video
+          key={videoSrc}
           ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
           poster="/images/craft/hero_laser_sparks.jpg"
           className="minimal-hero-video"
         >
-          <source src="/assets/video/hero_cnc_cutting.mp4" type="video/mp4" />
-          <source src="/assets/video/cnc%20video.mp4" type="video/mp4" />
+          <source src={videoSrc} type="video/mp4" />
         </video>
       </div>
 

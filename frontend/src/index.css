@@ -3521,19 +3521,25 @@ a, button, [role="button"], input[type="submit"], select {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: #151815;
+  background: #000000;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   filter: none !important;
   border-bottom: 1px solid rgba(207, 227, 200, 0.12);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.35s ease, height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
   height: 74px;
   display: flex;
   align-items: center;
 }
 
+.craft-header.hero-transparent {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
 .craft-header.scrolled {
-  background: #111311;
+  background: #000000;
   height: 68px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   border-bottom-color: rgba(207, 227, 200, 0.2);
@@ -3543,7 +3549,7 @@ a, button, [role="button"], input[type="submit"], select {
 }
 
 .craft-header.mobile-menu-open {
-  background: #141614 !important;
+  background: #000000 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   filter: none !important;
@@ -3892,7 +3898,7 @@ a, button, [role="button"], input[type="submit"], select {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center center;
   opacity: 0.78;
   filter: brightness(0.88) contrast(1.05);
 }
@@ -6093,9 +6099,8 @@ a, button, [role="button"], input[type="submit"], select {
   }
 
   .minimal-hero-video {
-    object-position: 88% center;
-    transform: scale(1.06) translateX(4%);
-    transform-origin: center right;
+    object-position: center center;
+    transform: none;
   }
 
   .minimal-hero-body {
@@ -6419,9 +6424,8 @@ a, button, [role="button"], input[type="submit"], select {
 /* Mobile Portrait & Small Mobiles (<= 520px) */
 @media (max-width: 520px) {
   .minimal-hero-video {
-    object-position: 92% center;
-    transform: scale(1.1) translateX(6%);
-    transform-origin: center right;
+    object-position: center center;
+    transform: none;
   }
 
   .minimal-hero-cta-group {
@@ -6633,9 +6637,8 @@ a, button, [role="button"], input[type="submit"], select {
 /* Ultra-Compact & Foldable Screens (<= 380px, e.g. 320px) */
 @media (max-width: 380px) {
   .minimal-hero-video {
-    object-position: 95% center;
-    transform: scale(1.15) translateX(8%);
-    transform-origin: center right;
+    object-position: center center;
+    transform: none;
   }
 
   .container {
