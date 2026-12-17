@@ -33,7 +33,6 @@ export default function CncEdge({ onOpenMaterialDetails }) {
           <div className="crafted-text-col">
             <div className="section-subtitle-red">
               <span>WHY CHOOSE ALLIANCE?</span>
-              <div className="subtitle-line-red"></div>
             </div>
             <h2 className="crafted-main-title">
               Crafted for<br /><span className="text-crimson">Perfection</span>

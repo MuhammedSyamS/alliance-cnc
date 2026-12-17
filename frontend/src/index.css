@@ -3483,7 +3483,7 @@ a, button, [role="button"], input[type="submit"], select {
   transform: translateX(3px);
 }
 
-/* Subtitles with Architectural Line */
+/* Section Subtitles */
 .section-subtitle-red {
   display: inline-flex;
   align-items: center;
@@ -3501,20 +3501,6 @@ a, button, [role="button"], input[type="submit"], select {
 .contact-great-section .section-subtitle-red,
 .numbered-services-banner .section-subtitle-red {
   color: #cfe3c8;
-}
-
-.subtitle-line-red {
-  width: 28px;
-  height: 2px;
-  background: #353834;
-  border-radius: 2px;
-}
-
-.precision-hero .subtitle-line-red,
-.crafted-perfection-section .subtitle-line-red,
-.contact-great-section .subtitle-line-red,
-.numbered-services-banner .subtitle-line-red {
-  background: #cfe3c8;
 }
 
 .text-crimson-gradient {

@@ -47,7 +47,6 @@ export default function ServicesListNumbered({ onSelectService }) {
         <div className="container banner-text-container">
           <div className="section-subtitle-red">
             <span>SERVICES</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h2 className="banner-title">Our Services</h2>
           <p className="banner-desc">

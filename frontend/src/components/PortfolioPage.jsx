@@ -111,7 +111,6 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
         <div className="container">
           <div className="section-subtitle-red">
             <span>CNC MACHINING, LASER CUTTING & SPATIAL HANDOVERS</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h1 className="testimonials-hero-title">
             Precision CNC Works & <span className="text-crimson">Engineered Spaces</span>
@@ -183,7 +182,6 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
                 <div style={{ marginBottom: '2.5rem' }}>
                   <div className="section-subtitle-red">
                     <span>FLAGSHIP COMMERCIAL HANDOVERS</span>
-                    <div className="subtitle-line-red"></div>
                   </div>
                   <h2 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1d1f1d' }}>
                     Turnkey Architectural Projects
@@ -262,7 +260,6 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
                 <div style={{ marginBottom: '2.5rem' }}>
                   <div className="section-subtitle-red">
                     <span>INTERACTIVE TRANSFORMATION DOSSIER</span>
-                    <div className="subtitle-line-red"></div>
                   </div>
                   <h2 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1d1f1d' }}>
                     Raw Site to Turnkey Realization

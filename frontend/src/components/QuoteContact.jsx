@@ -24,7 +24,6 @@ export default function QuoteContact({ onNavigateToContact }) {
           <div className="contact-info-col">
             <div className="section-subtitle-red">
               <span>CNC MACHINING & PROJECT INQUIRIES</span>
-              <div className="subtitle-line-red"></div>
             </div>
             
             <h2 className="contact-main-heading">

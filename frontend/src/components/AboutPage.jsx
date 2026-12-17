@@ -99,7 +99,6 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
         <div className="container">
           <div className="section-subtitle-red">
             <span>ABOUT ALLIANCE CNC & LASER SOLUTIONS</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h1 className="testimonials-hero-title">
             Industrial CNC Machining & <span className="text-crimson">Architectural Fabrication</span>
@@ -137,7 +136,6 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             <div>
               <div className="section-subtitle-red">
                 <span>OUR MANUFACTURING PHILOSOPHY</span>
-                <div className="subtitle-line-red"></div>
               </div>
               <h2 className="heading-md" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)', fontWeight: 800, margin: '0.75rem 0 1.5rem', lineHeight: 1.2 }}>
                 High-Tolerance CNC & Laser Machining Powerhouse in Kerala
@@ -201,7 +199,6 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
             <div className="section-subtitle-red" style={{ justifyContent: 'center' }}>
               <span>IN-HOUSE INFRASTRUCTURE</span>
-              <div className="subtitle-line-red"></div>
             </div>
             <h2 className="heading-md" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.8rem)', fontWeight: 800, margin: '0.5rem 0 1rem' }}>
               Industrial Machinery & Machining Capabilities
@@ -260,7 +257,6 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
             <div className="section-subtitle-red" style={{ justifyContent: 'center' }}>
               <span>FACTORY WORKFLOW</span>
-              <div className="subtitle-line-red"></div>
             </div>
             <h2 className="heading-md" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.8rem)', fontWeight: 800, margin: '0.5rem 0 1rem' }}>
               From Digital Concept to On-Site Reality

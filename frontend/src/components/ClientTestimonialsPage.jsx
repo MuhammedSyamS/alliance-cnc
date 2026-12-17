@@ -42,7 +42,6 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
         <div className="container">
           <div className="section-subtitle-red">
             <span>CLIENT REPUTATION & CASE STUDIES</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h1 className="testimonials-hero-title">
             The Brands Behind <span className="text-crimson">Our Craft</span>
@@ -232,7 +231,6 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
           <div className="cta-banner-content">
             <div className="section-subtitle-red">
               <span>WORK WITH ALLIANCE</span>
-              <div className="subtitle-line-red"></div>
             </div>
             <h2 className="cta-banner-heading">
               Ready to Build Your Next <span className="text-crimson">Flagship Space</span>?

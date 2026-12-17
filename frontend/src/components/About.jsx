@@ -33,7 +33,6 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
           <div className="about-title-block">
             <div className="section-subtitle-red">
               <span>PRECISION CNC & INDUSTRIAL FABRICATION</span>
-              <div className="subtitle-line-red"></div>
             </div>
             <h2 className="about-main-heading">
               Industrial CNC Cutting & <span className="text-crimson">Precision Fabrication</span>

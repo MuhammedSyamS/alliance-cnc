@@ -40,7 +40,6 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
           <div className="services-header-text">
             <div className="section-subtitle-red">
               <span>ADVANCED CNC & FABRICATION CAPABILITIES</span>
-              <div className="subtitle-line-red"></div>
             </div>
             <h2 className="services-main-heading">
               Heavy-Duty CNC Machining & <br /><span className="text-crimson">Custom Fabrication</span>

@@ -14,7 +14,6 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
         <div className="client-marquee-header">
           <div className="section-subtitle-red">
             <span>CLIENTS & TESTIMONIALS</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h2 className="client-marquee-title">
             Trusted by <span className="text-crimson">Industry Leaders</span> & Global Brands

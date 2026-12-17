@@ -30,7 +30,6 @@ export default function MaterialsTicker() {
         <div className="materials-section-header">
           <div className="section-subtitle-red">
             <span>MATERIALS & CAPABILITIES</span>
-            <div className="subtitle-line-red"></div>
           </div>
           
           <div className="materials-title-row">

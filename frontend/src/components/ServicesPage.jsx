@@ -134,7 +134,6 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact, onSele
         <div className="container">
           <div className="section-subtitle-red">
             <span>COMPREHENSIVE CNC & FABRICATION SERVICES</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h1 className="testimonials-hero-title">
             Industrial CNC Machining & <span className="text-crimson">Custom Fabrication</span>

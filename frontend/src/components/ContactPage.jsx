@@ -39,7 +39,6 @@ export default function ContactPage({ onBackToHome }) {
         <div className="container">
           <div className="section-subtitle-red">
             <span>DIRECT CNC MACHINING & DESIGN INQUIRIES</span>
-            <div className="subtitle-line-red"></div>
           </div>
           <h1 className="testimonials-hero-title">
             Request CNC Machining & <span className="text-crimson">Custom Design Estimates</span>
@@ -80,7 +79,6 @@ export default function ContactPage({ onBackToHome }) {
             <div>
               <div className="section-subtitle-red">
                 <span>DIRECT COMMUNICATION</span>
-                <div className="subtitle-line-red"></div>
               </div>
               <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 800, color: '#1d1f1d', margin: '0.75rem 0 1.25rem' }}>
                 Factory Desk & Workshop Location
