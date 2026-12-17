@@ -4108,9 +4108,10 @@ a, button, [role="button"], input[type="submit"], select {
 
 .trust-pillar-card {
   display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 1.4rem 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.5rem 1.35rem;
   background: #f7faf5;
   border: 1px solid #dbe5d8;
   border-radius: 14px;
@@ -4124,30 +4125,11 @@ a, button, [role="button"], input[type="submit"], select {
   border-color: #cfe3c8;
 }
 
-.pillar-icon-box {
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  background: rgba(207, 227, 200, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1d1f1d;
-  font-size: 1.25rem;
-  flex-shrink: 0;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.trust-pillar-card:hover .pillar-icon-box {
-  background: var(--craft-red);
-  color: #1d1f1d;
-}
-
 .pillar-title {
   font-size: 1rem;
   font-weight: 700;
   color: #1d1f1d;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.35rem;
   font-family: var(--font-heading);
 }
 
