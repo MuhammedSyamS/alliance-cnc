@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-const MOBILE_VIDEO_QUERY = '(max-width: 768px) and (orientation: portrait), (max-width: 520px)';
-const LANDSCAPE_VIDEO_SRC = '/assets/video/Alliance-video.mp4';
-const MOBILE_VIDEO_SRC = '/assets/video/Alliance-video-mobile.mp4';
+const MOBILE_VIDEO_QUERY = '(max-width: 1024px) and (orientation: portrait), (max-width: 520px)';
+const LANDSCAPE_VIDEO_SRC = '/assets/video/Alliance-video.mp4?v=2';
+const MOBILE_VIDEO_SRC = '/assets/video/Alliance-video-mobile.mp4?v=2';
 
 export default function Hero({ onNavigate }) {
   const [isScrolledDown, setIsScrolledDown] = useState(false);
