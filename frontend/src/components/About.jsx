@@ -3,22 +3,18 @@ import React from 'react';
 export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
   const values = [
     {
-      icon: 'fa-gem',
       title: 'Quality',
       desc: 'We never compromise on material integrity or laser edge precision'
     },
     {
-      icon: 'fa-lightbulb',
       title: 'Innovation',
       desc: 'Leveraging modern 3D CAD modeling and multi-axis CNC technology'
     },
     {
-      icon: 'fa-bullseye',
       title: 'Customer Focus',
       desc: 'Collaborating closely from concept sketch to on-site delivery'
     },
     {
-      icon: 'fa-leaf',
       title: 'Sustainability',
       desc: 'Optimized sheet nesting algorithms reducing material waste'
     }
@@ -79,9 +75,6 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
               <div className="values-list">
                 {values.map((v, i) => (
                   <div key={i} className="value-item-row">
-                    <div className="value-icon-box">
-                      <i className={`fa-solid ${v.icon}`}></i>
-                    </div>
                     <div className="value-item-text">
                       <h4 className="value-item-title">{v.title}</h4>
                       <p className="value-item-desc">{v.desc}</p>
