@@ -147,7 +147,7 @@ export default function QuoteContact({ onNavigateToContact }) {
                     <input 
                       id="craft-name"
                       type="text" 
-                      placeholder="e.g. Rahul Sharma" 
+                      placeholder="Enter your name" 
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -160,7 +160,7 @@ export default function QuoteContact({ onNavigateToContact }) {
                     <input 
                       id="craft-email"
                       type="email" 
-                      placeholder="e.g. rahul@example.com" 
+                      placeholder="mail@gmail.com" 
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -173,7 +173,7 @@ export default function QuoteContact({ onNavigateToContact }) {
                     <input 
                       id="craft-phone"
                       type="tel" 
-                      placeholder="e.g. +91 88917 90094" 
+                      placeholder="+91 00000 00000" 
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="craft-input"

@@ -226,7 +226,7 @@ export default function ContactPage({ onBackToHome }) {
                     <input 
                       type="text" 
                       required 
-                      placeholder="e.g. Rahul Menon / Studio Arch" 
+                      placeholder="Enter your name" 
                       className="craft-input"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -239,7 +239,7 @@ export default function ContactPage({ onBackToHome }) {
                       <input 
                         type="email" 
                         required 
-                        placeholder="you@company.com" 
+                        placeholder="mail@gmail.com" 
                         className="craft-input"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -251,7 +251,7 @@ export default function ContactPage({ onBackToHome }) {
                       <input 
                         type="tel" 
                         required 
-                        placeholder="+91 98765 43210" 
+                        placeholder="+91 00000 00000" 
                         className="craft-input"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
