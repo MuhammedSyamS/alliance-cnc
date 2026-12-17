@@ -17,7 +17,7 @@ const FLAGSHIP_PROJECTS = [
       'Terrazzo Cash-Wrap Counter with Embedded Brand Detailing',
       'Integrated Minimalist Matte Black Garment Display Rails'
     ],
-    fullImg: '/images/Works Done/20241019_100035.jpg',
+    fullImg: '/images/Works Done/20211103_095608.jpg',
     badge: 'FRENCH LUXURY BOUTIQUE'
   },
   {
@@ -53,7 +53,7 @@ const FLAGSHIP_PROJECTS = [
       'Modular Low-Profile Children Apparel Racks & Plinths',
       'High-Gloss Polished Marble Floor Transition Framing'
     ],
-    fullImg: '/images/Works Done/2.jpg',
+    fullImg: '/images/Works Done/Adidas Kids.jpg',
     badge: 'LANDMARK FLAGSHIP'
   },
   {
@@ -71,7 +71,7 @@ const FLAGSHIP_PROJECTS = [
       'Wire-Mesh Industrial Column Encapsulation & Fixtures',
       'Over 9,000 Sq. Ft. Commercial Footfall Optimization'
     ],
-    fullImg: '/images/Works Done/20220708_103450.jpg',
+    fullImg: '/images/Works Done/olymbia Sports.jpg',
     badge: 'MEGA RETAIL FITOUT'
   },
   {
@@ -89,7 +89,7 @@ const FLAGSHIP_PROJECTS = [
       'High-Gloss Architectural Enamel Millwork Finish',
       'Full Turnkey Execution from Spatial Layout to Handover'
     ],
-    fullImg: '/images/Works Done/505903424_122161491644495646_8352406097242840218_n.jpg',
+    fullImg: '/images/Works Done/Cosmetica.jpg',
     badge: 'PRESTIGE COSMETICS'
   },
   {
@@ -107,7 +107,7 @@ const FLAGSHIP_PROJECTS = [
       'Specialized Anti-Microbial Heavy Impact Rubber Flooring',
       'Integrated HVAC Exhaust Plenum Concealment'
     ],
-    fullImg: '/images/Works Done/10.JPG',
+    fullImg: '/images/Works Done/Olymbia Health  Center.JPG',
     badge: 'COMMERCIAL FITNESS'
   },
   {
@@ -143,7 +143,7 @@ const FLAGSHIP_PROJECTS = [
       'Custom Track Lighting Distribution & Open Ceiling Design',
       'Turnkey Delivery with Zero Operational Disruption'
     ],
-    fullImg: '/images/Works Done/2022_07_09_18_40_IMG_0759.JPG',
+    fullImg: '/images/Works Done/Reebok 2.JPG',
     badge: 'MULTI-BRAND FLAGSHIP'
   }
 ];

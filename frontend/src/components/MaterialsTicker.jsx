@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function MaterialsTicker() {
+export default function MaterialsTicker({ onNavigateToContact }) {
   const cuttingAndEngraving = [
     { name: 'Wood', icon: 'fa-tree' },
     { name: 'Acrylic', icon: 'fa-square' },
@@ -117,10 +117,17 @@ export default function MaterialsTicker() {
               Direct factory engineering in Nedumangad, Trivandrum. Fast CAD reviews & itemized estimates.
             </p>
           </div>
-          <a href="#contact" className="btn btn-pill-sage">
-            <span>Request CNC Quote</span>
-            <span className="arrow-icon">➔</span>
-          </a>
+          {onNavigateToContact ? (
+            <button type="button" onClick={onNavigateToContact} className="btn btn-pill-sage">
+              <span>Request CNC Quote</span>
+              <span className="arrow-icon" aria-hidden="true">➔</span>
+            </button>
+          ) : (
+            <a href="#contact" className="btn btn-pill-sage">
+              <span>Request CNC Quote</span>
+              <span className="arrow-icon" aria-hidden="true">➔</span>
+            </a>
+          )}
         </div>
 
       </div>

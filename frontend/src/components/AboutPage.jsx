@@ -1,48 +1,57 @@
 import React from 'react';
+import AutoCarousel from './AutoCarousel';
 
 export default function AboutPage({ onBackToHome, onNavigateToContact }) {
   const machinerySpecs = [
     {
+      id: 'cnc-router-5axis',
       title: '5-Axis Multi-Head Industrial CNC Router',
-      category: 'Wood, WPC, Acrylic & Solid Surface',
+      category: 'CNC Cutting Priority • Wood, Acrylic, ACP, MDF, WPC',
+      img: '/assets/images/cnc_machinery.jpg',
       specs: [
         'High-torque 24,000 RPM liquid-cooled ceramic spindle',
         '2500mm × 1300mm vacuum hold-down bed',
-        'Multi-axis simultaneous 3D contouring & relief milling',
+        'Multi-axis simultaneous 3D contouring & sheet nesting',
         'Automated 12-tool carousel for complex spatial cuts'
       ],
-      desc: 'Engineered for rapid 3D relief carving, deep architectural fluting, parametric timber lattices, and high-tolerance solid surface Corian routing.'
+      desc: 'Engineered for high-speed CNC cutting, 3D relief carving, deep architectural fluting, and precision sizing across Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Foam board, and Forex sheet.'
     },
     {
-      title: 'High-Power Fiber Laser Metal Slicing System',
-      category: 'Brass, Stainless Steel & Aluminum',
+      id: 'fiber-laser-metal',
+      title: 'High-Power Fiber Laser Metal Cutting System',
+      category: 'Stainless Steel • GI Sheet • Metal',
+      img: '/images/craft/hero_laser_sparks.jpg',
       specs: [
-        'Ultra-narrow beam kerf with mirror-polished edge cut',
-        'Up to 12mm thickness in Brass, SS304/316 and Mild Steel',
+        'Ultra-narrow beam kerf with burr-free polished edge cut',
+        'Precision slicing in Stainless Steel, GI sheet, Brass & Metal',
         'High-pressure nitrogen assist gas for zero-oxide cut faces',
         'Computer-guided optical registration for intricate jali'
       ],
-      desc: 'Delivers laser-clean cuts for luxury entrance doors, decorative brass inlays, metal partition screens, and architectural facade panels.'
+      desc: 'Delivers laser-clean cuts for luxury entrance doors, custom metal signage, GI sheet fabrication, and architectural facade panels.'
     },
     {
-      title: 'Large-Format Industrial UV Flatbed Printer',
-      category: 'Direct Architectural Surface Printing',
+      id: 'precision-engraving',
+      title: 'Precision Surface Engraving Systems',
+      category: 'Mirror & Glass (Engraving Only, No Cutting)',
+      img: '/images/craft/laser_metal_ornate.jpg',
       specs: [
-        'Direct printing on wood, glass, acrylic, metal and ACP',
-        'Multi-layer white + color + clear gloss varnish embossing',
-        'UV-cured scratch-resistant and weatherproof inks',
-        'Micro-droplet resolution up to 1440 DPI'
+        'Surface engraving only on Mirror and Glass (no glass cutting)',
+        'Deep surface engraving on Wood, Acrylic, and Metals',
+        'Optical positioning for crisp monograms & architectural branding',
+        'Permanent, scratch-resistant frosted etching finish'
       ],
-      desc: 'Enables architectural signage, textured wood grain printing, branded retail panels, and backlit displays with vibrant color longevity.'
+      desc: 'Produces intricate custom engraving, luxury mirror motifs, and frosted glass surface etching (strictly engraving only on glass and mirror).'
     },
     {
-      title: 'Dust-Free Climate Polish & PU Coating Studio',
-      category: 'Monsoon Resilient Finish',
+      id: 'finishing-joinery',
+      title: 'Dust-Free Climate Polish & Joinery Studio',
+      category: 'Turnkey Architectural Finish',
+      img: '/images/craft/workshop_craftsmen.jpg',
       specs: [
         'Temperature and humidity controlled spray booth',
         'Marine-grade polyurethane (PU) matte and high-gloss coats',
         '100% waterproof seal against coastal Kerala moisture',
-        'Automated infrared curing lamps for scratch resistance'
+        'Full trial assembly before on-site project handover'
       ],
       desc: 'Guarantees that all interior and exterior timber installations resist Kerala monsoon dampness, termite intrusion, and tropical temperature shifts.'
     }
@@ -208,46 +217,41 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             </p>
           </div>
 
-          <div className="about-machinery-grid">
-            {machinerySpecs.map((m, idx) => (
-              <div 
-                key={idx} 
-                style={{ 
-                  background: '#FFFFFF', 
-                  borderRadius: '16px', 
-                  padding: '2rem', 
-                  border: '1px solid #dbe5d8',
-                  boxShadow: '0 6px 20px rgba(29,31,29,0.04)',
-                  display: 'flex',
-                  flexDirection: 'column'
-                }}
-              >
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.12em', color: '#60685f', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                  {m.category}
-                </span>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '1rem', lineHeight: 1.3 }}>
-                  {m.title}
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: '#353834', lineHeight: 1.6, marginBottom: '1.5rem', flexGrow: 1 }}>
-                  {m.desc}
-                </p>
-                
-                <div style={{ background: '#f7faf5', borderRadius: '10px', padding: '1rem 1.15rem', border: '1px solid #e3ede0' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#1d1f1d', display: 'block', marginBottom: '0.5rem' }}>
-                    KEY SPECIFICATIONS:
-                  </span>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                    {m.specs.map((spec, sIdx) => (
-                      <li key={sIdx} style={{ fontSize: '0.82rem', color: '#353834', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-                        <span style={{ color: '#258b29', fontWeight: 800 }}>✓</span>
-                        <span>{spec}</span>
-                      </li>
-                    ))}
-                  </ul>
+          <AutoCarousel
+            items={machinerySpecs}
+            speed={30}
+            ariaLabel="Industrial CNC and Laser Machinery Fleet"
+            itemClassName="carousel-slide-machinery"
+            renderItem={(m) => (
+              <article className="machinery-carousel-card carousel-card-fill">
+                <div className="machinery-card-media">
+                  <img
+                    src={m.img}
+                    alt={m.title}
+                    loading="lazy"
+                    draggable="false"
+                    className="machinery-card-img"
+                  />
+                  <span className="machinery-cat-pill">{m.category}</span>
                 </div>
-              </div>
-            ))}
-          </div>
+                <div className="machinery-card-body">
+                  <h3 className="machinery-card-title">{m.title}</h3>
+                  <p className="machinery-card-desc">{m.desc}</p>
+                  <div className="machinery-specs-box">
+                    <span className="machinery-specs-heading">KEY SPECIFICATIONS</span>
+                    <ul className="machinery-specs-list">
+                      {m.specs.map((spec, sIdx) => (
+                        <li key={sIdx}>
+                          <span className="spec-check" aria-hidden="true">✓</span>
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            )}
+          />
         </div>
       </section>
 

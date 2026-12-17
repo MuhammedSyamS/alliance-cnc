@@ -1,4 +1,5 @@
 import React from 'react';
+import AutoCarousel from './AutoCarousel';
 
 export default function ServicesGrid({ onSelectService, onNavigateToServices }) {
   const services = [
@@ -27,54 +28,70 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
       id: 'custom-projects',
       title: 'Interior & Facade Design',
       desc: 'Complete architectural interior fit-outs, bespoke commercial joinery, parametric ceilings, and exterior facades.',
-      img: '/images/craft/laser_tumbler_mug.jpg',
+      img: '/assets/images/architectural_facade.jpg',
       tag: 'INTERIOR • FACADE • JOINERY'
     }
   ];
 
+  const handleCardActivate = (id) => {
+    if (onSelectService) onSelectService(id);
+  };
+
   return (
     <section className="services-overview-section" id="services-overview">
       <div className="container">
-        
         <div className="services-overview-header">
           <div className="services-header-text">
             <div className="section-subtitle-red">
-              <span>ADVANCED CNC & FABRICATION CAPABILITIES</span>
+              <span>ADVANCED CNC &amp; FABRICATION CAPABILITIES</span>
             </div>
             <h2 className="services-main-heading">
-              Heavy-Duty CNC Machining & <br /><span className="text-crimson">Custom Fabrication</span>
+              Heavy-Duty CNC Machining &amp; <br />
+              <span className="text-crimson">Custom Fabrication</span>
             </h2>
             <p className="services-main-desc">
-              From 5-axis CNC routing and high-power fiber laser cutting to direct UV printing and turnkey interior fit-outs, we deliver factory-direct precision for architects, builders, and commercial brands.
+              From multi-axis CNC routing and high-power fiber laser cutting to precision surface engraving and turnkey interior fit-outs, we deliver factory-direct precision for architects, builders, and commercial brands.
             </p>
           </div>
 
           <div className="services-header-action">
             {onNavigateToServices ? (
               <button type="button" className="btn-inline-explore" onClick={onNavigateToServices}>
-                Explore All Services <span className="arrow-icon">➔</span>
+                Explore All Services <span className="arrow-icon" aria-hidden="true">➔</span>
               </button>
             ) : (
               <a href="#services-deepdive" className="btn-inline-explore">
-                Explore All Services <span className="arrow-icon">➔</span>
+                Explore All Services <span className="arrow-icon" aria-hidden="true">➔</span>
               </a>
             )}
           </div>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="services-cards-grid">
-          {services.map((item) => (
-            <div 
-              key={item.id} 
-              className="service-feature-card"
-              onClick={() => onSelectService && onSelectService(item.id)}
+        {/* Horizontal Auto-Scrolling Services Carousel */}
+        <AutoCarousel
+          items={services}
+          speed={32}
+          ariaLabel="Core CNC Machining and Fabrication Services"
+          itemClassName="carousel-slide-service"
+          renderItem={(item) => (
+            <article
+              className="service-feature-card carousel-card-fill"
+              onClick={() => handleCardActivate(item.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleCardActivate(item.id);
+                }
+              }}
             >
               <div className="service-card-img-wrapper">
-                <img 
-                  src={item.img} 
-                  alt={item.title} 
+                <img
+                  src={item.img}
+                  alt={item.title}
                   loading="lazy"
+                  draggable="false"
                   className="service-card-img"
                 />
                 <div className="service-card-hover-overlay">
@@ -86,29 +103,28 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
                 <p className="service-card-desc">{item.desc}</p>
                 <div className="service-card-footer">
                   <span className="service-card-tag">{item.tag}</span>
-                  <div className="service-card-arrow-circle">
+                  <div className="service-card-arrow-circle" aria-hidden="true">
                     <i className="fa-solid fa-arrow-right"></i>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            </article>
+          )}
+        />
 
         {/* Full Services Page CTA */}
         {onNavigateToServices && (
-          <div style={{ marginTop: '3.5rem', textAlign: 'center' }}>
-            <button 
-              type="button" 
+          <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
+            <button
+              type="button"
               className="btn btn-pill-sage"
               onClick={onNavigateToServices}
             >
-              <span>Explore All 5 Specialized Services & Technical Specifications</span>
-              <span className="arrow-icon">➔</span>
+              <span>Inspect Full Technical Service Divisions</span>
+              <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
           </div>
         )}
-
       </div>
     </section>
   );

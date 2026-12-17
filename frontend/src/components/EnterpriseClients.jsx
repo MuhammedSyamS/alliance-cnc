@@ -38,9 +38,10 @@ export default function EnterpriseClients() {
 
         {/* Global Brand Association High-Res Visual Banner */}
         <div className="brand-roster-banner-wrapper">
-          <img 
-            src="/assets/founder/brand_associations_enterprise.jpg" 
-            alt="Key Brand Associations: Adidas, Reebok, Olympia Sports, Kryolan, Artdeco, Spartan Fitness" 
+          <img
+            src="/assets/founder/portfolio_page_1.jpg"
+            alt="Key Brand Associations: Adidas, Reebok, Olympia Sports, Kryolan, Artdeco, Spartan Fitness"
+            loading="lazy"
             className="brand-roster-img"
           />
         </div>

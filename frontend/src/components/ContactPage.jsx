@@ -1,20 +1,58 @@
 import React, { useState } from 'react';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ContactPage({ onBackToHome }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    serviceType: 'CNC 3D Wood Routing',
-    materialPreference: 'Solid Hardwood & Teak',
+    serviceType: 'CNC Cutting (Priority #1)',
+    materialPreference: 'Wood',
     projectScope: ''
   });
+  const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      nextErrors.name = 'Please enter your full name.';
+    }
+    if (!EMAIL_RE.test(formData.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    const digits = formData.phone.replace(/\D/g, '');
+    if (digits.length < 7) {
+      nextErrors.phone = 'Please enter a valid phone or WhatsApp number.';
+    }
+    return nextErrors;
+  };
+
+  const handleFieldChange = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
   };
+
+  const whatsappSummary = `Hello Alliance Team, Project Inquiry from ${formData.name} (${formData.phone}, ${formData.email}) — Service: ${formData.serviceType} | Material: ${formData.materialPreference}. Details: ${formData.projectScope || 'Requesting consultation'}`;
+  const mailtoHref = `mailto:alliancecncworks@gmail.com?subject=${encodeURIComponent(`Project Inquiry: ${formData.serviceType} - ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.serviceType}\nSubstrate: ${formData.materialPreference}\n\nScope & Dimensions:\n${formData.projectScope || 'Please contact me to discuss requirements.'}`)}`;
 
   return (
     <div className="dedicated-page-wrapper">
@@ -201,61 +239,90 @@ export default function ContactPage({ onBackToHome }) {
               </div>
 
               {submitted ? (
-                <div style={{ background: '#e6f4ea', border: '1px solid #34a853', borderRadius: '12px', padding: '2rem', textAlign: 'center' }}>
-                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#34a853', color: '#fff', fontSize: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
+                <div style={{ background: '#e6f4ea', border: '1px solid #34a853', borderRadius: '12px', padding: '2rem', textAlign: 'center' }} role="status" aria-live="polite">
+                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#34a853', color: '#fff', fontSize: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }} aria-hidden="true">
                     ✓
                   </div>
                   <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1e4620', marginBottom: '0.5rem' }}>
-                    Inquiry Received Successfully!
+                    Inquiry Ready to Dispatch
                   </h4>
-                  <p style={{ color: '#2d6a30', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                    Thank you, <strong>{formData.name}</strong>. Our Kerala engineering team has received your project details and will contact you via phone or email shortly.
+                  <p style={{ color: '#2d6a30', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                    Thank you, <strong>{formData.name}</strong>. Send your prefilled technical brief directly via WhatsApp or Email for our Kerala engineering desk.
                   </p>
-                  <button 
-                    className="btn btn-pill-sage"
-                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', serviceType: 'CNC 3D Wood Routing', materialPreference: 'Solid Hardwood & Teak', projectScope: '' }); }}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
+                    <a
+                      href={`https://wa.me/918891790094?text=${encodeURIComponent(whatsappSummary)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-pill-sage"
+                    >
+                      <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <a
+                      href={mailtoHref}
+                      className="btn btn-pill-dark"
+                      style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                      <span>Send via Email</span>
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    className="form-reset-link dark-surface"
+                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', serviceType: 'CNC Cutting (Priority #1)', materialPreference: 'Wood', projectScope: '' }); }}
                   >
                     Submit Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }} noValidate>
                   
                   <div className="form-group">
-                    <label className="form-label">Full Name *</label>
+                    <label htmlFor="contact-page-name" className="form-label">Full Name *</label>
                     <input 
+                      id="contact-page-name"
                       type="text" 
                       required 
                       placeholder="Enter your name" 
-                      className="craft-input"
+                      aria-invalid={Boolean(errors.name)}
+                      className={`craft-input ${errors.name ? 'is-invalid' : ''}`}
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => handleFieldChange('name', e.target.value)}
                     />
+                    {errors.name && <span className="form-error-msg light-surface" role="alert">{errors.name}</span>}
                   </div>
 
                   <div className="contact-form-row-2col">
                     <div className="form-group">
-                      <label className="form-label">Email Address *</label>
+                      <label htmlFor="contact-page-email" className="form-label">Email Address *</label>
                       <input 
+                        id="contact-page-email"
                         type="email" 
                         required 
                         placeholder="mail@gmail.com" 
-                        className="craft-input"
+                        aria-invalid={Boolean(errors.email)}
+                        className={`craft-input ${errors.email ? 'is-invalid' : ''}`}
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={(e) => handleFieldChange('email', e.target.value)}
                       />
+                      {errors.email && <span className="form-error-msg light-surface" role="alert">{errors.email}</span>}
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Phone / WhatsApp Number *</label>
+                      <label htmlFor="contact-page-phone" className="form-label">Phone / WhatsApp Number *</label>
                       <input 
+                        id="contact-page-phone"
                         type="tel" 
                         required 
                         placeholder="+91 00000 00000" 
-                        className="craft-input"
+                        aria-invalid={Boolean(errors.phone)}
+                        className={`craft-input ${errors.phone ? 'is-invalid' : ''}`}
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => handleFieldChange('phone', e.target.value)}
                       />
+                      {errors.phone && <span className="form-error-msg light-surface" role="alert">{errors.phone}</span>}
                     </div>
                   </div>
 

@@ -1,7 +1,37 @@
-import React, { useState } from 'react';
+import React from 'react';
+import AutoCarousel from './AutoCarousel';
 
-export default function ServicesPage({ onBackToHome, onNavigateToContact, onSelectServiceModal }) {
-  const [selectedSubstrate, setSelectedSubstrate] = useState('all');
+export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
+  const capabilityHighlights = [
+    {
+      id: 'cap-cnc',
+      tag: 'PRIORITY #1',
+      title: 'CNC Sheet Cutting',
+      desc: 'Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum Board, Foam Board & Forex Sheet',
+      img: '/assets/images/cnc_machinery.jpg'
+    },
+    {
+      id: 'cap-laser',
+      tag: 'FIBER LASER',
+      title: 'Metal Sheet Slicing',
+      desc: 'Stainless Steel, GI Sheet, Brass & Aluminum with clean burr-free edges',
+      img: '/images/craft/hero_laser_sparks.jpg'
+    },
+    {
+      id: 'cap-engrave',
+      tag: 'ENGRAVING ONLY',
+      title: 'Mirror & Glass Etching',
+      desc: 'High-detail surface engraving only for Mirror and Glass (no glass cutting)',
+      img: '/images/craft/laser_metal_ornate.jpg'
+    },
+    {
+      id: 'cap-interior',
+      tag: 'TURNKEY DESIGN',
+      title: 'Interiors & Facades',
+      desc: 'Custom parametric ceilings, jali partitions, commercial counters & ACP envelopes',
+      img: '/assets/images/commercial_fitout.jpg'
+    }
+  ];
 
   const detailedServices = [
     {
@@ -73,7 +103,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact, onSele
       title: 'Turnkey Luxury Interior Fit-Outs & Custom Millwork',
       tagline: 'End-to-End Architectural Execution for Flagships & Luxury Residences',
       desc: 'Alliance engineers complete turnkey interior spatial packages. We combine our in-house CNC and laser manufacturing with experienced Kerala joinery masters to fabricate display islands, acoustic ceilings, and luxury architectural fitouts.',
-      img: '/images/craft/laser_tumbler_mug.jpg',
+      img: '/assets/images/commercial_fitout.jpg',
       substrates: ['Mixed Media: Hardwood + Brass + Acrylic + Glass', 'Corian Curved Solid Surface', 'High-Pressure Laminates', 'Powder-Coated Structural Steel'],
       applications: [
         'International Retail Boutiques (Adidas, Bain de Mer, Artdeco, Reebok)',
@@ -164,11 +194,64 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact, onSele
         </div>
       </section>
 
+      {/* Sticky Division Quick-Jump & Overview Strip */}
+      <div className="services-quickjump-bar">
+        <div className="container">
+          <div className="category-pills-scroll" aria-label="Jump to service division">
+            {detailedServices.map((srv) => (
+              <button
+                key={srv.id}
+                type="button"
+                className="category-pill-btn"
+                onClick={() => {
+                  const target = document.getElementById(srv.id);
+                  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                <span className="pill-badge">{srv.num}</span>
+                <span>{srv.title.split('(')[0].trim()}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Horizontal Capabilities Overview Carousel */}
+      <section className="services-capabilities-carousel-section">
+        <div className="container">
+          <div style={{ marginBottom: '1.5rem' }}>
+            <span className="section-eyebrow-dark">AT A GLANCE</span>
+            <h2 style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.8rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.25rem 0 0' }}>
+              Core Machining &amp; Fabrication Matrix
+            </h2>
+          </div>
+
+          <AutoCarousel
+            items={capabilityHighlights}
+            speed={30}
+            ariaLabel="Machining and Fabrication Matrix"
+            itemClassName="carousel-slide-capability"
+            renderItem={(cap) => (
+              <article className="capability-carousel-card carousel-card-fill">
+                <div className="capability-card-media">
+                  <img src={cap.img} alt={cap.title} loading="lazy" draggable="false" />
+                  <span className="capability-card-tag">{cap.tag}</span>
+                </div>
+                <div className="capability-card-body">
+                  <h3>{cap.title}</h3>
+                  <p>{cap.desc}</p>
+                </div>
+              </article>
+            )}
+          />
+        </div>
+      </section>
+
       {/* Detailed Services Breakdown */}
-      <section style={{ padding: '5.5rem 0', background: '#FFFFFF', color: '#1d1f1d' }}>
+      <section style={{ padding: 'clamp(3rem, 5vw, 5rem) 0', background: '#FFFFFF', color: '#1d1f1d' }}>
         <div className="container">
           
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
             {detailedServices.map((srv, index) => (
               <article 
                 key={srv.id} 

@@ -132,6 +132,7 @@ export default function Header({
                     key={link.label}
                     href={link.href}
                     className={`craft-nav-link ${isActive ? 'active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={(e) => handleLinkClick(e, link)}
                   >
                     {link.label}

@@ -20,11 +20,24 @@ import PortfolioPage from './components/PortfolioPage';
 import ClientTestimonialsPage from './components/ClientTestimonialsPage';
 import ContactPage from './components/ContactPage';
 
+const PAGE_TITLES = {
+  home: 'ALLIANCE | Industrial CNC Cutting, Fiber Laser Machining & Architectural Design',
+  about: 'About Us | ALLIANCE CNC & Laser Facility, Nedumangad, Trivandrum',
+  services: 'Services & Capabilities | ALLIANCE Industrial CNC Cutting & Engraving',
+  work: 'Portfolio & Projects | ALLIANCE CNC Works & Turnkey Spatial Fitouts',
+  testimonials: 'Clients & Testimonials | ALLIANCE 20+ Enterprise Partnerships',
+  contact: 'Contact & CNC Quote | ALLIANCE Factory Desk, Nedumangad, Trivandrum'
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home'); // 'home' | 'about' | 'services' | 'work' | 'testimonials' | 'contact'
   const [activeServiceModal, setActiveServiceModal] = useState(null);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [isCncEdgeModalOpen, setIsCncEdgeModalOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[currentPage] || PAGE_TITLES.home;
+  }, [currentPage]);
 
   useEffect(() => {
     const handleHash = () => {
@@ -75,6 +88,7 @@ export default function App() {
 
   return (
     <div className="craft-app-wrapper">
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
       {/* Modern Dark Header with Alliance Brand, Dynamic Active Navigation & Contact Us CTA */}
       <Header 
         currentPage={currentPage}
@@ -85,7 +99,7 @@ export default function App() {
 
       {/* DEDICATED IN-DEPTH PAGES */}
       {currentPage === 'about' && (
-        <main>
+        <main id="main-content">
           <AboutPage 
             onBackToHome={() => navigateTo('home', '#about-precision')} 
             onNavigateToContact={() => navigateTo('contact')}
@@ -94,7 +108,7 @@ export default function App() {
       )}
 
       {currentPage === 'services' && (
-        <main>
+        <main id="main-content">
           <ServicesPage 
             onBackToHome={() => navigateTo('home', '#services-overview')} 
             onNavigateToContact={() => navigateTo('contact')}
@@ -104,7 +118,7 @@ export default function App() {
       )}
 
       {currentPage === 'work' && (
-        <main>
+        <main id="main-content">
           <PortfolioPage 
             onBackToHome={() => navigateTo('home', '#our-work')} 
             onNavigateToContact={() => navigateTo('contact')}
@@ -113,7 +127,7 @@ export default function App() {
       )}
 
       {currentPage === 'testimonials' && (
-        <main>
+        <main id="main-content">
           <ClientTestimonialsPage 
             onBackToHome={() => navigateTo('home', '#testimonials')} 
           />
@@ -121,7 +135,7 @@ export default function App() {
       )}
 
       {currentPage === 'contact' && (
-        <main>
+        <main id="main-content">
           <ContactPage 
             onBackToHome={() => navigateTo('home', '#contact')} 
           />
@@ -130,7 +144,7 @@ export default function App() {
 
       {/* HOME PAGE: CONCISE HIGH-IMPACT SUMMARY OF ALL SECTIONS */}
       {currentPage === 'home' && (
-        <main>
+        <main id="main-content">
           {/* 1. HERO: CNC & Laser Cutting Video Backdrop, Headline, Capabilities & Metrics */}
           <Hero onNavigate={navigateTo} />
 
@@ -165,7 +179,7 @@ export default function App() {
           />
 
           {/* 8. MATERIALS SUMMARY TICKER */}
-          <MaterialsTicker />
+          <MaterialsTicker onNavigateToContact={() => navigateTo('contact')} />
         </main>
       )}
 
@@ -186,7 +200,8 @@ export default function App() {
       />
       <ServiceModal 
         serviceKey={activeServiceModal} 
-        onClose={() => setActiveServiceModal(null)} 
+        onClose={() => setActiveServiceModal(null)}
+        onRequestQuote={() => navigateTo('contact')}
       />
     </div>
   );

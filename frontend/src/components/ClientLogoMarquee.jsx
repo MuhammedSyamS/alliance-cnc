@@ -35,10 +35,19 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
         <div className="marquee-track marquee-scroll-left">
           {/* Double the array for seamless infinite loop */}
           {[...rowOne, ...rowOne].map((client, idx) => (
-            <div 
-              key={`row1-${client.id}-${idx}`} 
+            <div
+              key={`row1-${client.id}-${idx}`}
               className="client-logo-card"
               onClick={onNavigateToTestimonials}
+              role="button"
+              tabIndex={idx < rowOne.length ? 0 : -1}
+              aria-hidden={idx >= rowOne.length}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onNavigateToTestimonials();
+                }
+              }}
               title={`View ${client.name} Case Study & Testimonial`}
             >
               <div className="client-card-img-box">
@@ -62,10 +71,19 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
       <div className="marquee-outer-container reverse-track">
         <div className="marquee-track marquee-scroll-right">
           {[...rowTwo, ...rowTwo].map((client, idx) => (
-            <div 
-              key={`row2-${client.id}-${idx}`} 
+            <div
+              key={`row2-${client.id}-${idx}`}
               className="client-logo-card"
               onClick={onNavigateToTestimonials}
+              role="button"
+              tabIndex={idx < rowTwo.length ? 0 : -1}
+              aria-hidden={idx >= rowTwo.length}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onNavigateToTestimonials();
+                }
+              }}
               title={`View ${client.name} Case Study & Testimonial`}
             >
               <div className="client-card-img-box">

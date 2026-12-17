@@ -54,7 +54,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: 'Luxury Retail Joinery',
     client: 'Bain de Mer France',
     location: 'Marasi Galleria, Bahrain',
-    img: '/images/Works Done/20241019_100035.jpg',
+    img: '/images/Works Done/20211103_095608.jpg',
     material: 'Custom CNC Fluted Hardwood, Brass Inlays, Terrazzo',
     scope: 'Full comprehensive floor-to-ceiling execution showing perimeter garment display bays, fluted timber cladding, cashier joinery, and architectural ceiling details.',
     specs: ['Bespoke Cash-Wrap Island', 'Perimeter LED Lighting Cove', 'Concealed Storage Millwork', 'Architectural Brass Metal Trims']
@@ -142,48 +142,57 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
       </section>
 
       {/* Interactive Tabs Header */}
-      <section style={{ padding: '2rem 0', background: '#edf1ea', borderBottom: '1px solid #dbe5d8', position: 'sticky', top: '74px', zIndex: 10, backdropFilter: 'blur(10px)' }}>
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+      <section className="portfolio-sticky-tabs-bar">
+        <div className="container portfolio-tabs-inner">
+          <div className="category-pills-scroll" role="tablist" aria-label="Portfolio project categories">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'all'}
               onClick={() => setActiveTab('all')}
               className={`category-pill-btn ${activeTab === 'all' ? 'active' : ''}`}
             >
               <span>All Projects ({ALL_PORTFOLIO_PROJECTS.length + BEFORE_AFTER_WORKS.length})</span>
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'flagship'}
               onClick={() => setActiveTab('flagship')}
               className={`category-pill-btn ${activeTab === 'flagship' ? 'active' : ''}`}
             >
-              <span>Flagship Commercial Works ({ALL_PORTFOLIO_PROJECTS.length})</span>
+              <span>Flagship Works ({ALL_PORTFOLIO_PROJECTS.length})</span>
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'before-after'}
               onClick={() => setActiveTab('before-after')}
               className={`category-pill-btn ${activeTab === 'before-after' ? 'active' : ''}`}
             >
-              <span>Before & After Transformations ({BEFORE_AFTER_WORKS.length})</span>
+              <span>Before &amp; After ({BEFORE_AFTER_WORKS.length})</span>
             </button>
           </div>
 
-          <span style={{ fontSize: '0.82rem', color: '#60685f', fontWeight: 600 }}>
-            Click any project to inspect high-res specifications
+          <span className="portfolio-tabs-hint">
+            Select any project card to inspect specs
           </span>
         </div>
       </section>
 
       {/* Main Showcase Section */}
-      <section style={{ padding: '5rem 0', background: '#FFFFFF', color: '#1d1f1d' }}>
+      <section style={{ padding: 'clamp(2.5rem, 5vw, 4.5rem) 0', background: '#FFFFFF', color: '#1d1f1d' }}>
         <div className="container">
           
           {/* Flagship Projects Grid */}
           {(activeTab === 'all' || activeTab === 'flagship') && (
-            <div style={{ marginBottom: activeTab === 'all' ? '5rem' : '0' }}>
+            <div style={{ marginBottom: activeTab === 'all' ? '4.5rem' : '0' }}>
               {activeTab === 'all' && (
-                <div style={{ marginBottom: '2.5rem' }}>
+                <div style={{ marginBottom: '2rem' }}>
                   <div className="section-subtitle-red">
                     <span>FLAGSHIP COMMERCIAL HANDOVERS</span>
                   </div>
-                  <h2 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1d1f1d' }}>
+                  <h2 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.85rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)' }}>
                     Turnkey Architectural Projects
                   </h2>
                 </div>
@@ -191,57 +200,37 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
 
               <div className="portfolio-projects-grid">
                 {ALL_PORTFOLIO_PROJECTS.map((project) => (
-                  <article 
+                  <article
                     key={project.id}
+                    className="portfolio-project-card"
                     onClick={() => handleOpenLightbox(project)}
-                    style={{ 
-                      background: '#f7faf5', 
-                      borderRadius: '18px', 
-                      border: '1px solid #dbe5d8', 
-                      overflow: 'hidden', 
-                      cursor: 'pointer',
-                      boxShadow: '0 6px 20px rgba(29,31,29,0.04)',
-                      transition: 'transform 0.25s ease, box-shadow 0.25s ease',
-                      display: 'flex',
-                      flexDirection: 'column'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-4px)';
-                      e.currentTarget.style.boxShadow = '0 16px 36px rgba(29,31,29,0.08)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(29,31,29,0.04)';
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenLightbox(project);
+                      }
                     }}
                   >
-                    <div style={{ position: 'relative', width: '100%', aspectRatio: '16/10', overflow: 'hidden', background: '#1d1f1d' }}>
-                      <img 
-                        src={project.img} 
-                        alt={project.title} 
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    <div className="portfolio-project-media">
+                      <img
+                        src={project.img}
+                        alt={`${project.title} - ${project.client}`}
                         loading="lazy"
                       />
-                      <span style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(29,31,29,0.85)', color: '#cfe3c8', padding: '4px 10px', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.06em' }}>
-                        {project.category}
-                      </span>
+                      <span className="portfolio-project-cat">{project.category}</span>
                     </div>
 
-                    <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                      <div style={{ fontSize: '0.82rem', color: '#60685f', fontWeight: 600, marginBottom: '0.35rem' }}>
+                    <div className="portfolio-project-body">
+                      <div className="portfolio-project-meta">
                         <span>{project.client}</span> • <span>{project.location}</span>
                       </div>
-                      
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.75rem', lineHeight: 1.3 }}>
-                        {project.title}
-                      </h3>
-
-                      <p style={{ fontSize: '0.88rem', color: '#353834', lineHeight: 1.6, marginBottom: '1.25rem', flexGrow: 1 }}>
-                        {project.scope}
-                      </p>
-
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', paddingTop: '1rem', borderTop: '1px solid #e3ede0' }}>
+                      <h3 className="portfolio-project-title">{project.title}</h3>
+                      <p className="portfolio-project-scope">{project.scope}</p>
+                      <div className="portfolio-project-specs">
                         {project.specs.slice(0, 3).map((spec, sIdx) => (
-                          <span key={sIdx} style={{ background: '#edf1ea', border: '1px solid #dbe5d8', color: '#1d1f1d', fontSize: '0.72rem', padding: '3px 8px', borderRadius: '4px' }}>
+                          <span key={sIdx} className="portfolio-spec-chip">
                             ✓ {spec}
                           </span>
                         ))}
