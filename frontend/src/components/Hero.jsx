@@ -66,7 +66,7 @@ export default function Hero({ onNavigate }) {
 
           <p className="minimal-hero-lead">
             <span className="hero-lead-desktop">
-              Priority heavy-duty CNC cutting and high-accuracy engraving across Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Stainless Steel, Metal, GI sheet, Foam board, and Forex sheet — plus specialty engraving on Mirror and Glass. Manufactured factory-direct in Nedumangad, Trivandrum.
+              Priority heavy-duty CNC cutting and high-accuracy engraving across Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Stainless Steel, Metal, GI sheet, Foam board, and Forex sheet, plus specialty engraving on Mirror and Glass. Manufactured factory-direct in Nedumangad, Trivandrum.
             </span>
             <span className="hero-lead-mobile">
               Priority CNC cutting & engraving across Wood, Acrylic, ACP, Metal, WPC & GI sheet, plus Mirror & Glass engraving. Nedumangad, Trivandrum.

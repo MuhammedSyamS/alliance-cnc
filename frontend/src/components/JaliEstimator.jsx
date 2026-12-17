@@ -96,7 +96,7 @@ export default function JaliEstimator() {
               >
                 {MATERIALS.map(mat => (
                   <option key={mat.id} value={mat.id}>
-                    {mat.name} — ₹{mat.basePricePerSqFt}/sq.ft
+                    {mat.name} (₹{mat.basePricePerSqFt}/sq.ft)
                   </option>
                 ))}
               </select>

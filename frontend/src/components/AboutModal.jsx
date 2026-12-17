@@ -24,7 +24,7 @@ export default function AboutModal({ isOpen, onClose }) {
           <li><strong>5-Axis Industrial CNC Router:</strong> High-speed 3D wood carving and precision panel slicing up to 0.1mm accuracy.</li>
           <li><strong>Fiber Laser Metal Cutting:</strong> Cutting brass, stainless steel, and aluminum sheets up to 12mm thickness for luxury main entry doors and gates.</li>
           <li><strong>100% Waterproof WPC & Marine Woodwork:</strong> Specially built to withstand Kerala monsoon humidity and dampness.</li>
-          <li><strong>Direct Factory Pricing (₹):</strong> Zero middleman commissions — you work directly with our engineering and design team.</li>
+          <li><strong>Direct Factory Pricing (₹):</strong> Zero middleman commissions: you work directly with our engineering and design team.</li>
         </ul>
 
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '2rem' }}>

@@ -139,7 +139,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact, onSele
             Industrial CNC Machining & <span className="text-crimson">Custom Fabrication</span>
           </h1>
           <p className="testimonials-hero-sub">
-            Specializing in multi-axis CNC router 3D milling, high-output fiber laser metal cutting, precision sheet nesting, and UV flatbed printing — complemented by turnkey architectural interior and exterior design execution. Manufactured factory-direct in Nedumangad, Trivandrum.
+            Specializing in multi-axis CNC router 3D milling, high-output fiber laser metal cutting, precision sheet nesting, and UV flatbed printing, complemented by turnkey architectural interior and exterior design execution. Manufactured factory-direct in Nedumangad, Trivandrum.
           </p>
 
           {/* Quick Metrics Bar */}
