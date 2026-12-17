@@ -19,9 +19,9 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
     {
       id: 'laser-printing',
       title: 'Precision Engraving (Glass & Mirror)',
-      desc: 'Specialty high-detail surface engraving for Glass and Mirror, plus deep relief surface engraving on Wood, Acrylic, and metals.',
+      desc: 'Surface engraving only for Glass and Mirror (no glass cutting), plus deep engraving on Wood, Acrylic, and metals.',
       img: '/images/craft/laser_metal_ornate.jpg',
-      tag: 'MIRROR & GLASS ENGRAVING'
+      tag: 'MIRROR & GLASS (ENGRAVING ONLY)'
     },
     {
       id: 'custom-projects',

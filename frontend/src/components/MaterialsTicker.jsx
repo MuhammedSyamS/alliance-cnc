@@ -86,11 +86,11 @@ export default function MaterialsTicker() {
               <span className="materials-group-tag specialty-tag">PROCESS 02</span>
               <h3 className="materials-group-title">
                 Engraving Only
-                <span className="group-count-badge gold">2 Substrates</span>
+                <span className="group-count-badge gold">No Cutting</span>
               </h3>
             </div>
             <span className="materials-group-note">
-              Specialized high-detail surface engraving, monogramming, and frosted relief etching
+              Surface engraving, monogramming, and frosted relief etching only (no glass or mirror cutting)
             </span>
           </div>
 
@@ -102,7 +102,7 @@ export default function MaterialsTicker() {
                 </div>
                 <div className="substrate-meta">
                   <span className="substrate-name">{mat.name}</span>
-                  <span className="substrate-capability engraving-tag">Engraving Only</span>
+                  <span className="substrate-capability engraving-tag">Engraving Only (No Cutting)</span>
                 </div>
               </div>
             ))}

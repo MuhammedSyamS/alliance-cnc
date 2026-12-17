@@ -22,8 +22,8 @@ export default function ServicesListNumbered({ onSelectService }) {
       num: '03',
       id: 'laser-printing',
       title: 'Precision Engraving',
-      desc: 'Specialty surface etching for Glass and Mirror, alongside Wood, Acrylic, and metal engraving.',
-      points: ['Mirror Engraving Only', 'Glass Engraving Only', 'Wood & Acrylic 3D Engraving', 'Architectural Branding'],
+      desc: 'Surface engraving only for Glass and Mirror (no glass cutting), alongside Wood, Acrylic, and metal engraving.',
+      points: ['Mirror (Engraving Only, No Cutting)', 'Glass (Engraving Only, No Cutting)', 'Wood & Acrylic 3D Engraving', 'Architectural Branding'],
       img: '/images/craft/laser_metal_ornate.jpg'
     },
     {

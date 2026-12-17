@@ -50,10 +50,10 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact, onSele
       id: 'laser-printing',
       num: '03',
       title: 'Precision Engraving (Mirror, Glass & Rigid Substrates)',
-      tagline: 'High-Detail Frosted Glass Etching, Mirror Monograms & Surface Engraving',
-      desc: 'Specializing in dedicated precision surface engraving for Glass and Mirror panels, along with high-definition deep relief engraving across Wood, Acrylic, and metals. Perfect for luxury mirrors, illuminated signage, and architectural brand walls.',
+      tagline: 'Surface Engraving Only on Glass & Mirror (No Glass Cutting)',
+      desc: 'Specializing in surface engraving only for Glass and Mirror panels (we do not offer glass or mirror cutting), along with high-definition deep relief engraving across Wood, Acrylic, and metals.',
       img: '/images/craft/laser_metal_ornate.jpg',
-      substrates: ['Mirror (Engraving Only)', 'Glass (Engraving Only)', 'Clear & Frosted Acrylic', 'Natural Wood & Veneer', 'Stainless Steel & Metals'],
+      substrates: ['Mirror (Engraving Only, No Cutting)', 'Glass (Engraving Only, No Cutting)', 'Clear & Frosted Acrylic', 'Natural Wood & Veneer', 'Stainless Steel & Metals'],
       applications: [
         'Flagship Retail Visual Merchandising Panels',
         'Backlit Acrylic Lightbox Displays & Wayfinding Signage',

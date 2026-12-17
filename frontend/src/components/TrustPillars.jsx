@@ -12,7 +12,7 @@ export default function TrustPillars() {
     },
     {
       title: 'Engraving Only',
-      desc: 'High-detail precision surface engraving for Mirror and Glass'
+      desc: 'Precision surface engraving only for Mirror and Glass (no glass or mirror cutting)'
     },
     {
       title: 'Turnkey Architectural Design',
