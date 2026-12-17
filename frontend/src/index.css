@@ -1,88 +1,7 @@
 /* ==========================================================================
-   PP NEUE MACHINA INKTRAP TYPEFACE FAMILY
-   Architectural & mechanical precision typeface with signature deep ink traps
-   ========================================================================== */
-
-/* Regular (400) */
-@font-face {
-  font-family: 'PP Neue Machina Inktrap';
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/PPNeueMachina-InktrapRegular.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Regular.woff2') format('woff2'),
-       url('/fonts/PPNeueMachina-InktrapRegular.woff') format('woff'),
-       url('/fonts/PPNeueMachina-InktrapRegular.otf') format('opentype'),
-       url('/fonts/PPNeueMachina-InktrapRegular.ttf') format('truetype');
-}
-
-/* Medium (500) */
-@font-face {
-  font-family: 'PP Neue Machina Inktrap';
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/PPNeueMachina-InktrapMedium.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Regular.woff2') format('woff2'),
-       url('/fonts/PPNeueMachina-InktrapRegular.woff') format('woff'),
-       url('/fonts/PPNeueMachina-InktrapRegular.otf') format('opentype');
-}
-
-/* Bold (700) */
-@font-face {
-  font-family: 'PP Neue Machina Inktrap';
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/PPNeueMachina-InktrapBold.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Ultrabold.woff2') format('woff2'),
-       url('/fonts/PPNeueMachina-InktrapBold.woff') format('woff'),
-       url('/fonts/PPNeueMachina-InktrapBold.ttf') format('truetype');
-}
-
-/* Ultrabold / Black (800 / 900) */
-@font-face {
-  font-family: 'PP Neue Machina Inktrap';
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/PPNeueMachina-InktrapUltrabold.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Ultrabold.woff2') format('woff2'),
-       url('/fonts/PPNeueMachina-InktrapUltrabold.woff') format('woff'),
-       url('/fonts/PPNeueMachina-InktrapUltrabold.ttf') format('truetype');
-}
-
-/* Direct 'Neue Machina' Family Declarations */
-@font-face {
-  font-family: 'Neue Machina';
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/NeueMachina-Regular.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Regular.otf') format('opentype');
-}
-
-@font-face {
-  font-family: 'Neue Machina';
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/NeueMachina-Ultrabold.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Ultrabold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Neue Machina';
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/NeueMachina-Ultrabold.woff2') format('woff2'),
-       url('/fonts/NeueMachina-Ultrabold.ttf') format('truetype');
-}
-
-/* ==========================================================================
    ALLIANCE ARCHITECTURAL & INTERIOR CNC SOLUTION
    LUXURY ARCHITECTURAL DESIGN SYSTEM (100% FULLY RESPONSIVE & FLUID SYSTEM)
+   Typography: Outfit (Display & Headings) + Plus Jakarta Sans (Body & UI)
    ========================================================================== */
 
 :root {
@@ -115,8 +34,8 @@
   --radius-lg: 18px;
   --radius-full: 9999px;
 
-  --font-heading: 'PP Neue Machina Inktrap', 'PP Neue Machina', 'Neue Machina', sans-serif;
-  --font-body: 'PP Neue Machina Inktrap', 'PP Neue Machina', 'Neue Machina', sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
