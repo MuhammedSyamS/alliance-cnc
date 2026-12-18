@@ -5900,6 +5900,12 @@ i.text-crimson {
    ENTERPRISE MULTI-PAGE RESPONSIVE GRID & COMPONENT SYSTEM
    ========================================================================== */
 
+.services-machinery-section {
+  background: #f7faf5;
+  padding: clamp(3.25rem, 5.5vw, 4.75rem) 0;
+  border-top: 1px solid #dbe5d8;
+}
+
 /* 1. About Page: Minimal Architectural Bands & Clean Grids */
 .about-page-hero-photo {
   border-radius: 12px;

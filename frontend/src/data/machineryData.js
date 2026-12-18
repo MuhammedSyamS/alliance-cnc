@@ -5,12 +5,12 @@ export const MACHINERY_FLEET = [
     category: 'Metal Sheet Cutting',
     img: '/images/machines/fiber-laser-v2.webp',
     specs: [
-      'Burr-free Stainless Steel, GI sheet & brass slicing',
-      'High-pressure nitrogen assist for clean oxide-free edges',
-      'Industrial heavy-duty sawtooth cutting bed',
+      'Clean burr free Stainless Steel, GI sheet & brass slicing',
+      'High pressure nitrogen assist for oxide free edges',
+      'Industrial heavy duty sawtooth cutting bed',
       'Optical precision for architectural jali & main gates'
     ],
-    desc: 'High-output fiber laser cutting bed engineered for Stainless Steel, GI sheet, brass, and structural metal slicing with razor-sharp tolerances.'
+    desc: 'High output fiber laser cutting bed engineered for Stainless Steel, GI sheet, brass, and structural metal slicing with crisp tolerances.'
   },
   {
     id: 'co2-laser-machine',
@@ -18,25 +18,25 @@ export const MACHINERY_FLEET = [
     category: 'Acrylic • Wood • Mirror & Glass',
     img: '/images/machines/co2-laser-v2.webp',
     specs: [
-      'Flame-polished acrylic edge cutting & dimensional signage',
+      'Flame polished acrylic edge cutting & dimensional signage',
       'Mirror cutting & engraving, plus precision surface engraving on Glass',
       'Digital workstation CAD toolpath execution',
       'Clean vector detailing across MDF, PVC & wood veneers'
     ],
-    desc: 'Large-format flatbed CO2 laser system calibrated for acrylic & mirror cutting, fine timber etching, and surface engraving on glass.'
+    desc: 'Large format flatbed CO2 laser system calibrated for acrylic & mirror cutting, fine timber etching, and surface engraving on glass.'
   },
   {
     id: 'wood-engraving-rotary',
     title: 'Wood Engraving & Rotary Machine',
-    category: '4-Axis CNC & Rotary Carving',
+    category: '4 Axis CNC & Rotary Carving',
     img: '/images/machines/wood-rotary-v2.webp',
     specs: [
       '360° inline rotary spindle for turned wooden pillars & posts',
-      'Heavy-duty flatbed 2D/3D CNC relief wood carving',
+      'Heavy duty flatbed 2D & 3D CNC relief wood carving',
       'Industrial steel gantry & precision locking tailstock',
       'Custom architectural fluting, doors & temple joinery'
     ],
-    desc: 'Heavy-duty ANNAI multi-axis CNC router equipped with an inline rotary spindle attachment for turned wooden columns, fluted balusters, and 3D carvings.'
+    desc: 'Heavy duty ANNAI multi axis CNC router equipped with an inline rotary spindle attachment for turned wooden columns, fluted balusters, and 3D carvings.'
   },
   {
     id: '3d-printing-machine',
@@ -44,12 +44,12 @@ export const MACHINERY_FLEET = [
     category: 'Additive Rapid Prototyping',
     img: '/images/machines/3d-printing-v2.webp',
     specs: [
-      'Large-volume build plate for architectural scale models',
+      'Large volume build plate for architectural scale models',
       'Custom sculptural fixtures, lettering & fabrication molds',
-      'CAD-to-part precision multi-layer extrusion workflow',
+      'CAD to part precision multi layer extrusion workflow',
       'Durable engineering polymers for display & concept proofs'
     ],
-    desc: 'Large-format industrial 3D printing station producing architectural scale models, intricate lattice prototypes, and custom fabrication molds directly from CAD.'
+    desc: 'Large format industrial 3D printing station producing architectural scale models, intricate lattice prototypes, and custom fabrication molds directly from CAD.'
   },
   {
     id: 'resin-works-station',
@@ -57,11 +57,11 @@ export const MACHINERY_FLEET = [
     category: 'Epoxy Casting & Timber Inlays',
     img: '/images/machines/resin-works-machine.webp',
     specs: [
-      'Vacuum-degassed crystal-clear & pigmented epoxy pours',
-      'Live-edge hardwood river tables & reception feature slabs',
-      'CNC-milled timber pocket & brass inlay encapsulation',
-      'UV-stabilized mirror-gloss finish for commercial durability'
+      'Vacuum degassed crystal clear & pigmented epoxy pours',
+      'Live edge hardwood river tables & reception feature slabs',
+      'CNC milled timber pocket & brass inlay encapsulation',
+      'UV stabilized gloss finish for commercial durability'
     ],
-    desc: 'Dedicated epoxy resin casting and vacuum degassing workshop crafting live-edge wood river tables, backlit resin panels, and custom architectural slabs.'
+    desc: 'Dedicated epoxy resin casting and vacuum degassing workshop crafting live edge wood river tables, backlit resin panels, and custom architectural slabs.'
   }
 ];

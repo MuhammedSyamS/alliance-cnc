@@ -2,6 +2,7 @@ import React from 'react';
 import AutoCarousel from './AutoCarousel';
 import MaterialsTicker from './MaterialsTicker';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
+import { MACHINERY_FLEET } from '../data/machineryData';
 
 export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
   const capabilityHighlights = [
@@ -419,6 +420,63 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* In-House Machinery Fleet & Production Systems */}
+      <section className="services-machinery-section" id="services-machinery">
+        <div className="container">
+          <div style={{ maxWidth: '720px', marginBottom: '2rem' }}>
+            <div className="section-subtitle-red">
+              <span>PRODUCTION EQUIPMENT</span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(1.65rem, 3vw, 2.35rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.35rem 0 0.65rem' }}>
+              In House Machinery &amp; Specialized Systems
+            </h2>
+            <p style={{ color: '#353834', fontSize: '0.98rem', lineHeight: 1.65, margin: 0 }}>
+              Every service is backed by our industrial fiber laser beds, CO2 laser stations, rotary CNC routers, 3D printers, and epoxy resin workshop in Nedumangad.
+            </p>
+          </div>
+
+          <AutoCarousel
+            items={MACHINERY_FLEET}
+            speed={30}
+            ariaLabel="Alliance Services Machinery Fleet"
+            itemClassName="carousel-slide-machinery"
+            renderItem={(m) => (
+              <article className="machinery-carousel-card carousel-card-fill">
+                <div className="machinery-card-media">
+                  <img
+                    src={m.img}
+                    srcSet={getResponsiveSrcSet(m.img)}
+                    sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                    width="640"
+                    height="400"
+                    alt={m.title}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                    className="machinery-card-img"
+                  />
+                </div>
+                <div className="machinery-card-body">
+                  <h3 className="machinery-card-title">{m.title}</h3>
+                  <p className="machinery-card-desc">{m.desc}</p>
+                  <div className="machinery-specs-box">
+                    <span className="machinery-specs-heading">KEY SPECIFICATIONS</span>
+                    <ul className="machinery-specs-list">
+                      {m.specs.map((spec, sIdx) => (
+                        <li key={sIdx}>
+                          <span className="spec-check" aria-hidden="true">✓</span>
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            )}
+          />
         </div>
       </section>
 
