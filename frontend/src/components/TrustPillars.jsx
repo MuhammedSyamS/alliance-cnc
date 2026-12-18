@@ -42,7 +42,7 @@ export default function TrustPillars() {
         {isMobile ? (
           <AutoCarousel
             items={pillars}
-            intervalMs={3100}
+            intervalMs={1750}
             showArrows={false}
             ariaLabel="Key Capabilities Carousel"
             itemClassName="carousel-slide-service"

@@ -395,7 +395,7 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
           {isMobile ? (
             <AutoCarousel
               items={deliveryStages}
-              intervalMs={3100}
+              intervalMs={1750}
               showArrows={false}
               ariaLabel="Architectural Fabrication and Handover Standards"
               itemClassName="carousel-slide-service"

@@ -62,7 +62,7 @@ export default function About({ onNavigateToAbout }) {
               {isMobile ? (
                 <AutoCarousel
                   items={values}
-                  intervalMs={3200}
+                  intervalMs={1750}
                   showArrows={false}
                   ariaLabel="Alliance Core Values Carousel"
                   className="about-values-carousel"

@@ -142,7 +142,7 @@ export default function AutoCarousel({
               requestAnimationFrame(() => {
                 requestAnimationFrame(() => setAnimateTransition(true));
               });
-            }, 720);
+            }, 570);
             return loopLength;
           }
           return next;
