@@ -81,13 +81,6 @@ export default function Hero({ onNavigate }) {
     };
   }, [isMobileVideo, enableVideo]);
 
-  const baselineSpecs = [
-    { tag: 'PRIORITY CAPABILITY', detail: 'CNC Cutting (Primary Priority)' },
-    { tag: 'CUTTING & ENGRAVING', detail: 'Wood • Acrylic • ACP • MDF • Plywood • WPC • Metal' },
-    { tag: 'ENGRAVING ONLY', detail: 'Mirror & Glass (No Glass Cutting)' },
-    { tag: 'FACILITY', detail: 'Nedumangad, Trivandrum (Factory Direct)' }
-  ];
-
   return (
     <section className="minimal-hero" id="hero">
       {/* Cinematic Machine & Craft Backdrop (Instant WebP Poster + Deferred Video ONLY on 1st screen) */}
@@ -173,35 +166,6 @@ export default function Hero({ onNavigate }) {
               <span>Request CNC Quote</span>
               <span className="cta-arrow" aria-hidden="true">→</span>
             </a>
-          </div>
-        </div>
-
-        {/* Quiet Minimalist Editorial Baseline (Auto-scrolling carousel on mobile) */}
-        <div className="minimal-hero-baseline-wrapper">
-          <div className="minimal-hero-baseline">
-            <div className="baseline-track">
-              {baselineSpecs.map((spec, i) => (
-                <React.Fragment key={`orig-${i}`}>
-                  <div className="baseline-cell">
-                    <span className="baseline-tag">{spec.tag}</span>
-                    <span className="baseline-detail">{spec.detail}</span>
-                  </div>
-                  <div className="baseline-divider"></div>
-                </React.Fragment>
-              ))}
-            </div>
-
-            <div className="baseline-track baseline-track-clone" aria-hidden="true">
-              {baselineSpecs.map((spec, i) => (
-                <React.Fragment key={`clone-${i}`}>
-                  <div className="baseline-cell">
-                    <span className="baseline-tag">{spec.tag}</span>
-                    <span className="baseline-detail">{spec.detail}</span>
-                  </div>
-                  <div className="baseline-divider"></div>
-                </React.Fragment>
-              ))}
-            </div>
           </div>
         </div>
       </div>
