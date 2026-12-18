@@ -2562,8 +2562,16 @@ i.text-crimson {
 .contact-great-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4.5rem;
-  align-items: flex-start;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.contact-summary-media-col {
+  min-width: 0;
+}
+
+.quote-contact-cta {
+  margin-top: 1.4rem;
 }
 
 .contact-main-heading {
@@ -5952,8 +5960,8 @@ i.text-crimson {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
 }
 
 .quote-social-pill {
@@ -5962,19 +5970,20 @@ i.text-crimson {
   gap: 0.5rem;
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(207, 227, 200, 0.22);
-  color: #f2f7f0;
+  background: #f7faf5;
+  border: 1px solid #dbe5d8;
+  color: #1d1f1d;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   min-height: 38px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .quote-social-pill:hover {
-  background: rgba(207, 227, 200, 0.14);
-  border-color: rgba(207, 227, 200, 0.45);
+  background: #edf1ea;
+  border-color: #9bb896;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 992px) {
