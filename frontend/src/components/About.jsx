@@ -12,132 +12,137 @@ export default function About({ onNavigateToAbout }) {
   ];
 
   return (
-    <section className="about-precision-section" id="about-precision">
-      <div className="container about-layout-flow">
-        {/* Clean Architectural 2-Column Editorial Layout: Single Facility Photo + Details */}
-        <div className="about-editorial-grid">
-          <figure className="about-editorial-figure">
-            <div className="about-office-photo-wrap">
-              <img
-                src="/images/facility/alliance-office.webp"
-                srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
-                sizes="(max-width: 992px) 100vw, 580px"
-                width="1280"
-                height="853"
-                loading="lazy"
-                decoding="async"
-                alt="Alliance CNC Office and Architectural Consultation Studio in Nedumangad, Trivandrum"
-                className="about-office-photo"
-              />
-            </div>
-            <figcaption className="about-office-caption">
-              Alliance Office &amp; CNC Consultation Desk — Nedumangad, Trivandrum
-            </figcaption>
-          </figure>
-
-          <div className="about-editorial-body">
-            <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · FACTORY DIRECT</span>
-            <h2 className="about-main-heading">
-              Industrial CNC Cutting &amp; Precision Fabrication
-            </h2>
-            <p className="about-main-desc">
-              Factory-direct CNC cutting, fiber laser slicing, and surface engraving across wood, acrylic, ACP, metal, and glass/mirror.
-            </p>
-
-            <div className="about-editorial-stats" aria-label="Facility track record">
-              <div className="about-editorial-stat">
-                <span className="stat-number">100+</span>
-                <span className="stat-text">Projects Delivered</span>
+    <>
+      {/* Section 1: Corporate Office & Engineering Overview */}
+      <section className="about-precision-section" id="about-precision">
+        <div className="container about-layout-flow">
+          <div className="about-editorial-grid">
+            <figure className="about-editorial-figure">
+              <div className="about-office-photo-wrap">
+                <img
+                  src="/images/facility/alliance-office.webp"
+                  srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+                  sizes="(max-width: 992px) 100vw, 580px"
+                  width="1280"
+                  height="853"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Alliance CNC Office and Architectural Consultation Studio in Nedumangad, Trivandrum"
+                  className="about-office-photo"
+                />
               </div>
-              <div className="about-editorial-stat">
-                <span className="stat-number">15+</span>
-                <span className="stat-text">Years Experience</span>
-              </div>
-              <div className="about-editorial-stat">
-                <span className="stat-number">100%</span>
-                <span className="stat-text">In-House Machining</span>
-              </div>
-            </div>
+              <figcaption className="about-office-caption">
+                Alliance Office &amp; Consultation Studio — Nedumangad, Trivandrum
+              </figcaption>
+            </figure>
 
-            <div className="about-editorial-values">
-              {values.map((v, i) => (
-                <div key={i} className="about-editorial-value-item">
-                  <h3 className="about-editorial-value-title">{v.title}</h3>
-                  <p className="about-editorial-value-desc">{v.desc}</p>
+            <div className="about-editorial-body">
+              <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · FACTORY DIRECT</span>
+              <h2 className="about-main-heading">
+                Industrial CNC Cutting &amp; Precision Fabrication
+              </h2>
+              <p className="about-main-desc">
+                Alliance operates an integrated CNC machining and fabrication studio delivering multi-axis cutting, fiber laser metal slicing, and surface engraving across wood, acrylic, ACP, metal, and glass/mirror.
+              </p>
+
+              <div className="about-editorial-stats" aria-label="Facility track record">
+                <div className="about-editorial-stat">
+                  <span className="stat-number">100+</span>
+                  <span className="stat-text">Projects Delivered</span>
                 </div>
-              ))}
-            </div>
+                <div className="about-editorial-stat">
+                  <span className="stat-number">15+</span>
+                  <span className="stat-text">Years Experience</span>
+                </div>
+                <div className="about-editorial-stat">
+                  <span className="stat-number">100%</span>
+                  <span className="stat-text">Factory Direct</span>
+                </div>
+              </div>
 
-            <div className="about-editorial-links">
-              <a href="tel:+918891790094" className="about-plain-link">
-                <i className="fa-solid fa-phone" aria-hidden="true"></i>
-                <span>+91 88917 90094</span>
-              </a>
-              <a href="tel:+919746090044" className="about-plain-link">
-                <i className="fa-solid fa-phone" aria-hidden="true"></i>
-                <span>+91 97460 90044</span>
-              </a>
-              <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="about-plain-link is-whatsapp">
-                <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                <span>WhatsApp Desk</span>
-              </a>
+              <div className="about-editorial-values">
+                {values.map((v, i) => (
+                  <div key={i} className="about-editorial-value-item">
+                    <h3 className="about-editorial-value-title">{v.title}</h3>
+                    <p className="about-editorial-value-desc">{v.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="about-editorial-links">
+                <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="about-corp-btn">
+                  <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                  <span>WhatsApp Desk</span>
+                </a>
+                <a href="tel:+918891790094" className="about-plain-link">
+                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                  <span>+91 88917 90094</span>
+                </a>
+                <a href="tel:+919746090044" className="about-plain-link">
+                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                  <span>+91 97460 90044</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Alliance In-House Machinery Fleet Showcase */}
-        <div className="home-machinery-showcase">
-          <div className="home-machinery-header">
-            <h3 className="home-machinery-title">In-House Machinery &amp; Specialized Systems</h3>
-            <p className="home-machinery-sub">
-              Dedicated fiber laser cutting, CO2 laser engraving, rotary wood carving, industrial 3D printing, and epoxy resin stations under one roof.
-            </p>
+      {/* Section 2: Dedicated Partitioned In-House Machinery Showcase */}
+      <section className="home-machinery-section" id="machinery-fleet">
+        <div className="container">
+          <div className="home-machinery-showcase">
+            <div className="home-machinery-header">
+              <span className="about-eyebrow-plain">PRODUCTION EQUIPMENT</span>
+              <h3 className="home-machinery-title">In-House Machinery &amp; Specialized Systems</h3>
+              <p className="home-machinery-sub">
+                Dedicated fiber laser cutting, CO2 laser engraving, rotary wood carving, industrial 3D printing, and epoxy resin stations under one roof.
+              </p>
+            </div>
+            <AutoCarousel
+              items={MACHINERY_FLEET}
+              speed={30}
+              ariaLabel="Alliance In-House Machinery Fleet"
+              itemClassName="carousel-slide-machinery"
+              renderItem={(m) => (
+                <article className="machinery-carousel-card carousel-card-fill">
+                  <div className="machinery-card-media">
+                    <img
+                      src={m.img}
+                      srcSet={getResponsiveSrcSet(m.img)}
+                      sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                      width="640"
+                      height="400"
+                      alt={m.title}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                      className="machinery-card-img"
+                    />
+                  </div>
+                  <div className="machinery-card-body">
+                    <h4 className="machinery-card-title">{m.title}</h4>
+                    <p className="machinery-card-desc">{m.desc}</p>
+                  </div>
+                </article>
+              )}
+            />
           </div>
-          <AutoCarousel
-            items={MACHINERY_FLEET}
-            speed={30}
-            ariaLabel="Alliance In-House Machinery Fleet"
-            itemClassName="carousel-slide-machinery"
-            renderItem={(m) => (
-              <article className="machinery-carousel-card carousel-card-fill">
-                <div className="machinery-card-media">
-                  <img
-                    src={m.img}
-                    srcSet={getResponsiveSrcSet(m.img)}
-                    sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
-                    width="640"
-                    height="400"
-                    alt={m.title}
-                    loading="lazy"
-                    decoding="async"
-                    draggable="false"
-                    className="machinery-card-img"
-                  />
-                </div>
-                <div className="machinery-card-body">
-                  <h4 className="machinery-card-title">{m.title}</h4>
-                  <p className="machinery-card-desc">{m.desc}</p>
-                </div>
-              </article>
-            )}
-          />
+
+          {onNavigateToAbout && (
+            <div className="about-discover-wrap" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
+              <button
+                type="button"
+                className="btn btn-pill-sage"
+                onClick={onNavigateToAbout}
+              >
+                <span>Explore More About Us &amp; CNC Machinery</span>
+                <span className="arrow-icon">➔</span>
+              </button>
+            </div>
+          )}
         </div>
-
-        {/* View Full Story Action */}
-        {onNavigateToAbout && (
-          <div className="about-discover-wrap" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            <button 
-              type="button" 
-              className="btn btn-pill-sage"
-              onClick={onNavigateToAbout}
-            >
-              <span>Explore More About Us &amp; CNC Machinery</span>
-              <span className="arrow-icon">➔</span>
-            </button>
-          </div>
-        )}
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
