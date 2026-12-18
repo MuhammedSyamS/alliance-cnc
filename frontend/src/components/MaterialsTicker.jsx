@@ -50,14 +50,13 @@ export default function MaterialsTicker({ onNavigateToContact }) {
         <div className="materials-group-block">
           <div className="materials-group-header">
             <div className="group-header-left">
-              <span className="materials-group-tag">PROCESS 01</span>
               <h3 className="materials-group-title">
                 Cutting & Engraving
                 <span className="group-count-badge">13 Substrates</span>
               </h3>
             </div>
             <span className="materials-group-note">
-              Full 2D/3D CNC cutting, sizing, routing, and high-accuracy laser surface engraving
+              2D/3D CNC cutting, sizing, routing, and high-accuracy laser surface engraving
             </span>
           </div>
 
@@ -77,14 +76,13 @@ export default function MaterialsTicker({ onNavigateToContact }) {
         <div className="materials-group-block engraving-only-block">
           <div className="materials-group-header">
             <div className="group-header-left">
-              <span className="materials-group-tag specialty-tag">PROCESS 02</span>
               <h3 className="materials-group-title">
                 Engraving Only
-                <span className="group-count-badge gold">No Cutting</span>
+                <span className="group-count-badge">2 Substrates</span>
               </h3>
             </div>
             <span className="materials-group-note">
-              Surface engraving, monogramming, and frosted relief etching only (no glass or mirror cutting)
+              Precision surface engraving, monogramming, and frosted relief etching
             </span>
           </div>
 
@@ -93,7 +91,7 @@ export default function MaterialsTicker({ onNavigateToContact }) {
               <div key={i} className="material-substrate-chip specialty-chip">
                 <div className="substrate-meta">
                   <span className="substrate-name">{name}</span>
-                  <span className="substrate-capability engraving-tag">Engraving Only (No Cutting)</span>
+                  <span className="substrate-capability engraving-tag">Engraving Only</span>
                 </div>
               </div>
             ))}
