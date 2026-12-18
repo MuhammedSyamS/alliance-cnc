@@ -120,7 +120,6 @@ export default function About({ onNavigateToAbout }) {
                     draggable="false"
                     className="machinery-card-img"
                   />
-                  <span className="machinery-cat-pill">{m.category}</span>
                 </div>
                 <div className="machinery-card-body">
                   <h4 className="machinery-card-title">{m.title}</h4>

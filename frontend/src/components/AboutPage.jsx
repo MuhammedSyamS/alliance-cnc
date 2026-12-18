@@ -204,7 +204,6 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
                     draggable="false"
                     className="machinery-card-img"
                   />
-                  <span className="machinery-cat-pill">{m.category}</span>
                 </div>
                 <div className="machinery-card-body">
                   <h3 className="machinery-card-title">{m.title}</h3>
