@@ -1,5 +1,6 @@
 import React from 'react';
 import AutoCarousel from './AutoCarousel';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 export default function ServicesGrid({ onSelectService, onNavigateToServices }) {
   const services = [
@@ -7,28 +8,28 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
       id: 'cnc-engraving',
       title: 'CNC Cutting & 3D Routing',
       desc: 'High-speed CNC sheet cutting, sizing and 3D routing for Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Foam board, and Forex sheet.',
-      img: '/images/craft/laser_wood_plaque.jpg',
+      img: '/images/craft/laser_wood_plaque.webp',
       tag: 'CNC CUTTING PRIORITY'
     },
     {
       id: 'laser-cutting',
       title: 'Fiber Laser Metal Cutting',
       desc: 'Precision laser slicing for Stainless Steel, GI sheet, and metals with mirror-clean, burr-free edge tolerances.',
-      img: '/images/craft/hero_laser_sparks.jpg',
+      img: '/images/craft/hero_laser_sparks.webp',
       tag: 'STAINLESS STEEL • GI SHEET • METAL'
     },
     {
       id: 'laser-printing',
       title: 'Precision Engraving (Glass & Mirror)',
       desc: 'Surface engraving only for Glass and Mirror (no glass cutting), plus deep engraving on Wood, Acrylic, and metals.',
-      img: '/images/craft/laser_metal_ornate.jpg',
+      img: '/images/craft/laser_metal_ornate.webp',
       tag: 'MIRROR & GLASS (ENGRAVING ONLY)'
     },
     {
       id: 'custom-projects',
       title: 'Interior & Facade Design',
       desc: 'Complete architectural interior fit-outs, bespoke commercial joinery, parametric ceilings, and exterior facades.',
-      img: '/assets/images/architectural_facade.jpg',
+      img: '/assets/images/architectural_facade.webp',
       tag: 'INTERIOR • FACADE • JOINERY'
     }
   ];
@@ -67,10 +68,9 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
           </div>
         </div>
 
-        {/* Horizontal Auto-Scrolling Services Carousel */}
         <AutoCarousel
           items={services}
-          speed={32}
+          speed={30}
           ariaLabel="Core CNC Machining and Fabrication Services"
           itemClassName="carousel-slide-service"
           renderItem={(item) => (
@@ -89,8 +89,13 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
               <div className="service-card-img-wrapper">
                 <img
                   src={item.img}
+                  srcSet={getResponsiveSrcSet(item.img)}
+                  sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                  width="640"
+                  height="400"
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   draggable="false"
                   className="service-card-img"
                 />
@@ -112,7 +117,6 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
           )}
         />
 
-        {/* Full Services Page CTA */}
         {onNavigateToServices && (
           <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
             <button

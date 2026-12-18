@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustPillars from './components/TrustPillars';
@@ -9,16 +9,17 @@ import About from './components/About';
 import QuoteContact from './components/QuoteContact';
 import MaterialsTicker from './components/MaterialsTicker';
 import Footer from './components/Footer';
-import ServiceModal from './components/ServiceModal';
-import AboutModal from './components/AboutModal';
-import CncEdgeModal from './components/CncEdgeModal';
 
-// Dedicated Detailed In-Depth Pages
-import AboutPage from './components/AboutPage';
-import ServicesPage from './components/ServicesPage';
-import PortfolioPage from './components/PortfolioPage';
-import ClientTestimonialsPage from './components/ClientTestimonialsPage';
-import ContactPage from './components/ContactPage';
+// Code-split modals & dedicated secondary routes to minimize initial bundle size
+const ServiceModal = lazy(() => import('./components/ServiceModal'));
+const AboutModal = lazy(() => import('./components/AboutModal'));
+const CncEdgeModal = lazy(() => import('./components/CncEdgeModal'));
+
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const ServicesPage = lazy(() => import('./components/ServicesPage'));
+const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
+const ClientTestimonialsPage = lazy(() => import('./components/ClientTestimonialsPage'));
+const ContactPage = lazy(() => import('./components/ContactPage'));
 
 const PAGE_TITLES = {
   home: 'ALLIANCE | Industrial CNC Cutting, Fiber Laser Machining & Architectural Design',
@@ -29,8 +30,16 @@ const PAGE_TITLES = {
   contact: 'Contact & CNC Quote | ALLIANCE Factory Desk, Nedumangad, Trivandrum'
 };
 
+function RouteFallback() {
+  return (
+    <div className="route-loading-fallback" role="status" aria-live="polite">
+      <div className="container">Loading section...</div>
+    </div>
+  );
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home'); // 'home' | 'about' | 'services' | 'work' | 'testimonials' | 'contact'
+  const [currentPage, setCurrentPage] = useState('home');
   const [activeServiceModal, setActiveServiceModal] = useState(null);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [isCncEdgeModalOpen, setIsCncEdgeModalOpen] = useState(false);
@@ -89,120 +98,111 @@ export default function App() {
   return (
     <div className="craft-app-wrapper">
       <a href="#main-content" className="skip-to-content">Skip to main content</a>
-      {/* Modern Dark Header with Alliance Brand, Dynamic Active Navigation & Contact Us CTA */}
-      <Header 
+      <Header
         currentPage={currentPage}
         onNavigate={navigateTo}
         onNavigateToHome={() => navigateTo('home')}
         onNavigateToTestimonials={() => navigateTo('testimonials')}
       />
 
-      {/* DEDICATED IN-DEPTH PAGES */}
-      {currentPage === 'about' && (
+      {currentPage !== 'home' && (
         <main id="main-content">
-          <AboutPage 
-            onBackToHome={() => navigateTo('home', '#about-precision')} 
-            onNavigateToContact={() => navigateTo('contact')}
-          />
+          <Suspense fallback={<RouteFallback />}>
+            {currentPage === 'about' && (
+              <AboutPage
+                onBackToHome={() => navigateTo('home', '#about-precision')}
+                onNavigateToContact={() => navigateTo('contact')}
+              />
+            )}
+
+            {currentPage === 'services' && (
+              <ServicesPage
+                onBackToHome={() => navigateTo('home', '#services-overview')}
+                onNavigateToContact={() => navigateTo('contact')}
+                onSelectServiceModal={(key) => setActiveServiceModal(key)}
+              />
+            )}
+
+            {currentPage === 'work' && (
+              <PortfolioPage
+                onBackToHome={() => navigateTo('home', '#our-work')}
+                onNavigateToContact={() => navigateTo('contact')}
+              />
+            )}
+
+            {currentPage === 'testimonials' && (
+              <ClientTestimonialsPage
+                onBackToHome={() => navigateTo('home', '#testimonials')}
+              />
+            )}
+
+            {currentPage === 'contact' && (
+              <ContactPage
+                onBackToHome={() => navigateTo('home', '#contact')}
+              />
+            )}
+          </Suspense>
         </main>
       )}
 
-      {currentPage === 'services' && (
-        <main id="main-content">
-          <ServicesPage 
-            onBackToHome={() => navigateTo('home', '#services-overview')} 
-            onNavigateToContact={() => navigateTo('contact')}
-            onSelectServiceModal={(key) => setActiveServiceModal(key)}
-          />
-        </main>
-      )}
-
-      {currentPage === 'work' && (
-        <main id="main-content">
-          <PortfolioPage 
-            onBackToHome={() => navigateTo('home', '#our-work')} 
-            onNavigateToContact={() => navigateTo('contact')}
-          />
-        </main>
-      )}
-
-      {currentPage === 'testimonials' && (
-        <main id="main-content">
-          <ClientTestimonialsPage 
-            onBackToHome={() => navigateTo('home', '#testimonials')} 
-          />
-        </main>
-      )}
-
-      {currentPage === 'contact' && (
-        <main id="main-content">
-          <ContactPage 
-            onBackToHome={() => navigateTo('home', '#contact')} 
-          />
-        </main>
-      )}
-
-      {/* HOME PAGE: CONCISE HIGH-IMPACT SUMMARY OF ALL SECTIONS */}
       {currentPage === 'home' && (
         <main id="main-content">
-          {/* 1. HERO: CNC & Laser Cutting Video Backdrop, Headline, Capabilities & Metrics */}
           <Hero onNavigate={navigateTo} />
 
-          {/* 2. CLIENTS & ENTERPRISE LOGO SHOWCASE: Positioned Under Hero */}
-          <ClientLogoMarquee 
-            onNavigateToTestimonials={() => navigateTo('testimonials')} 
+          <ClientLogoMarquee
+            onNavigateToTestimonials={() => navigateTo('testimonials')}
           />
 
-          {/* 3. ABOUT US SUMMARY: Engineering Vision, Facility Standards, Core Values & Metrics */}
-          <About 
-            onOpenAboutDetails={() => setIsAboutModalOpen(true)} 
+          <About
+            onOpenAboutDetails={() => setIsAboutModalOpen(true)}
             onNavigateToAbout={() => navigateTo('about')}
           />
 
-          {/* 4. CAPABILITIES & TRUST PILLARS */}
           <TrustPillars />
 
-          {/* 5. SERVICES SUMMARY: Core Services (CNC Router, Laser Cutting, Interior Fit-Outs, Exterior Facades) */}
-          <ServicesGrid 
-            onSelectService={(key) => setActiveServiceModal(key)} 
+          <ServicesGrid
+            onSelectService={(key) => setActiveServiceModal(key)}
             onNavigateToServices={() => navigateTo('services')}
           />
 
-          {/* 6. OUR WORK SUMMARY: Before & After Transformations & Flagship Projects */}
-          <Portfolio 
+          <Portfolio
             onNavigateToPortfolio={() => navigateTo('work')}
           />
 
-          {/* 7. CONTACT US SUMMARY: Direct Inquiry, WhatsApp Desk, Location & Map */}
-          <QuoteContact 
+          <QuoteContact
             onNavigateToContact={() => navigateTo('contact')}
           />
 
-          {/* 8. MATERIALS SUMMARY TICKER */}
           <MaterialsTicker onNavigateToContact={() => navigateTo('contact')} />
         </main>
       )}
 
-      {/* Dark Modern Footer with Full Navigation */}
-      <Footer 
-        onNavigate={navigateTo} 
-        onNavigateToTestimonials={() => navigateTo('testimonials')} 
+      <Footer
+        onNavigate={navigateTo}
+        onNavigateToTestimonials={() => navigateTo('testimonials')}
       />
 
-      {/* Technical Modals */}
-      <AboutModal 
-        isOpen={isAboutModalOpen} 
-        onClose={() => setIsAboutModalOpen(false)} 
-      />
-      <CncEdgeModal 
-        isOpen={isCncEdgeModalOpen} 
-        onClose={() => setIsCncEdgeModalOpen(false)} 
-      />
-      <ServiceModal 
-        serviceKey={activeServiceModal} 
-        onClose={() => setActiveServiceModal(null)}
-        onRequestQuote={() => navigateTo('contact')}
-      />
+      <Suspense fallback={null}>
+        {isAboutModalOpen && (
+          <AboutModal
+            isOpen={isAboutModalOpen}
+            onClose={() => setIsAboutModalOpen(false)}
+          />
+        )}
+        {isCncEdgeModalOpen && (
+          <CncEdgeModal
+            isOpen={isCncEdgeModalOpen}
+            onClose={() => setIsCncEdgeModalOpen(false)}
+          />
+        )}
+        {activeServiceModal && (
+          <ServiceModal
+            serviceKey={activeServiceModal}
+            onClose={() => setActiveServiceModal(null)}
+            onRequestQuote={() => navigateTo('contact')}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

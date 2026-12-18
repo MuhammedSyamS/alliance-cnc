@@ -1,5 +1,6 @@
 import React from 'react';
 import AutoCarousel from './AutoCarousel';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
   const capabilityHighlights = [
@@ -8,28 +9,28 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       tag: 'PRIORITY #1',
       title: 'CNC Sheet Cutting',
       desc: 'Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum Board, Foam Board & Forex Sheet',
-      img: '/assets/images/cnc_machinery.jpg'
+      img: '/assets/images/cnc_machinery.webp'
     },
     {
       id: 'cap-laser',
       tag: 'FIBER LASER',
       title: 'Metal Sheet Slicing',
       desc: 'Stainless Steel, GI Sheet, Brass & Aluminum with clean burr-free edges',
-      img: '/images/craft/hero_laser_sparks.jpg'
+      img: '/images/craft/hero_laser_sparks.webp'
     },
     {
       id: 'cap-engrave',
       tag: 'ENGRAVING ONLY',
       title: 'Mirror & Glass Etching',
       desc: 'High-detail surface engraving only for Mirror and Glass (no glass cutting)',
-      img: '/images/craft/laser_metal_ornate.jpg'
+      img: '/images/craft/laser_metal_ornate.webp'
     },
     {
       id: 'cap-interior',
       tag: 'TURNKEY DESIGN',
       title: 'Interiors & Facades',
       desc: 'Custom parametric ceilings, jali partitions, commercial counters & ACP envelopes',
-      img: '/assets/images/commercial_fitout.jpg'
+      img: '/assets/images/commercial_fitout.webp'
     }
   ];
 
@@ -40,7 +41,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       title: 'Industrial CNC Cutting & 3D Routing (Priority #1)',
       tagline: 'Primary Heavy-Duty CNC Cutting, Sizing & High-Accuracy 3D Routing',
       desc: 'CNC cutting is our primary facility priority. Our industrial CNC machining systems execute precision sizing, sheet nesting, multi-depth relief carving, parametric wave contours, and intricate jali fretwork across all architectural flat sheets.',
-      img: '/images/craft/laser_wood_plaque.jpg',
+      img: '/images/craft/laser_wood_plaque.webp',
       substrates: ['Wood (Solid & Engineered)', 'Acrylic Sheets', 'ACP (Aluminium Composite)', 'MDF & Plywood', 'WPC & PVC Boards', 'Gypsum Board', 'Foam Board & Forex Sheet'],
       applications: [
         '3D Parametric Wall & Ceiling Acoustic Baffles',
@@ -61,7 +62,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       title: 'Precision Fiber Laser Metal Cutting',
       tagline: 'High-Output Sheet Metal, GI Sheet & Stainless Steel Slicing',
       desc: 'Utilizing state-of-the-art fiber laser cutting technology with high-purity nitrogen assist gas, Alliance cuts sheet metals with zero thermal distortion, razor-sharp geometric corners, and burr-free edges ready for immediate assembly.',
-      img: '/images/craft/hero_laser_sparks.jpg',
+      img: '/images/craft/hero_laser_sparks.webp',
       substrates: ['Stainless Steel (SS 304 / SS 316)', 'GI Sheet (Galvanised Iron)', 'Industrial Metal & Carbon Steel', 'Architectural Brass & Bronze'],
       applications: [
         'Luxury Villa Main Entry Doors & Ornate Metal Gates',
@@ -82,7 +83,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       title: 'Precision Engraving (Mirror, Glass & Rigid Substrates)',
       tagline: 'Surface Engraving Only on Glass & Mirror (No Glass Cutting)',
       desc: 'Specializing in surface engraving only for Glass and Mirror panels (we do not offer glass or mirror cutting), along with high-definition deep relief engraving across Wood, Acrylic, and metals.',
-      img: '/images/craft/laser_metal_ornate.jpg',
+      img: '/images/craft/laser_metal_ornate.webp',
       substrates: ['Mirror (Engraving Only, No Cutting)', 'Glass (Engraving Only, No Cutting)', 'Clear & Frosted Acrylic', 'Natural Wood & Veneer', 'Stainless Steel & Metals'],
       applications: [
         'Flagship Retail Visual Merchandising Panels',
@@ -103,7 +104,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       title: 'Turnkey Luxury Interior Fit-Outs & Custom Millwork',
       tagline: 'End-to-End Architectural Execution for Flagships & Luxury Residences',
       desc: 'Alliance engineers complete turnkey interior spatial packages. We combine our in-house CNC and laser manufacturing with experienced Kerala joinery masters to fabricate display islands, acoustic ceilings, and luxury architectural fitouts.',
-      img: '/assets/images/commercial_fitout.jpg',
+      img: '/assets/images/commercial_fitout.webp',
       substrates: ['Mixed Media: Hardwood + Brass + Acrylic + Glass', 'Corian Curved Solid Surface', 'High-Pressure Laminates', 'Powder-Coated Structural Steel'],
       applications: [
         'International Retail Boutiques (Adidas, Bain de Mer, Artdeco, Reebok)',
@@ -124,7 +125,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       title: 'Architectural Exterior Facades & Ceilings',
       tagline: 'Engineered Weather-Proof Building Envelopes & Parametric Coffered Ceilings',
       desc: 'We engineer large-format exterior perforated ACP envelopes, climate-resilient sunscreens, and 3D interlocking coffered ceiling matrices designed to withstand wind loads, monsoon humidity, and thermal expansion.',
-      img: '/images/Works Done/20220428_111750.jpg',
+      img: '/images/Works Done/20220428_111750.webp',
       substrates: ['Exterior Grade PVDF-Coated ACP', 'Structural Aluminum Sub-Framing', 'Monsoon-Treated Marine Timber', 'High-Density Compact Laminates'],
       applications: [
         'Commercial Building Exterior Facades & Louver Screens',
@@ -234,7 +235,17 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
             renderItem={(cap) => (
               <article className="capability-carousel-card carousel-card-fill">
                 <div className="capability-card-media">
-                  <img src={cap.img} alt={cap.title} loading="lazy" draggable="false" />
+                  <img
+                    src={cap.img}
+                    srcSet={getResponsiveSrcSet(cap.img)}
+                    sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                    width="640"
+                    height="400"
+                    alt={cap.title}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
                   <span className="capability-card-tag">{cap.tag}</span>
                 </div>
                 <div className="capability-card-body">
@@ -334,11 +345,16 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
                 {/* Image & Machine Specs Column */}
                 <div className="service-detail-media">
                   <div style={{ borderRadius: '18px', overflow: 'hidden', boxShadow: '0 12px 35px rgba(0,0,0,0.1)', border: '1px solid #dbe5d8', marginBottom: '1.5rem', maxHeight: '340px' }}>
-                    <img 
-                      src={srv.img} 
-                      alt={srv.title} 
+                    <img
+                      src={srv.img}
+                      srcSet={getResponsiveSrcSet(srv.img)}
+                      sizes="(max-width: 992px) 94vw, 560px"
+                      width="640"
+                      height="340"
+                      alt={srv.title}
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
 

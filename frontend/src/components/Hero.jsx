@@ -1,11 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 const MOBILE_VIDEO_QUERY = '(max-width: 1024px) and (orientation: portrait), (max-width: 520px)';
 const LANDSCAPE_VIDEO_SRC = '/assets/video/Alliance-video.mp4?v=2';
 const MOBILE_VIDEO_SRC = '/assets/video/Alliance-video-mobile.mp4?v=2';
+const HERO_POSTER_URL = '/images/craft/hero_laser_sparks.webp';
 
 export default function Hero({ onNavigate }) {
   const [isScrolledDown, setIsScrolledDown] = useState(false);
+  const [enableVideo, setEnableVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [isMobileVideo, setIsMobileVideo] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia(MOBILE_VIDEO_QUERY).matches;
@@ -18,6 +22,7 @@ export default function Hero({ onNavigate }) {
     const mql = window.matchMedia(MOBILE_VIDEO_QUERY);
     const updateVideoSource = (e) => {
       setIsMobileVideo(e.matches);
+      setVideoReady(false);
     };
 
     setIsMobileVideo(mql.matches);
@@ -29,9 +34,38 @@ export default function Hero({ onNavigate }) {
     return () => mql.removeListener(updateVideoSource);
   }, []);
 
+  // Defer background video fetch until initial paint & main thread settle
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reducedMotion || saveData) return undefined;
+
+    let cancelled = false;
+    let timerId = 0;
+    const activate = () => {
+      if (!cancelled) setEnableVideo(true);
+    };
+
+    const scheduleAfterLoad = () => {
+      timerId = window.setTimeout(activate, 2200);
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleAfterLoad();
+    } else {
+      window.addEventListener('load', scheduleAfterLoad, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+      window.removeEventListener('load', scheduleAfterLoad);
+    };
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
-      // Hide video once the user scrolls down past the initial screen threshold
       const scrolled = window.scrollY > 40;
       setIsScrolledDown(scrolled);
       if (videoRef.current) {
@@ -39,22 +73,19 @@ export default function Hero({ onNavigate }) {
           if (!videoRef.current.paused) {
             videoRef.current.pause();
           }
-        } else {
-          if (videoRef.current.paused) {
-            videoRef.current.play().catch(() => {});
-          }
+        } else if (enableVideo && videoRef.current.paused) {
+          videoRef.current.play().catch(() => {});
         }
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    // Run once on initial render and whenever video source swaps
-    handleScroll();
+    if (window.scrollY > 40) setIsScrolledDown(true);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [isMobileVideo]);
+  }, [isMobileVideo, enableVideo]);
 
   const videoSrc = isMobileVideo ? MOBILE_VIDEO_SRC : LANDSCAPE_VIDEO_SRC;
 
@@ -67,28 +98,42 @@ export default function Hero({ onNavigate }) {
 
   return (
     <section className="minimal-hero" id="hero">
-      {/* Cinematic Machine & Craft Video Backdrop (Shown ONLY on 1st screen, fades & pauses when scrolled down) */}
+      {/* Cinematic Machine & Craft Backdrop (Instant WebP Poster + Deferred Video ONLY on 1st screen) */}
       <div className={`minimal-hero-bg ${isScrolledDown ? 'is-scrolled-hidden' : ''}`}>
-        <video
-          key={videoSrc}
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/images/craft/hero_laser_sparks.jpg"
-          className="minimal-hero-video"
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+        <img
+          src={HERO_POSTER_URL}
+          srcSet={getResponsiveSrcSet(HERO_POSTER_URL)}
+          sizes="100vw"
+          width="1280"
+          height="714"
+          fetchPriority="high"
+          decoding="async"
+          alt=""
+          aria-hidden="true"
+          className="minimal-hero-video minimal-hero-poster"
+        />
+        {enableVideo && (
+          <video
+            key={videoSrc}
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            onCanPlay={() => setVideoReady(true)}
+            className={`minimal-hero-video minimal-hero-video-stream ${videoReady ? 'is-ready' : ''}`}
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        )}
       </div>
 
       <div className="container minimal-hero-container">
         {/* Main Editorial Content */}
         <div className="minimal-hero-body">
           <h1 className="minimal-hero-title">
-            Industrial CNC Cutting & <br />
+            Industrial CNC Cutting &amp; <br />
             <span className="minimal-hero-accent">Precision Engraving</span>
           </h1>
 
@@ -97,26 +142,36 @@ export default function Hero({ onNavigate }) {
               Priority heavy-duty CNC cutting and high-accuracy engraving across Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Stainless Steel, Metal, GI sheet, Foam board, and Forex sheet, plus engraving only on Mirror and Glass (no glass cutting). Manufactured factory direct in Nedumangad, Trivandrum.
             </span>
             <span className="hero-lead-mobile">
-              Priority CNC cutting & engraving across Wood, Acrylic, ACP, Metal, WPC & GI sheet, plus Mirror & Glass engraving only (no cutting). Nedumangad, Trivandrum.
+              Priority CNC cutting &amp; engraving across Wood, Acrylic, ACP, Metal, WPC &amp; GI sheet, plus Mirror &amp; Glass engraving only (no cutting). Nedumangad, Trivandrum.
             </span>
           </p>
 
           <div className="minimal-hero-cta-group">
-            <a 
-              href="#work" 
+            <a
+              href="#work"
               className="minimal-hero-btn-solid"
-              onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('work'); } }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('work');
+                }
+              }}
             >
               <span>Explore CNC Works</span>
-              <span className="cta-arrow">→</span>
+              <span className="cta-arrow" aria-hidden="true">→</span>
             </a>
-            <a 
-              href="#contact" 
+            <a
+              href="#contact"
               className="minimal-hero-btn-ghost"
-              onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('contact'); } }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }
+              }}
             >
               <span>Request CNC Quote</span>
-              <span className="cta-arrow">→</span>
+              <span className="cta-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -124,7 +179,6 @@ export default function Hero({ onNavigate }) {
         {/* Quiet Minimalist Editorial Baseline (Auto-scrolling carousel on mobile) */}
         <div className="minimal-hero-baseline-wrapper">
           <div className="minimal-hero-baseline">
-            {/* Primary Track */}
             <div className="baseline-track">
               {baselineSpecs.map((spec, i) => (
                 <React.Fragment key={`orig-${i}`}>
@@ -137,7 +191,6 @@ export default function Hero({ onNavigate }) {
               ))}
             </div>
 
-            {/* Cloned Track for continuous seamless infinite auto-scroll carousel on smaller devices */}
             <div className="baseline-track baseline-track-clone" aria-hidden="true">
               {baselineSpecs.map((spec, i) => (
                 <React.Fragment key={`clone-${i}`}>

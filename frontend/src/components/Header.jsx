@@ -14,18 +14,28 @@ export default function Header({
     if (currentPage !== 'home') {
       setActiveSection(currentPage);
       setScrolled(true);
-      return;
+      return undefined;
     }
 
-    const handleScroll = () => {
-      const heroEl = document.getElementById('hero');
-      const halfHero = heroEl ? heroEl.offsetHeight * 0.5 : window.innerHeight * 0.5;
-      setScrolled(window.scrollY >= halfHero);
+    let ticking = false;
+    let cachedHalfHero = window.innerHeight * 0.5;
+    const heroEl = document.getElementById('hero');
+    if (heroEl && heroEl.clientHeight) {
+      cachedHalfHero = heroEl.clientHeight * 0.5;
+    }
 
-      // ScrollSpy to highlight active nav link on Home page
+    const updateOnScroll = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled(y >= cachedHalfHero);
+
+      if (y <= 20) {
+        setActiveSection('hero');
+        return;
+      }
+
       const sections = ['hero', 'testimonials', 'about-precision', 'services-overview', 'our-work', 'contact'];
-      const scrollPos = window.scrollY + 120;
-
+      const scrollPos = y + 120;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPos) {
@@ -35,12 +45,34 @@ export default function Header({
       }
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    const handleResize = () => {
+      if (heroEl && heroEl.clientHeight) {
+        cachedHalfHero = heroEl.clientHeight * 0.5;
+      } else {
+        cachedHalfHero = window.innerHeight * 0.5;
+      }
+      handleScroll();
+    };
+
+    if (window.scrollY > 0) {
+      handleScroll();
+    } else {
+      setScrolled(false);
+      setActiveSection('hero');
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', handleResize);
     };
   }, [currentPage]);
 
@@ -97,7 +129,7 @@ export default function Header({
           {/* Brand Logo: Logo on top, ALLIANCE directly underneath */}
           <a href="#hero" className="craft-brand-logo" onClick={handleBrandClick}>
             <div className="brand-logo-img-wrap">
-              <img src="/assets/logo/alliance%20logo.png" alt="Alliance Logo" className="brand-logo-img" />
+              <img src="/assets/logo/alliance-logo-sm.webp" alt="Alliance Logo" width="34" height="34" className="brand-logo-img" />
             </div>
             <span className="brand-main-name">ALLIANCE</span>
           </a>
@@ -107,7 +139,7 @@ export default function Header({
             <div className="mobile-drawer-header">
               <div className="drawer-logo-wrap" onClick={handleBrandClick} style={{ cursor: 'pointer' }}>
                 <div className="brand-logo-img-wrap small">
-                  <img src="/assets/logo/alliance%20logo.png" alt="Alliance Logo" className="brand-logo-img" />
+                  <img src="/assets/logo/alliance-logo-sm.webp" alt="Alliance Logo" width="30" height="30" className="brand-logo-img" />
                 </div>
                 <span className="mobile-drawer-title">ALLIANCE</span>
               </div>

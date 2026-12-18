@@ -1,5 +1,6 @@
 import React from 'react';
 import AutoCarousel from './AutoCarousel';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 export default function AboutPage({ onBackToHome, onNavigateToContact }) {
   const machinerySpecs = [
@@ -7,7 +8,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
       id: 'cnc-router-5axis',
       title: '5-Axis Multi-Head Industrial CNC Router',
       category: 'CNC Cutting Priority • Wood, Acrylic, ACP, MDF, WPC',
-      img: '/assets/images/cnc_machinery.jpg',
+      img: '/assets/images/cnc_machinery.webp',
       specs: [
         'High-torque 24,000 RPM liquid-cooled ceramic spindle',
         '2500mm × 1300mm vacuum hold-down bed',
@@ -20,7 +21,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
       id: 'fiber-laser-metal',
       title: 'High-Power Fiber Laser Metal Cutting System',
       category: 'Stainless Steel • GI Sheet • Metal',
-      img: '/images/craft/hero_laser_sparks.jpg',
+      img: '/images/craft/hero_laser_sparks.webp',
       specs: [
         'Ultra-narrow beam kerf with burr-free polished edge cut',
         'Precision slicing in Stainless Steel, GI sheet, Brass & Metal',
@@ -33,7 +34,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
       id: 'precision-engraving',
       title: 'Precision Surface Engraving Systems',
       category: 'Mirror & Glass (Engraving Only, No Cutting)',
-      img: '/images/craft/laser_metal_ornate.jpg',
+      img: '/images/craft/laser_metal_ornate.webp',
       specs: [
         'Surface engraving only on Mirror and Glass (no glass cutting)',
         'Deep surface engraving on Wood, Acrylic, and Metals',
@@ -46,7 +47,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
       id: 'finishing-joinery',
       title: 'Dust-Free Climate Polish & Joinery Studio',
       category: 'Turnkey Architectural Finish',
-      img: '/images/craft/workshop_craftsmen.jpg',
+      img: '/images/craft/workshop_craftsmen.webp',
       specs: [
         'Temperature and humidity controlled spray booth',
         'Marine-grade polyurethane (PU) matte and high-gloss coats',
@@ -182,9 +183,15 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
 
             <div className="about-story-media">
               <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 12px 35px rgba(0,0,0,0.1)', border: '1px solid #dbe5d8' }}>
-                <img 
-                  src="/images/craft/workshop_craftsmen.jpg" 
-                  alt="Alliance In-House Craftsmen and Engineers Reviewing Architectural CNC Drawings" 
+                <img
+                  src="/images/craft/workshop_craftsmen.webp"
+                  srcSet={getResponsiveSrcSet('/images/craft/workshop_craftsmen.webp')}
+                  sizes="(max-width: 992px) 100vw, 560px"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Alliance In-House Craftsmen and Engineers Reviewing Architectural CNC Drawings"
                   style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
               </div>
@@ -227,8 +234,13 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
                 <div className="machinery-card-media">
                   <img
                     src={m.img}
+                    srcSet={getResponsiveSrcSet(m.img)}
+                    sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                    width="640"
+                    height="400"
                     alt={m.title}
                     loading="lazy"
+                    decoding="async"
                     draggable="false"
                     className="machinery-card-img"
                   />

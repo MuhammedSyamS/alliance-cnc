@@ -8,7 +8,7 @@ export default function ServicesListNumbered({ onSelectService }) {
       title: 'CNC Cutting (Priority #1)',
       desc: 'High-precision CNC cutting, routing and sizing across all flat sheet and architectural substrates.',
       points: ['Wood & Plywood Cutting', 'Acrylic & ACP Cutting', 'MDF, WPC & PVC Cutting', 'Gypsum, Foam Board & Forex'],
-      img: '/images/craft/laser_wood_plaque.jpg'
+      img: '/images/craft/laser_wood_plaque.webp'
     },
     {
       num: '02',
@@ -16,7 +16,7 @@ export default function ServicesListNumbered({ onSelectService }) {
       title: 'Laser Metal Cutting',
       desc: 'Clean, burr-free industrial cutting for Stainless Steel, GI sheet, and structural metals.',
       points: ['Stainless Steel (SS 304/316)', 'GI Sheet Slicing', 'Metal Fabrication', 'Burr-Free Clean Edges'],
-      img: '/images/craft/hero_laser_sparks.jpg'
+      img: '/images/craft/hero_laser_sparks.webp'
     },
     {
       num: '03',
@@ -24,7 +24,7 @@ export default function ServicesListNumbered({ onSelectService }) {
       title: 'Precision Engraving',
       desc: 'Surface engraving only for Glass and Mirror (no glass cutting), alongside Wood, Acrylic, and metal engraving.',
       points: ['Mirror (Engraving Only, No Cutting)', 'Glass (Engraving Only, No Cutting)', 'Wood & Acrylic 3D Engraving', 'Architectural Branding'],
-      img: '/images/craft/laser_metal_ornate.jpg'
+      img: '/images/craft/laser_metal_ornate.webp'
     },
     {
       num: '04',
@@ -32,7 +32,7 @@ export default function ServicesListNumbered({ onSelectService }) {
       title: 'Custom Architectural Projects',
       desc: 'Bespoke commercial joinery, decorative jali screens, acoustic baffles, and turnkey installations.',
       points: ['Jali Lattice Screens', 'Interior Fit-Outs', 'Exterior Facades', 'Architectural Signage'],
-      img: '/images/craft/laser_tumbler_mug.jpg'
+      img: '/images/craft/laser_tumbler_mug.webp'
     }
   ];
 
@@ -41,7 +41,7 @@ export default function ServicesListNumbered({ onSelectService }) {
       {/* Dark Sub-Header Banner matching mockup */}
       <div className="numbered-services-banner">
         <div className="banner-bg-dark">
-          <img src="/images/craft/hero_laser_sparks.jpg" alt="" className="banner-spark-img" />
+          <img src="/images/craft/hero_laser_sparks.webp" alt="" className="banner-spark-img" loading="lazy" decoding="async" />
           <div className="banner-dark-overlay"></div>
         </div>
         <div className="container banner-text-container">

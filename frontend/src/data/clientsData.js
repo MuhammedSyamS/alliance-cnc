@@ -5,7 +5,7 @@ export const clientsData = [
   {
     id: 'adidas',
     name: 'Adidas Global',
-    logo: '/assets/client logo/Adidas_logo.png',
+    logo: '/assets/client logo/Adidas_logo.webp',
     category: 'Sports & Retail',
     location: 'Kingdom of Bahrain & GCC',
     year: 'Multi-Store Rollouts',
@@ -18,7 +18,7 @@ export const clientsData = [
   {
     id: 'reebok',
     name: 'Reebok',
-    logo: '/assets/client logo/Reebok_logo.png',
+    logo: '/assets/client logo/Reebok_logo.webp',
     category: 'Sports & Retail',
     location: 'Commercial Mall Flagships',
     year: 'Turnkey Retail Fitout',
@@ -31,7 +31,7 @@ export const clientsData = [
   {
     id: 'baindemer',
     name: 'Baindemer Saint-Tropez',
-    logo: '/assets/client logo/BAINDEMER Saint-Tropez Logo.png',
+    logo: '/assets/client logo/BAINDEMER Saint-Tropez Logo.webp',
     category: 'Luxury Retail',
     location: 'Luxury Mall Boutiques',
     year: 'Bespoke Luxury Interior',
@@ -44,7 +44,7 @@ export const clientsData = [
   {
     id: 'kryolan',
     name: 'Kryolan Professional Make-Up',
-    logo: '/assets/client logo/kryolan_logo_transparent.png',
+    logo: '/assets/client logo/kryolan_logo_transparent.webp',
     category: 'Luxury Retail',
     location: 'Professional Beauty Centers',
     year: 'Cosmetic Flagship Spatial',
@@ -57,7 +57,7 @@ export const clientsData = [
   {
     id: 'artdeco',
     name: 'Artdeco Cosmetics',
-    logo: '/assets/client logo/Artdeco-Logo.png',
+    logo: '/assets/client logo/Artdeco-Logo.webp',
     category: 'Luxury Retail',
     location: 'Department Store Counters & Boutiques',
     year: 'Bespoke Retail Fixtures',
@@ -70,7 +70,7 @@ export const clientsData = [
   {
     id: 'olympia-sports',
     name: 'Olympia Sports',
-    logo: '/assets/client logo/Olympia Sports Logo with Racing Stripes.png',
+    logo: '/assets/client logo/Olympia Sports Logo with Racing Stripes.webp',
     category: 'Sports & Retail',
     location: 'Al Liwan, Seef Mall & Galleria',
     year: 'Multi-Location Megastores',
@@ -83,7 +83,7 @@ export const clientsData = [
   {
     id: 'olympia-health',
     name: 'Olympia Health & Fitness',
-    logo: '/assets/client logo/Olympia Health & Fitness Logo.png',
+    logo: '/assets/client logo/Olympia Health & Fitness Logo.webp',
     category: 'Sports & Fitness',
     location: 'Seef District',
     year: 'Commercial Wellness Facility',
@@ -96,7 +96,7 @@ export const clientsData = [
   {
     id: 'olympia-nutrition',
     name: 'Olympia Nutrition',
-    logo: '/assets/client logo/Olympia Nutrition Emblem Logo.png',
+    logo: '/assets/client logo/Olympia Nutrition Emblem Logo.webp',
     category: 'Sports & Fitness',
     location: 'Commercial Retail Locations',
     year: 'Specialty Retail Stores',
@@ -109,7 +109,7 @@ export const clientsData = [
   {
     id: 'big-muscle',
     name: 'Big Muscle Bahrain',
-    logo: '/assets/client logo/Big Muscle Bahrain Fitness Crest.png',
+    logo: '/assets/client logo/Big Muscle Bahrain Fitness Crest.webp',
     category: 'Sports & Fitness',
     location: 'Kingdom of Bahrain',
     year: 'Elite Fitness Center',
@@ -122,7 +122,7 @@ export const clientsData = [
   {
     id: 'athletics-trading',
     name: 'Athletics Trading Co.',
-    logo: '/assets/client logo/Athletics Trading Co. Logo-1.png',
+    logo: '/assets/client logo/Athletics Trading Co. Logo-1.webp',
     category: 'Corporate & Commercial',
     location: 'Commercial District HQ',
     year: 'Corporate Office & Showroom',
@@ -135,7 +135,7 @@ export const clientsData = [
   {
     id: 'cosmetica',
     name: 'Cosmetica Essentials',
-    logo: '/assets/client logo/cosmetica_essentials_transparent.png',
+    logo: '/assets/client logo/cosmetica_essentials_transparent.webp',
     category: 'Luxury Retail',
     location: 'Boutique Beauty Spaces',
     year: 'Luxury Skincare Studio',
@@ -148,7 +148,7 @@ export const clientsData = [
   {
     id: 'healthybite',
     name: 'HealthyBite Coffee Shop',
-    logo: '/assets/client logo/HealthyBite Coffee Shop Logo.png',
+    logo: '/assets/client logo/HealthyBite Coffee Shop Logo.webp',
     category: 'Hospitality & Cafes',
     location: 'Artisanal Cafe Fitout',
     year: 'Hospitality Spatial Design',
@@ -161,7 +161,7 @@ export const clientsData = [
   {
     id: 'bakemate',
     name: 'BakeMate',
-    logo: '/assets/client logo/BakeMate Wheat Emblem Logo.png',
+    logo: '/assets/client logo/BakeMate Wheat Emblem Logo.webp',
     category: 'Hospitality & Cafes',
     location: 'Artisanal Bakery & Patisserie',
     year: 'Commercial Food Retail',
@@ -174,7 +174,7 @@ export const clientsData = [
   {
     id: 'ideal-properties',
     name: 'Ideal Bahrain Properties',
-    logo: '/assets/client logo/Ideal Bahrain Properties Logo.png',
+    logo: '/assets/client logo/Ideal Bahrain Properties Logo.webp',
     category: 'Corporate & Commercial',
     location: 'Financial Harbor & Executive Towers',
     year: 'Corporate Real Estate HQ',
@@ -187,7 +187,7 @@ export const clientsData = [
   {
     id: 'net-lite',
     name: 'Net Lite Trading',
-    logo: '/assets/client logo/Net Lite Trading Logo with Arabic Text.png',
+    logo: '/assets/client logo/Net Lite Trading Logo with Arabic Text.webp',
     category: 'Corporate & Commercial',
     location: 'Commercial Tech Hub',
     year: 'Showroom & Offices',
@@ -200,7 +200,7 @@ export const clientsData = [
   {
     id: 'oxygen-pharmacy',
     name: 'Oxygen Pharmacy',
-    logo: '/assets/client logo/oxygen_pharmacy_transparent.png',
+    logo: '/assets/client logo/oxygen_pharmacy_transparent.webp',
     category: 'Corporate & Commercial',
     location: 'Modern Healthcare Retail',
     year: 'Retail Pharmacy Chain',
@@ -213,7 +213,7 @@ export const clientsData = [
   {
     id: 'benchmark',
     name: 'Benchmark Corporate',
-    logo: '/assets/client logo/benchmark_logo_transparent.png',
+    logo: '/assets/client logo/benchmark_logo_transparent.webp',
     category: 'Corporate & Commercial',
     location: 'Corporate Business Center',
     year: 'Headquarters Interior',
@@ -226,7 +226,7 @@ export const clientsData = [
   {
     id: 'preston-sports',
     name: 'Preston Sports & Energy',
-    logo: '/assets/client logo/Preston Lightning Emblem.png',
+    logo: '/assets/client logo/Preston Lightning Emblem.webp',
     category: 'Sports & Fitness',
     location: 'Athletic Training Facility',
     year: 'Performance Gym Fitout',
@@ -239,7 +239,7 @@ export const clientsData = [
   {
     id: 'spartan-fitness',
     name: 'Spartan Fitness',
-    logo: '/assets/client logo/Spartan Helmet Fitness Logo.png',
+    logo: '/assets/client logo/Spartan Helmet Fitness Logo.webp',
     category: 'Sports & Fitness',
     location: 'Tactical Strength Center',
     year: 'Strength & Conditioning Arena',
@@ -252,7 +252,7 @@ export const clientsData = [
   {
     id: 'funkids',
     name: 'Funkids Activity Center',
-    logo: '/assets/client logo/Funkids Laughing Baby Logo.png',
+    logo: '/assets/client logo/Funkids Laughing Baby Logo.webp',
     category: 'Corporate & Commercial',
     location: 'Children’s Entertainment Center',
     year: 'Activity Center Fitout',

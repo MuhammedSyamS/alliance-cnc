@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import BeforeAfterCard from './BeforeAfterCard';
-import LightboxModal from './LightboxModal';
 import { BEFORE_AFTER_WORKS } from '../data/beforeAfterData';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
+
+const LightboxModal = lazy(() => import('./LightboxModal'));
 
 const ALL_PORTFOLIO_PROJECTS = [
   {
@@ -10,7 +12,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: '3D CNC Milling',
     client: 'Adidas Global Flagship',
     location: 'Al Liwan, Bahrain',
-    img: '/images/Works Done/20220428_111750.jpg',
+    img: '/images/Works Done/20220428_111750.webp',
     material: 'Natural Solid Hardwood & High-Load Trussing',
     scope: 'Spectacular geometric 3D parametric wooden coffered ceiling milled with micro-precision on multi-axis CNC machinery, paired with integrated recessed spotlight matrices.',
     specs: ['Interlocking 3D Diamond Grid', 'Multi-Axis CNC Milling', 'Integrated Gimbal Spotlight Matrix', 'Polyurethane High-Traffic Coat', 'Factory Pre-Fabricated Interlocking Joints']
@@ -21,7 +23,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: 'Luxury Retail Joinery',
     client: 'Bain de Mer France',
     location: 'Marasi Galleria, Bahrain',
-    img: '/images/Works Done/Baindaimer.jpg',
+    img: '/images/Works Done/Baindaimer.webp',
     material: 'CNC Fluted Wall Panels, Terrazzo, Minimalist Steel',
     scope: 'Turnkey architectural fitout for the French Riviera luxury resort wear icon. Features custom CNC fluted wall paneling, perimeter recessed cove lighting, and minimalist terrazzo cash counter.',
     specs: ['CNC Fluted Feature Wall', 'Recessed Micro-Cove Lighting', 'Custom Terrazzo Cash-Wrap', 'Matte Black Display Racks', 'Invisible Joint Edge Banding']
@@ -32,7 +34,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: 'Commercial Fit-Out',
     client: 'Artdeco Cosmetics Europe',
     location: 'Premier Department Store',
-    img: '/images/Works Done/Artdeco 2.jpg',
+    img: '/images/Works Done/Artdeco 2.webp',
     material: 'Multi-Tier Acrylic Trays, Corian Cash-Wrap, LED Channels',
     scope: 'Curved solid surface Corian cash-wrap, backlit visual acrylic lightboxes, multi-tier cosmetic trays, and high-gloss enamel millwork executed with millimeter tolerances.',
     specs: ['Curved Solid Surface Routing', 'Multi-Tier Acrylic Trays', 'Backlit Visual Lightboxes', 'High-Gloss Enamel Millwork', 'Direct Integrated LED Driver Pockets']
@@ -43,7 +45,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: 'Commercial Fit-Out',
     client: 'Reebok International',
     location: 'Commercial Mall Flagship',
-    img: '/images/Works Done/Reebok.JPG',
+    img: '/images/Works Done/Reebok.webp',
     material: 'Architectural Timber Baffles & Display Modules',
     scope: 'Turnkey architectural joinery, modular acoustic ceiling baffles, laser-marked metal logo elements, and custom high-traffic commercial retail wall display fixtures.',
     specs: ['Acoustic Cloud Baffles', 'Precision CNC Joinery', 'Recessed LED Strips', 'Custom Display Fixtures', 'Durable Scratch-Resistant Clear Coat']
@@ -54,7 +56,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: 'Luxury Retail Joinery',
     client: 'Bain de Mer France',
     location: 'Marasi Galleria, Bahrain',
-    img: '/images/Works Done/20211103_095608.jpg',
+    img: '/images/Works Done/20211103_095608.webp',
     material: 'Custom CNC Fluted Hardwood, Brass Inlays, Terrazzo',
     scope: 'Full comprehensive floor-to-ceiling execution showing perimeter garment display bays, fluted timber cladding, cashier joinery, and architectural ceiling details.',
     specs: ['Bespoke Cash-Wrap Island', 'Perimeter LED Lighting Cove', 'Concealed Storage Millwork', 'Architectural Brass Metal Trims']
@@ -65,7 +67,7 @@ const ALL_PORTFOLIO_PROJECTS = [
     category: 'Commercial Fit-Out',
     client: 'Artdeco Cosmetics Europe',
     location: 'Premier Department Store',
-    img: '/images/Works Done/Artdeco.jpg',
+    img: '/images/Works Done/Artdeco.webp',
     material: 'Curved Acrylic, High-Gloss Polyurethane, LED Matrices',
     scope: 'Front perspective highlighting the organic curved Corian countertops, mirror-finish stainless steel inlays, and backlit cosmetic presentation displays.',
     specs: ['Thermoformed Acrylic Radii', 'Recessed Floor Lighting', 'Dust-Proof Product Cavities', 'Matte White Polyurethane Spray Finish']
@@ -216,8 +218,13 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
                     <div className="portfolio-project-media">
                       <img
                         src={project.img}
+                        srcSet={getResponsiveSrcSet(project.img)}
+                        sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 440px"
+                        width="640"
+                        height="400"
                         alt={`${project.title} - ${project.client}`}
                         loading="lazy"
+                        decoding="async"
                       />
                       <span className="portfolio-project-cat">{project.category}</span>
                     </div>
@@ -297,10 +304,12 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
 
       {/* Full Lightbox Specification Modal */}
       {activeLightbox && (
-        <LightboxModal 
-          item={activeLightbox} 
-          onClose={() => setActiveLightbox(null)} 
-        />
+        <Suspense fallback={null}>
+          <LightboxModal
+            item={activeLightbox}
+            onClose={() => setActiveLightbox(null)}
+          />
+        </Suspense>
       )}
 
     </div>

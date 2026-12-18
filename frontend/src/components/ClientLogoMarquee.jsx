@@ -51,11 +51,14 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
               title={`View ${client.name} Case Study & Testimonial`}
             >
               <div className="client-card-img-box">
-                <img 
-                  src={client.logo} 
-                  alt={`${client.name} Logo`} 
-                  className="client-card-img" 
+                <img
+                  src={client.logo}
+                  alt={`${client.name} Logo`}
+                  width="56"
+                  height="56"
+                  className="client-card-img"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="client-card-info">
@@ -87,11 +90,14 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
               title={`View ${client.name} Case Study & Testimonial`}
             >
               <div className="client-card-img-box">
-                <img 
-                  src={client.logo} 
-                  alt={`${client.name} Logo`} 
-                  className="client-card-img" 
+                <img
+                  src={client.logo}
+                  alt={`${client.name} Logo`}
+                  width="56"
+                  height="56"
+                  className="client-card-img"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="client-card-info">
@@ -106,10 +112,10 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
       {/* Action Button Under Scrolling Tracks & Proof Strip */}
       <div className="container">
         <div className="client-marquee-bottom-actions">
-          <button 
+          <button
+            type="button"
             className="btn btn-pill-sage client-view-all-btn"
             onClick={onNavigateToTestimonials}
-            aria-label="View all client stories and testimonials"
           >
             <span className="client-btn-text-desktop">View All 20+ Client Stories & Testimonials</span>
             <span className="client-btn-text-mobile">View Client Stories</span>

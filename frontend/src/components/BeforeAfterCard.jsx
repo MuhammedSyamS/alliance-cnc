@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 export default function BeforeAfterCard({ item, onOpenLightbox }) {
   const [sliderPos, setSliderPos] = useState(50);
@@ -82,11 +83,16 @@ export default function BeforeAfterCard({ item, onOpenLightbox }) {
       >
         {/* AFTER Image (Full width background) */}
         <div className="ba-img-layer after-layer">
-          <img 
-            src={item.afterImg} 
-            alt={`${item.title} - Completed Turnkey Space`} 
+          <img
+            src={item.afterImg}
+            srcSet={getResponsiveSrcSet(item.afterImg)}
+            sizes="(max-width: 768px) 94vw, 600px"
+            width="640"
+            height="400"
+            alt={`${item.title} - Completed Turnkey Space`}
             className="ba-viewport-img"
             loading="lazy"
+            decoding="async"
           />
           <div className="ba-corner-badge after-badge">
             <i className="fa-solid fa-circle-check text-crimson"></i>
@@ -99,11 +105,16 @@ export default function BeforeAfterCard({ item, onOpenLightbox }) {
           className="ba-img-layer before-layer"
           style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
         >
-          <img 
-            src={item.beforeImg} 
-            alt={`${item.title} - Raw Site / Before`} 
+          <img
+            src={item.beforeImg}
+            srcSet={getResponsiveSrcSet(item.beforeImg)}
+            sizes="(max-width: 768px) 94vw, 600px"
+            width="640"
+            height="400"
+            alt={`${item.title} - Raw Site / Before`}
             className="ba-viewport-img"
             loading="lazy"
+            decoding="async"
           />
           <div className="ba-corner-badge before-badge">
             <i className="fa-solid fa-clock-rotate-left"></i>

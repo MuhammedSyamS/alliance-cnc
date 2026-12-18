@@ -17,7 +17,7 @@ const FLAGSHIP_PROJECTS = [
       'Terrazzo Cash-Wrap Counter with Embedded Brand Detailing',
       'Integrated Minimalist Matte Black Garment Display Rails'
     ],
-    fullImg: '/images/Works Done/20211103_095608.jpg',
+    fullImg: '/images/Works Done/20211103_095608.webp',
     badge: 'FRENCH LUXURY BOUTIQUE'
   },
   {
@@ -35,7 +35,7 @@ const FLAGSHIP_PROJECTS = [
       'Natural Solid Wood Grain High-Traffic Polyurethane Finish',
       'Full CAD/CAM Vector Engineering & Rapid Site Assembly'
     ],
-    fullImg: '/images/Works Done/20220428_111750.jpg',
+    fullImg: '/images/Works Done/20220428_111750.webp',
     badge: 'PARAMETRIC CEILING'
   },
   {
@@ -53,7 +53,7 @@ const FLAGSHIP_PROJECTS = [
       'Modular Low-Profile Children Apparel Racks & Plinths',
       'High-Gloss Polished Marble Floor Transition Framing'
     ],
-    fullImg: '/images/Works Done/Adidas Kids.jpg',
+    fullImg: '/images/Works Done/Adidas Kids.webp',
     badge: 'LANDMARK FLAGSHIP'
   },
   {
@@ -71,7 +71,7 @@ const FLAGSHIP_PROJECTS = [
       'Wire-Mesh Industrial Column Encapsulation & Fixtures',
       'Over 9,000 Sq. Ft. Commercial Footfall Optimization'
     ],
-    fullImg: '/images/Works Done/olymbia Sports.jpg',
+    fullImg: '/images/Works Done/olymbia Sports.webp',
     badge: 'MEGA RETAIL FITOUT'
   },
   {
@@ -89,7 +89,7 @@ const FLAGSHIP_PROJECTS = [
       'High-Gloss Architectural Enamel Millwork Finish',
       'Full Turnkey Execution from Spatial Layout to Handover'
     ],
-    fullImg: '/images/Works Done/Cosmetica.jpg',
+    fullImg: '/images/Works Done/Cosmetica.webp',
     badge: 'PRESTIGE COSMETICS'
   },
   {
@@ -107,7 +107,7 @@ const FLAGSHIP_PROJECTS = [
       'Specialized Anti-Microbial Heavy Impact Rubber Flooring',
       'Integrated HVAC Exhaust Plenum Concealment'
     ],
-    fullImg: '/images/Works Done/Olymbia Health  Center.JPG',
+    fullImg: '/images/Works Done/Olymbia Health  Center.webp',
     badge: 'COMMERCIAL FITNESS'
   },
   {
@@ -125,7 +125,7 @@ const FLAGSHIP_PROJECTS = [
       'Natural Pine & Oak Footwear Trying Benches with Storage',
       'Global Audit-Compliant Architectural Millwork Standards'
     ],
-    fullImg: '/images/Works Done/20220428_111733.jpg',
+    fullImg: '/images/Works Done/20220428_111733.webp',
     badge: 'RETAIL ENGINEERING'
   },
   {
@@ -143,7 +143,7 @@ const FLAGSHIP_PROJECTS = [
       'Custom Track Lighting Distribution & Open Ceiling Design',
       'Turnkey Delivery with Zero Operational Disruption'
     ],
-    fullImg: '/images/Works Done/Reebok 2.JPG',
+    fullImg: '/images/Works Done/Reebok 2.webp',
     badge: 'MULTI-BRAND FLAGSHIP'
   }
 ];

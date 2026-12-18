@@ -1,4 +1,5 @@
 import React from 'react';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
   const values = [
@@ -58,9 +59,15 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
         <div className="about-columns-grid">
           <div className="about-media-col">
             <div className="workshop-img-frame">
-              <img 
-                src="/images/craft/workshop_craftsmen.jpg" 
-                alt="Craftsmen and Engineers Reviewing Architectural CNC Drawings" 
+              <img
+                src="/images/craft/workshop_craftsmen.webp"
+                srcSet={getResponsiveSrcSet('/images/craft/workshop_craftsmen.webp')}
+                sizes="(max-width: 992px) 100vw, 560px"
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
+                alt="Craftsmen and Engineers Reviewing Architectural CNC Drawings"
                 className="workshop-main-img"
               />
               <div className="workshop-caption-overlay">
@@ -89,9 +96,15 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
         {/* Alliance Production Hub & Infrastructure Spotlight */}
         <div className="founder-spotlight-card company-hub-card">
           <div className="founder-portrait-col">
-            <img 
-              src="/assets/images/cnc_machinery.jpg" 
-              alt="Alliance High-Precision CNC Machining & Production Facility" 
+            <img
+              src="/assets/images/cnc_machinery.webp"
+              srcSet={getResponsiveSrcSet('/assets/images/cnc_machinery.webp')}
+              sizes="(max-width: 992px) 100vw, 280px"
+              width="1280"
+              height="714"
+              loading="lazy"
+              decoding="async"
+              alt="Alliance High-Precision CNC Machining & Production Facility"
               className="founder-portrait-img"
             />
             <div className="founder-role-badge">

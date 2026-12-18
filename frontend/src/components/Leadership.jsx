@@ -77,7 +77,13 @@ export default function Leadership() {
             <div className="founder-visual-col">
               <div className="founder-img-wrapper">
                 <img 
-                  src="/assets/images/cnc_machinery.jpg" 
+                  src="/assets/images/cnc_machinery.webp" 
+                  srcSet="/assets/images/cnc_machinery-640w.webp 640w, /assets/images/cnc_machinery.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 460px"
+                  width="640"
+                  height="426"
+                  loading="lazy"
+                  decoding="async"
                   alt="Alliance In-House CNC & Laser Cutting Facility" 
                   className="founder-portrait-img"
                   style={{ objectFit: 'cover', objectPosition: 'center' }}

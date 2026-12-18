@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import AutoCarousel from './AutoCarousel';
-import LightboxModal from './LightboxModal';
 import BeforeAfterCard from './BeforeAfterCard';
 import { BEFORE_AFTER_WORKS } from '../data/beforeAfterData';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
+
+const LightboxModal = lazy(() => import('./LightboxModal'));
 
 const FEATURED_PROJECTS = [
   {
@@ -11,7 +13,7 @@ const FEATURED_PROJECTS = [
     category: '3D CNC Milling',
     client: 'Adidas Global Flagship',
     location: 'Al Liwan, Bahrain',
-    img: '/images/Works Done/20220428_111750.jpg',
+    img: '/images/Works Done/20220428_111750.webp',
     material: 'Natural Solid Hardwood & High-Load Trussing',
     specs: ['Interlocking 3D Diamond Grid', 'Multi-Axis CNC Milling', 'Integrated Gimbal Spotlight Matrix', 'Polyurethane High-Traffic Coat']
   },
@@ -21,7 +23,7 @@ const FEATURED_PROJECTS = [
     category: 'Hardwood & Joinery',
     client: 'Bain de Mer France',
     location: 'Marasi Galleria, Bahrain',
-    img: '/images/Works Done/Baindaimer.jpg',
+    img: '/images/Works Done/Baindaimer.webp',
     material: 'CNC Fluted Wall Panels, Terrazzo, Minimalist Steel',
     specs: ['CNC Fluted Feature Wall', 'Recessed Micro-Cove Lighting', 'Custom Terrazzo Cash-Wrap', 'Matte Black Display Racks']
   },
@@ -31,7 +33,7 @@ const FEATURED_PROJECTS = [
     category: 'Retail Fit-Out',
     client: 'Artdeco Cosmetics Europe',
     location: 'Premier Department Store',
-    img: '/images/Works Done/Artdeco 2.jpg',
+    img: '/images/Works Done/Artdeco 2.webp',
     material: 'Multi-Tier Acrylic Trays, Corian Cash-Wrap, LED Channels',
     specs: ['Curved Solid Surface Routing', 'Multi-Tier Acrylic Trays', 'Backlit Visual Lightboxes', 'High-Gloss Enamel Millwork']
   },
@@ -41,7 +43,7 @@ const FEATURED_PROJECTS = [
     category: 'Commercial Fit-Out',
     client: 'Reebok International',
     location: 'Commercial Mall Flagship',
-    img: '/images/Works Done/Reebok.JPG',
+    img: '/images/Works Done/Reebok.webp',
     material: 'Architectural Timber Baffles & Display Modules',
     specs: ['Acoustic Cloud Baffles', 'Precision CNC Joinery', 'Recessed LED Strips', 'Custom Display Fixtures']
   },
@@ -51,7 +53,7 @@ const FEATURED_PROJECTS = [
     category: 'Mega Commercial',
     client: 'Olympia Sports',
     location: 'Al Liwan Complex',
-    img: '/images/Works Done/olymbia Sports.jpg',
+    img: '/images/Works Done/olymbia Sports.webp',
     material: 'CNC Curved Bulkheads & Wire-Mesh Steel',
     specs: ['Fluid CNC Curved Bulkheads', 'Wire-Mesh Column Wraps', 'Integrated LED Coves', 'High-Traffic Fixtures']
   },
@@ -61,7 +63,7 @@ const FEATURED_PROJECTS = [
     category: 'Acoustic Ceilings',
     client: 'Olympia Fitness Group',
     location: 'Seef District Complex',
-    img: '/images/Works Done/Olymbia Health  Center.JPG',
+    img: '/images/Works Done/Olymbia Health  Center.webp',
     material: 'Acoustic Felt CNC Profiling & Diamond Matrix',
     specs: ['CNC Cut Acoustic Baffles', 'Geometric Diamond Matrix', 'Concealed Suspension Grid', 'Turnkey Installation']
   }
@@ -117,11 +119,10 @@ export default function Portfolio({ onNavigateToPortfolio }) {
           </div>
         </div>
 
-        {/* Horizontal Auto-Scrolling Featured Projects Carousel */}
         {activeTab === 'featured' && (
           <AutoCarousel
             items={FEATURED_PROJECTS}
-            speed={36}
+            speed={32}
             ariaLabel="Featured CNC Projects Showcase"
             itemClassName="carousel-slide-project"
             renderItem={(item) => (
@@ -140,8 +141,13 @@ export default function Portfolio({ onNavigateToPortfolio }) {
                 <div className="simple-card-media">
                   <img
                     src={item.img}
+                    srcSet={getResponsiveSrcSet(item.img)}
+                    sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                    width="640"
+                    height="400"
                     alt={`${item.title} - ${item.client}`}
                     loading="lazy"
+                    decoding="async"
                     draggable="false"
                     className="simple-card-img"
                   />
@@ -160,7 +166,6 @@ export default function Portfolio({ onNavigateToPortfolio }) {
           />
         )}
 
-        {/* Before & After Interactive Comparison Tab */}
         {activeTab === 'before-after' && (
           <div className="ba-simple-grid">
             {BEFORE_AFTER_WORKS.slice(0, 4).map((item) => (
@@ -194,10 +199,12 @@ export default function Portfolio({ onNavigateToPortfolio }) {
       </div>
 
       {activeLightbox && (
-        <LightboxModal
-          item={activeLightbox}
-          onClose={() => setActiveLightbox(null)}
-        />
+        <Suspense fallback={null}>
+          <LightboxModal
+            item={activeLightbox}
+            onClose={() => setActiveLightbox(null)}
+          />
+        </Suspense>
       )}
     </section>
   );

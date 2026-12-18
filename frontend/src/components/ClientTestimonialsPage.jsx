@@ -146,11 +146,14 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
                   {/* Top Branding Header */}
                   <div className="story-card-top">
                     <div className="story-logo-container">
-                      <img 
-                        src={client.logo} 
-                        alt={`${client.name} Official Logo`} 
+                      <img
+                        src={client.logo}
+                        alt={`${client.name} Official Logo`}
+                        width="64"
+                        height="64"
                         className="story-logo-img"
                         loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <div className="story-header-meta">

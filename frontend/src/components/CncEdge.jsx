@@ -73,7 +73,13 @@ export default function CncEdge({ onOpenMaterialDetails }) {
       {/* Subtle Background Ornament from reference */}
       <div className="crafted-bg-ornament" aria-hidden="true">
         <img 
-          src="/images/craft/laser_metal_ornate.jpg" 
+          src="/images/craft/laser_metal_ornate.webp" 
+          srcSet="/images/craft/laser_metal_ornate-640w.webp 640w, /images/craft/laser_metal_ornate.webp 1280w"
+          sizes="(max-width: 768px) 100vw, 480px"
+          width="640"
+          height="426"
+          loading="lazy"
+          decoding="async"
           alt="" 
           className="crafted-ornament-img"
         />

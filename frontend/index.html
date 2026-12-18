@@ -12,13 +12,9 @@
   <meta name="author" content="ALLIANCE">
   <meta name="robots" content="index, follow">
   
-  <!-- Browser Favicons & Mobile Touch Icons (Exact Navbar Brand Logo) -->
-  <link rel="icon" type="image/png" href="/assets/logo/alliance%20logo.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/alliance%20logo.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo/alliance%20logo.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo/alliance%20logo.png">
-  <link rel="apple-touch-icon" href="/assets/logo/alliance%20logo.png">
-  <link rel="shortcut icon" type="image/png" href="/assets/logo/alliance%20logo.png">
+  <!-- Browser Favicons & Mobile Touch Icons (Lightweight Optimized Exact Brand Logo) -->
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   
   <!-- Canonical URL -->
   <link rel="canonical" href="https://www.alliancecncwork.com/">
@@ -62,13 +58,24 @@
   <meta name="twitter:image" content="https://www.alliancecncwork.com/og-image.jpg">
   <meta name="twitter:image:alt" content="ALLIANCE Industrial CNC Machining & Laser Solutions">
 
-  <!-- Google Fonts: Architectural Outfit (Headings) & Plus Jakarta Sans (Body) -->
+  <!-- Preload Critical Hero LCP Backdrop Image -->
+  <link rel="preload" as="image" href="/images/craft/hero_laser_sparks-640w.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/craft/hero_laser_sparks.webp" media="(min-width: 769px)" fetchpriority="high">
+
+  <!-- Google Fonts (Non-Render-Blocking with font-display: swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  </noscript>
   
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- FontAwesome Icons (Deferred Non-Render-Blocking Load) -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
 
   <!-- Structured Data (Schema.org LocalBusiness) -->
   <script type="application/ld+json">

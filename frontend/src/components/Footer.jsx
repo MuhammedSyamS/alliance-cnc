@@ -23,7 +23,7 @@ export default function Footer({ onNavigate = () => {}, onNavigateToTestimonials
           <div className="footer-brand-col">
             <a href="#hero" className="craft-brand-logo footer-logo" onClick={(e) => handleLink(e, 'home')}>
               <div className="brand-logo-img-wrap">
-                <img src="/assets/logo/alliance%20logo.png" alt="Alliance Logo" className="brand-logo-img" />
+                <img src="/assets/logo/alliance-logo-sm.webp" alt="Alliance Logo" width="34" height="34" loading="lazy" decoding="async" className="brand-logo-img" />
               </div>
               <span className="brand-main-name">ALLIANCE</span>
             </a>
