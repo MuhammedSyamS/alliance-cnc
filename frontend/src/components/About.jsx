@@ -88,9 +88,6 @@ export default function About({ onNavigateToAbout }) {
               <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="founder-pill-link whatsapp">
                 <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i> WhatsApp
               </a>
-              <span className="founder-gcc-pill">
-                GCC: +973 35985107
-              </span>
             </div>
           </div>
         </div>

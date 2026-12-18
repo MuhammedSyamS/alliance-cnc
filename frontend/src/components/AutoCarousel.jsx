@@ -139,13 +139,6 @@ export default function AutoCarousel({
     return () => window.clearInterval(id);
   }, [isOffscreen, isHovered, isDragging, items.length, intervalMs, stepBy]);
 
-  const jumpToLogicalIndex = (targetIdx) => {
-    if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
-    measureStepWidth();
-    setAnimateTransition(true);
-    setStepIndex(targetIdx % loopLength);
-  };
-
   // Pointer & touch swipe handlers (one-by-one snap on release)
   const onPointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
@@ -220,7 +213,6 @@ export default function AutoCarousel({
 
   if (!items || items.length === 0) return null;
 
-  const activeLogical = stepIndex % logicalCount;
   const translateX = -(stepIndex * stepWidth) + dragOffset;
 
   return (
@@ -233,41 +225,16 @@ export default function AutoCarousel({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="auto-carousel-header-bar">
-        <div className="auto-carousel-dots" aria-label="Slide indicators">
-          {items.map((item, idx) => (
-            <button
-              key={item?.id || idx}
-              type="button"
-              className={`auto-carousel-dot ${activeLogical === idx ? 'is-active' : ''}`}
-              onClick={() => jumpToLogicalIndex(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              aria-current={activeLogical === idx ? 'true' : undefined}
-            />
-          ))}
-        </div>
-
-        {showArrows && (
-          <div className="auto-carousel-controls" aria-label={`${ariaLabel} controls`}>
-            <button
-              type="button"
-              className="auto-carousel-arrow prev"
-              onClick={() => stepBy(-1)}
-              aria-label="Previous slide"
-            >
-              <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              className="auto-carousel-arrow next"
-              onClick={() => stepBy(1)}
-              aria-label="Next slide"
-            >
-              <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
-            </button>
-          </div>
-        )}
-      </div>
+      {showArrows && items.length > 1 && (
+        <button
+          type="button"
+          className="auto-carousel-arrow prev"
+          onClick={() => stepBy(-1)}
+          aria-label="Previous slide"
+        >
+          <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      )}
 
       <div
         ref={trackRef}
@@ -298,6 +265,17 @@ export default function AutoCarousel({
           })}
         </div>
       </div>
+
+      {showArrows && items.length > 1 && (
+        <button
+          type="button"
+          className="auto-carousel-arrow next"
+          onClick={() => stepBy(1)}
+          aria-label="Next slide"
+        >
+          <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      )}
     </div>
   );
 }

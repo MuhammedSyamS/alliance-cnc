@@ -114,13 +114,6 @@ export default function Leadership() {
                   </div>
                 </div>
                 <div className="founder-contact-item">
-                  <i className="fa-solid fa-globe text-crimson"></i>
-                  <div>
-                    <span className="contact-label">GCC Executive Line</span>
-                    <a href="tel:+97335985107" className="contact-val">+973 35985107</a>
-                  </div>
-                </div>
-                <div className="founder-contact-item">
                   <i className="fa-solid fa-envelope text-crimson"></i>
                   <div>
                     <span className="contact-label">Direct Design Desk</span>

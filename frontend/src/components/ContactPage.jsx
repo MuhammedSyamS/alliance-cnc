@@ -99,8 +99,8 @@ export default function ContactPage({ onBackToHome }) {
                 <span className="subpage-dark-metric-lbl">Nedumangad Hub</span>
               </div>
               <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">GCC Desk</span>
-                <span className="subpage-dark-metric-lbl">+973 35985107</span>
+                <span className="subpage-dark-metric-val">Mon – Sat</span>
+                <span className="subpage-dark-metric-lbl">9 AM – 6 PM IST</span>
               </div>
             </div>
           </div>
@@ -178,22 +178,6 @@ export default function ContactPage({ onBackToHome }) {
                       alliancecncworks@gmail.com
                     </a>
                     <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send CAD DXF / DWG / PDF files</span>
-                  </div>
-                </div>
-
-                {/* GCC Coordination */}
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.2rem', background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.2rem 1.4rem' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d1f1d', fontSize: '1.15rem', flexShrink: 0 }}>
-                    <i className="fa-solid fa-globe"></i>
-                  </div>
-                  <div>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                      GCC REGIONAL COORDINATION
-                    </span>
-                    <a href="tel:+97335985107" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
-                      +973 35985107
-                    </a>
-                    <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Bahrain, UAE, Saudi Arabia & Qatar Logistics</span>
                   </div>
                 </div>
 

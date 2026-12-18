@@ -5903,64 +5903,40 @@ textarea:focus-visible,
   width: 100%;
 }
 
-.auto-carousel-header-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.9rem;
-}
-
-.auto-carousel-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-}
-
-.auto-carousel-dot {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 8px solid transparent;
-  background-clip: content-box;
-  border-radius: 999px;
-  background-color: #c7d6c4;
-  cursor: pointer;
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
-}
-
-.auto-carousel-dot.is-active {
-  width: 40px;
-  background-color: #1d1f1d;
-}
-
-.auto-carousel-controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.55rem;
-}
-
 .auto-carousel-arrow {
-  width: 40px;
-  height: 40px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 1px solid #cbd9c7;
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.96);
   color: #1d1f1d;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 0.85rem;
-  box-shadow: 0 3px 10px rgba(29, 31, 29, 0.06);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(29, 31, 29, 0.14);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auto-carousel-arrow.prev {
+  left: 10px;
+}
+
+.auto-carousel-arrow.next {
+  right: 10px;
 }
 
 .auto-carousel-arrow:hover {
   background: #1d1f1d;
   border-color: #1d1f1d;
   color: #cfe3c8;
-  transform: translateY(-1px);
+  transform: translateY(calc(-50% - 1px));
+  box-shadow: 0 8px 22px rgba(29, 31, 29, 0.2);
 }
 
 .auto-carousel-track {
@@ -6051,8 +6027,18 @@ textarea:focus-visible,
 }
 
 @media (max-width: 680px) {
-  .auto-carousel-controls {
-    display: none;
+  .auto-carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+
+  .auto-carousel-arrow.prev {
+    left: 6px;
+  }
+
+  .auto-carousel-arrow.next {
+    right: 6px;
   }
 
   .carousel-slide-service,

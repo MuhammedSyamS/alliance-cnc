@@ -161,7 +161,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
                 </div>
                 <div>
                   <h4 style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1d1f1d', margin: 0 }}>Alliance Production & Engineering Hub</h4>
-                  <p style={{ fontSize: '0.82rem', color: '#60685f', margin: '2px 0 0 0' }}>Nedumangad, Trivandrum, Kerala 695541 • GCC Desk: +973 35985107</p>
+                  <p style={{ fontSize: '0.82rem', color: '#60685f', margin: '2px 0 0 0' }}>Nedumangad, Trivandrum, Kerala 695541</p>
                 </div>
               </div>
             </div>

@@ -91,10 +91,6 @@ export default function Footer({ onNavigate = () => {}, onNavigateToTestimonials
                 <i className="fa-solid fa-location-dot text-crimson"></i>
                 <span>Nedumangad, Trivandrum, Kerala</span>
               </div>
-              <div className="footer-contact-link" style={{ fontSize: '0.82rem', color: '#a4b3a2' }}>
-                <i className="fa-solid fa-building-shield text-crimson"></i>
-                <span>GCC Coordination: +973 35985107</span>
-              </div>
             </div>
           </div>
 
