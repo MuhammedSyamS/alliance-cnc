@@ -1,5 +1,7 @@
 import React from 'react';
+import AutoCarousel from './AutoCarousel';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
+import { MACHINERY_FLEET } from '../data/machineryData';
 
 export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
   const values = [
@@ -132,6 +134,45 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Alliance In-House Machinery Fleet Showcase */}
+        <div className="home-machinery-showcase">
+          <div className="home-machinery-header">
+            <h3 className="home-machinery-title">In-House Machinery &amp; Specialized Systems</h3>
+            <p className="home-machinery-sub">
+              Dedicated fiber laser cutting, CO2 laser engraving, rotary wood carving, industrial 3D printing, and epoxy resin stations under one roof.
+            </p>
+          </div>
+          <AutoCarousel
+            items={MACHINERY_FLEET}
+            speed={30}
+            ariaLabel="Alliance In-House Machinery Fleet"
+            itemClassName="carousel-slide-machinery"
+            renderItem={(m) => (
+              <article className="machinery-carousel-card carousel-card-fill">
+                <div className="machinery-card-media">
+                  <img
+                    src={m.img}
+                    srcSet={getResponsiveSrcSet(m.img)}
+                    sizes="(max-width: 680px) 84vw, (max-width: 1080px) 46vw, 440px"
+                    width="640"
+                    height="400"
+                    alt={m.title}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                    className="machinery-card-img"
+                  />
+                  <span className="machinery-cat-pill">{m.category}</span>
+                </div>
+                <div className="machinery-card-body">
+                  <h4 className="machinery-card-title">{m.title}</h4>
+                  <p className="machinery-card-desc">{m.desc}</p>
+                </div>
+              </article>
+            )}
+          />
         </div>
 
         {/* View Full Story Action */}

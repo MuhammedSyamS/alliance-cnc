@@ -3664,8 +3664,13 @@ i.text-crimson {
     order: 7;
   }
 
-  .about-discover-wrap {
+  .home-machinery-showcase {
     order: 8;
+    margin-top: 1.75rem;
+  }
+
+  .about-discover-wrap {
+    order: 9;
   }
 
   .about-main-desc {
@@ -5668,7 +5673,31 @@ textarea:focus-visible,
   contain-intrinsic-size: auto 600px;
 }
 
-/* Machinery Carousel Card (AboutPage) */
+/* Machinery Carousel Card (About & AboutPage) */
+.home-machinery-showcase {
+  margin-top: 2.5rem;
+}
+
+.home-machinery-header {
+  margin-bottom: 1.4rem;
+}
+
+.home-machinery-title {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  color: #1d1f1d;
+  font-family: var(--font-heading);
+  margin: 0 0 0.35rem;
+}
+
+.home-machinery-sub {
+  font-size: 0.94rem;
+  color: #4f584e;
+  margin: 0;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
 .machinery-carousel-card {
   background: #FFFFFF;
   border: 1px solid #dbe5d8;

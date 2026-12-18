@@ -1,62 +1,9 @@
 import React from 'react';
 import AutoCarousel from './AutoCarousel';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
+import { MACHINERY_FLEET } from '../data/machineryData';
 
 export default function AboutPage({ onBackToHome, onNavigateToContact }) {
-  const machinerySpecs = [
-    {
-      id: 'cnc-router-5axis',
-      title: '5-Axis Multi-Head Industrial CNC Router',
-      category: 'CNC Cutting Priority • Wood, Acrylic, ACP, MDF, WPC',
-      img: '/assets/images/cnc_machinery.webp',
-      specs: [
-        'High-torque 24,000 RPM liquid-cooled ceramic spindle',
-        '2500mm × 1300mm vacuum hold-down bed',
-        'Multi-axis simultaneous 3D contouring & sheet nesting',
-        'Automated 12-tool carousel for complex spatial cuts'
-      ],
-      desc: 'Engineered for high-speed CNC cutting, 3D relief carving, deep architectural fluting, and precision sizing across Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Foam board, and Forex sheet.'
-    },
-    {
-      id: 'fiber-laser-metal',
-      title: 'High-Power Fiber Laser Metal Cutting System',
-      category: 'Stainless Steel • GI Sheet • Metal',
-      img: '/images/craft/hero_laser_sparks.webp',
-      specs: [
-        'Ultra-narrow beam kerf with burr-free polished edge cut',
-        'Precision slicing in Stainless Steel, GI sheet, Brass & Metal',
-        'High-pressure nitrogen assist gas for zero-oxide cut faces',
-        'Computer-guided optical registration for intricate jali'
-      ],
-      desc: 'Delivers laser-clean cuts for luxury entrance doors, custom metal signage, GI sheet fabrication, and architectural facade panels.'
-    },
-    {
-      id: 'precision-engraving',
-      title: 'Precision Surface Engraving Systems',
-      category: 'Mirror & Glass (Engraving Only, No Cutting)',
-      img: '/images/craft/laser_metal_ornate.webp',
-      specs: [
-        'Surface engraving only on Mirror and Glass (no glass cutting)',
-        'Deep surface engraving on Wood, Acrylic, and Metals',
-        'Optical positioning for crisp monograms & architectural branding',
-        'Permanent, scratch-resistant frosted etching finish'
-      ],
-      desc: 'Produces intricate custom engraving, luxury mirror motifs, and frosted glass surface etching (strictly engraving only on glass and mirror).'
-    },
-    {
-      id: 'finishing-joinery',
-      title: 'Dust-Free Climate Polish & Joinery Studio',
-      category: 'Turnkey Architectural Finish',
-      img: '/images/craft/workshop_craftsmen.webp',
-      specs: [
-        'Temperature and humidity controlled spray booth',
-        'Marine-grade polyurethane (PU) matte and high-gloss coats',
-        '100% waterproof seal against coastal Kerala moisture',
-        'Full trial assembly before on-site project handover'
-      ],
-      desc: 'Guarantees that all interior and exterior timber installations resist Kerala monsoon dampness, termite intrusion, and tropical temperature shifts.'
-    }
-  ];
 
   const workflowSteps = [
     {
@@ -225,7 +172,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
           </div>
 
           <AutoCarousel
-            items={machinerySpecs}
+            items={MACHINERY_FLEET}
             speed={30}
             ariaLabel="Industrial CNC and Laser Machinery Fleet"
             itemClassName="carousel-slide-machinery"
