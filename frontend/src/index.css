@@ -692,13 +692,14 @@ i.text-crimson {
 }
 
 .craft-header.hero-transparent {
-  background: linear-gradient(180deg, rgba(12, 14, 12, 0.86) 0%, rgba(12, 14, 12, 0.58) 72%, rgba(12, 14, 12, 0) 100%);
+  background: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
 }
 
 .craft-header.hero-transparent .craft-nav-link {
   color: #f2f7f0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
 }
 
 .craft-header.hero-transparent .craft-nav-link.active,
@@ -717,7 +718,9 @@ i.text-crimson {
 }
 
 .craft-header.mobile-menu-open {
-  background: #000000 !important;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   filter: none !important;
