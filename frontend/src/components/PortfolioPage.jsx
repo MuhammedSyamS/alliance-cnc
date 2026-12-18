@@ -164,25 +164,6 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
                 Large format project handovers across CNC milling, fiber laser cutting, luxury retail joinery, and commercial spatial fitouts.
               </p>
             </div>
-
-            <div className="subpage-inline-kpis subpage-inline-kpis-compact">
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">100+</span>
-                <span className="subpage-kpi-lbl">Projects Delivered</span>
-              </div>
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">8</span>
-                <span className="subpage-kpi-lbl">Featured Handovers</span>
-              </div>
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">15+ Yrs</span>
-                <span className="subpage-kpi-lbl">Experience</span>
-              </div>
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">100%</span>
-                <span className="subpage-kpi-lbl">Factory Direct</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>

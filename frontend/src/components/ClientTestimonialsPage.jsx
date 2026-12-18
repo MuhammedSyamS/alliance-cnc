@@ -49,25 +49,6 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
                 Discover how Alliance executes architectural spatial solutions, 3D CNC routing, fiber laser cutting, and commercial fitouts for 20+ enterprise brands across India and the GCC.
               </p>
             </div>
-
-            <div className="subpage-inline-kpis subpage-inline-kpis-compact">
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">20+</span>
-                <span className="subpage-kpi-lbl">Enterprise Clients</span>
-              </div>
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">100+</span>
-                <span className="subpage-kpi-lbl">Commercial Fitouts</span>
-              </div>
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">100%</span>
-                <span className="subpage-kpi-lbl">Factory Direct</span>
-              </div>
-              <div className="subpage-kpi-tile">
-                <span className="subpage-kpi-val">5.0 ★</span>
-                <span className="subpage-kpi-lbl">Client Trust Score</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>

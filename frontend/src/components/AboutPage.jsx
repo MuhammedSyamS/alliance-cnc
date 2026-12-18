@@ -64,28 +64,9 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
               <h1 className="subpage-hero-title-dark">
                 Industrial CNC Machining &amp; Architectural Fabrication
               </h1>
-              <p className="subpage-hero-sub-dark">
+              <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
                 Multi axis CNC routing, fiber laser sheet cutting, and turnkey architectural joinery executed 100% in house at our Nedumangad factory.
               </p>
-
-              <div className="subpage-inline-kpis">
-                <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">100+</span>
-                  <span className="subpage-kpi-lbl">Projects Delivered</span>
-                </div>
-                <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">15</span>
-                  <span className="subpage-kpi-lbl">Materials Supported</span>
-                </div>
-                <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">15+ Yrs</span>
-                  <span className="subpage-kpi-lbl">Experience</span>
-                </div>
-                <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">100%</span>
-                  <span className="subpage-kpi-lbl">Factory Direct</span>
-                </div>
-              </div>
             </div>
 
             <div className="about-page-hero-photo">

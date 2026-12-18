@@ -230,25 +230,6 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
                 Multi axis CNC routing, fiber laser metal cutting, mirror cutting &amp; engraving, glass surface engraving, and turnkey interior and exterior execution from Nedumangad, Trivandrum.
               </p>
             </div>
-
-            <div className="subpage-dark-metrics">
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">7</span>
-                <span className="subpage-dark-metric-lbl">Service Divisions</span>
-              </div>
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">5</span>
-                <span className="subpage-dark-metric-lbl">Specialized Machines</span>
-              </div>
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">15</span>
-                <span className="subpage-dark-metric-lbl">Substrates</span>
-              </div>
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">100%</span>
-                <span className="subpage-dark-metric-lbl">Factory Direct</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
