@@ -68,12 +68,12 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
 
               <div className="subpage-inline-kpis">
                 <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">5-Axis</span>
-                  <span className="subpage-kpi-lbl">CNC Systems</span>
+                  <span className="subpage-kpi-val">100+</span>
+                  <span className="subpage-kpi-lbl">Projects Delivered</span>
                 </div>
                 <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">±0.05mm</span>
-                  <span className="subpage-kpi-lbl">Tolerance</span>
+                  <span className="subpage-kpi-val">15</span>
+                  <span className="subpage-kpi-lbl">Materials Supported</span>
                 </div>
                 <div className="subpage-kpi-tile">
                   <span className="subpage-kpi-val">15+ Yrs</span>
