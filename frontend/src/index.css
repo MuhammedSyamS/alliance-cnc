@@ -5897,17 +5897,47 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
-/* Reusable GPU-Composited Horizontal Auto-Scrolling Carousel */
+/* Reusable Card-by-Card Stepped Motion Horizontal Carousel */
 .auto-carousel-shell {
   position: relative;
   width: 100%;
+}
+
+.auto-carousel-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.auto-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.auto-carousel-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 8px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+  background-color: #c7d6c4;
+  cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.auto-carousel-dot.is-active {
+  width: 40px;
+  background-color: #1d1f1d;
 }
 
 .auto-carousel-controls {
   display: flex;
   justify-content: flex-end;
   gap: 0.55rem;
-  margin-bottom: 0.85rem;
 }
 
 .auto-carousel-arrow {
@@ -5936,19 +5966,11 @@ textarea:focus-visible,
 .auto-carousel-track {
   container-type: inline-size;
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  overflow: hidden;
   cursor: grab;
-  padding: 0.35rem 0 0.85rem;
+  padding: 0.55rem 0 1.1rem;
   user-select: none;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
-}
-
-.auto-carousel-track::-webkit-scrollbar {
-  display: none;
+  touch-action: pan-y;
 }
 
 .auto-carousel-track.is-dragging {
@@ -5963,33 +5985,32 @@ textarea:focus-visible,
   gap: clamp(0.9rem, 1.8vw, 1.45rem);
   width: max-content;
   will-change: transform;
-  animation: carouselStream var(--carousel-duration, 32s) linear infinite;
 }
 
-@keyframes carouselStream {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.auto-carousel-shell:hover .auto-carousel-mover,
-.auto-carousel-shell:focus-within .auto-carousel-mover,
-.auto-carousel-shell.is-offscreen .auto-carousel-mover {
-  animation-play-state: paused;
-}
-
-.auto-carousel-shell.is-manual .auto-carousel-mover {
-  animation: none !important;
-  transform: none !important;
+.auto-carousel-mover.is-animated {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .auto-carousel-slide {
   display: flex;
   flex-shrink: 0;
   min-width: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  opacity: 0.88;
+  transform: scale(0.985);
+}
+
+.auto-carousel-slide.is-focused-slide {
+  opacity: 1;
+  transform: translateY(-3px) scale(1);
+}
+
+.auto-carousel-slide.is-focused-slide .service-feature-card,
+.auto-carousel-slide.is-focused-slide .simple-work-card,
+.auto-carousel-slide.is-focused-slide .machinery-carousel-card,
+.auto-carousel-slide.is-focused-slide .capability-carousel-card {
+  box-shadow: 0 14px 30px rgba(29, 31, 29, 0.09);
+  border-color: #bfd3ba;
 }
 
 .carousel-card-fill {
