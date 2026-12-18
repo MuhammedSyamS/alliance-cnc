@@ -2039,6 +2039,10 @@ i.text-crimson {
   gap: 2rem;
 }
 
+.about-heading-mobile {
+  display: none;
+}
+
 .about-main-heading {
   font-size: clamp(2rem, 3.5vw, 2.8rem);
   font-weight: 800;
@@ -3621,20 +3625,27 @@ i.text-crimson {
   }
 
   .about-layout-flow > .about-header-row .section-subtitle-red {
-    order: 1;
-    margin-bottom: 0.35rem;
+    display: none;
+  }
+
+  .about-heading-desktop {
+    display: none;
+  }
+
+  .about-heading-mobile {
+    display: inline;
   }
 
   .about-main-heading {
-    order: 2;
-    font-size: clamp(0.72rem, 3.6vw, 1.4rem);
+    order: 1;
+    font-size: clamp(0.9rem, 4.45vw, 1.65rem);
     white-space: nowrap;
-    letter-spacing: -0.025em;
-    margin: 0.2rem 0 0.85rem;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.85rem;
   }
 
   .about-media-col {
-    order: 3;
+    order: 2;
     margin-bottom: 1rem;
   }
 
@@ -3645,27 +3656,70 @@ i.text-crimson {
   }
 
   .about-stats-badges {
-    order: 4;
+    order: 3;
     margin-bottom: 1.25rem;
   }
 
   .about-main-desc {
-    order: 5;
-    margin-bottom: 1.5rem;
+    order: 4;
+    margin-bottom: 1.35rem;
     max-width: 100%;
   }
 
   .about-values-col {
-    order: 6;
+    order: 5;
     margin-bottom: 1.5rem;
   }
 
+  .values-card-container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .values-card-title {
+    font-size: 1.08rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .values-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .value-item-row {
+    background: #FFFFFF;
+    border: 1px solid #dbe5d8;
+    border-radius: 12px;
+    padding: 0.85rem 0.8rem;
+    box-shadow: 0 3px 10px rgba(29, 31, 29, 0.04);
+    border-bottom: 1px solid #dbe5d8;
+  }
+
+  .value-item-row:last-child {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #dbe5d8;
+  }
+
+  .value-item-title {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .value-item-desc {
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
   .company-hub-card {
-    order: 7;
+    order: 6;
   }
 
   .about-discover-wrap {
-    order: 8;
+    order: 7;
   }
 
   .about-main-desc {
@@ -3856,7 +3910,7 @@ i.text-crimson {
   }
 
   .about-main-heading {
-    font-size: clamp(0.72rem, 3.65vw, 1.15rem);
+    font-size: clamp(0.9rem, 4.45vw, 1.35rem);
     white-space: nowrap;
   }
 

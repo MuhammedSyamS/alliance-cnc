@@ -32,7 +32,12 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
               <span>PRECISION CNC & INDUSTRIAL FABRICATION</span>
             </div>
             <h2 className="about-main-heading">
-              Industrial CNC Cutting & <span className="text-crimson">Precision Fabrication</span>
+              <span className="about-heading-desktop">
+                Industrial CNC Cutting &amp; <span className="text-crimson">Precision Fabrication</span>
+              </span>
+              <span className="about-heading-mobile">
+                Industrial CNC Cutting &amp; <span className="text-crimson">Fabrication</span>
+              </span>
             </h2>
             <p className="about-main-desc">
               Alliance is an industrial CNC machining and fabrication facility based in Nedumangad, Trivandrum. CNC cutting is our primary priority, engineered for Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Stainless Steel, Metal, GI sheet, Foam board, and Forex sheet, along with engraving only on Mirror and Glass (no glass cutting).
