@@ -99,11 +99,11 @@ export default function Footer({ onNavigate = () => {}, onNavigateToTestimonials
         {/* Bottom Bar: Copyright & Location Badge */}
         <div className="craft-footer-bottom">
           <div className="footer-bottom-copy">
-            <span>&copy; {currentYear} ALLIANCE INTERIOR & CNC SOLUTIONS. ALL RIGHTS RESERVED.</span>
+            <span>&copy; {currentYear} ALLIANCE INTERIOR &amp; CNC SOLUTIONS. ALL RIGHTS RESERVED.</span>
           </div>
           <div className="footer-bottom-badges">
-            <span className="craft-badge-item">📍 FACTORY: NEDUMANGAD, TRIVANDRUM, KERALA</span>
-            <span className="craft-badge-item">✦ 100% FACTORY DIRECT PRICING</span>
+            <span className="craft-badge-item">FACTORY: NEDUMANGAD, TRIVANDRUM, KERALA</span>
+            <span className="craft-badge-item">100% FACTORY DIRECT PRICING</span>
           </div>
         </div>
 

@@ -63,6 +63,7 @@ export default function About({ onNavigateToAbout }) {
                 <AutoCarousel
                   items={values}
                   intervalMs={3200}
+                  showArrows={false}
                   ariaLabel="Alliance Core Values Carousel"
                   className="about-values-carousel"
                   itemClassName="carousel-slide-service"
@@ -102,6 +103,7 @@ export default function About({ onNavigateToAbout }) {
             <AutoCarousel
               items={MACHINERY_FLEET}
               speed={30}
+              showArrows={false}
               ariaLabel="Alliance In-House Machinery Fleet"
               itemClassName="carousel-slide-machinery"
               renderItem={(m) => (

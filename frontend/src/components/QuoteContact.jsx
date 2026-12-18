@@ -38,7 +38,7 @@ export default function QuoteContact({ onNavigateToContact }) {
                 className="btn btn-pill-sage"
                 onClick={onNavigateToContact}
               >
-                <span>Open Contact Page &amp; Send Inquiry</span>
+                <span>Contact Us</span>
                 <span className="arrow-icon" aria-hidden="true">➔</span>
               </button>
             )}

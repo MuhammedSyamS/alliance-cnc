@@ -43,6 +43,7 @@ export default function TrustPillars() {
           <AutoCarousel
             items={pillars}
             intervalMs={3100}
+            showArrows={false}
             ariaLabel="Key Capabilities Carousel"
             itemClassName="carousel-slide-service"
             renderItem={(item) => renderCard(item)}

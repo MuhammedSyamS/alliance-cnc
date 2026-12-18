@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import useIsMobile from '../utils/useIsMobile';
 
 export default function AutoCarousel({
   items = [],
@@ -9,6 +10,7 @@ export default function AutoCarousel({
   itemClassName = '',
   showArrows = true
 }) {
+  const isMobile = useIsMobile(767);
   const shellRef = useRef(null);
   const trackRef = useRef(null);
   const moverRef = useRef(null);
@@ -211,6 +213,11 @@ export default function AutoCarousel({
 
     if (!d.lockedAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
       d.lockedAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      if (d.lockedAxis === 'x') {
+        try {
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+        } catch {}
+      }
     }
 
     if (d.lockedAxis === 'y') {
@@ -228,18 +235,23 @@ export default function AutoCarousel({
     setDragOffset(dx);
   };
 
-  const finishDrag = () => {
+  const finishDrag = (e) => {
     const d = dragRef.current;
     if (!d.active) return;
+    try {
+      if (e?.pointerId !== undefined && e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {}
     const dx = d.deltaX;
     d.active = false;
     setIsDragging(false);
     setDragOffset(0);
     setAnimateTransition(true);
 
-    if (dx < -42) {
+    if (dx < -30) {
       stepBy(1);
-    } else if (dx > 42) {
+    } else if (dx > 30) {
       stepBy(-1);
     }
     pauseBrieflyAfterInteraction();
@@ -260,6 +272,7 @@ export default function AutoCarousel({
   if (!items || items.length === 0) return null;
 
   const translateX = -(stepIndex * stepWidth) + dragOffset;
+  const displayArrows = showArrows && !isMobile && items.length > 1;
 
   return (
     <div
@@ -277,7 +290,7 @@ export default function AutoCarousel({
         }
       }}
     >
-      {showArrows && items.length > 1 && (
+      {displayArrows && (
         <button
           type="button"
           className="auto-carousel-arrow prev"
@@ -321,7 +334,7 @@ export default function AutoCarousel({
         </div>
       </div>
 
-      {showArrows && items.length > 1 && (
+      {displayArrows && (
         <button
           type="button"
           className="auto-carousel-arrow next"

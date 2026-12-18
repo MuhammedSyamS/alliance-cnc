@@ -216,6 +216,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             <AutoCarousel
               items={standards}
               intervalMs={3100}
+              showArrows={false}
               ariaLabel="Engineering Standards Carousel"
               className="about-standards-carousel"
               itemClassName="carousel-slide-service"
@@ -254,6 +255,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             <AutoCarousel
               items={workflowSteps}
               intervalMs={3000}
+              showArrows={false}
               ariaLabel="5-Stage Fabrication Workflow Carousel"
               itemClassName="carousel-slide-service"
               renderItem={(wf) => (
