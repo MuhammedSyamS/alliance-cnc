@@ -44,8 +44,24 @@ export default function ContactPage({ onBackToHome }) {
   const whatsappSummary = `Hello Alliance Team, Project Inquiry from ${formData.name} (${formData.phone}, ${formData.email}) | Service: ${formData.serviceType} | Material: ${formData.materialPreference}. Details: ${formData.projectScope || 'Requesting consultation'}`;
   const mailtoHref = `mailto:alliancecncworks@gmail.com?subject=${encodeURIComponent(`Project Inquiry: ${formData.serviceType} - ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.serviceType}\nSubstrate: ${formData.materialPreference}\n\nScope & Dimensions:\n${formData.projectScope || 'Please contact me to discuss requirements.'}`)}`;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleWhatsAppSubmit = (e) => {
+    if (e) e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+    setCopied(false);
+    setSubmitted(true);
+    window.open(
+      `https://wa.me/918891790094?text=${encodeURIComponent(whatsappSummary)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
+  const handleMailFallback = () => {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -55,21 +71,6 @@ export default function ContactPage({ onBackToHome }) {
     setCopied(false);
     setSubmitted(true);
     window.location.href = mailtoHref;
-  };
-
-  const handleWhatsAppSubmit = () => {
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-    setErrors({});
-    setSubmitted(true);
-    window.open(
-      `https://wa.me/918891790094?text=${encodeURIComponent(whatsappSummary)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
   };
 
   const handleCopyBrief = async () => {
@@ -99,12 +100,12 @@ export default function ContactPage({ onBackToHome }) {
           </div>
 
           <div className="contact-minimal-head">
-            <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · MON TO SAT, 9 AM TO 6 PM IST</span>
+            <span className="about-eyebrow-plain">DIRECT ENGINEERING &amp; QUOTE DESK</span>
             <h1 className="subpage-hero-title-dark">
               Contact Alliance
             </h1>
             <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
-              Reach our engineering desk directly by phone, WhatsApp, or email for CNC cutting, laser work, and custom fabrication estimates.
+              Reach our engineering desk directly via WhatsApp, phone, or email for CNC cutting, laser work, and custom fabrication estimates.
             </p>
           </div>
         </div>
@@ -114,28 +115,24 @@ export default function ContactPage({ onBackToHome }) {
       <section className="contact-minimal-main">
         <div className="container">
           <div className="contact-page-layout-grid">
-            {/* Left / First Column: Clean Mail & WhatsApp Inquiry Form */}
+            {/* Left / First Column: Clean WhatsApp & Inquiry Form */}
             <div className="contact-minimal-form-card">
               <div className="contact-minimal-form-head">
-                <span className="contact-dir-label">MAIL &amp; PROJECT INQUIRY FORM</span>
+                <span className="contact-dir-label">WHATSAPP &amp; PROJECT INQUIRY FORM</span>
                 <h2 className="contact-minimal-form-title">Send Your Project Details</h2>
                 <p className="contact-minimal-form-sub">
-                  Sends to <strong>alliancecncworks@gmail.com</strong> or WhatsApp. Replies within 2 to 4 business hours.
+                  Sends directly to our <strong>WhatsApp Desk (+91 88917 90094)</strong> or Email. Quick engineering responses during working hours.
                 </p>
               </div>
 
               {submitted ? (
                 <div className="contact-submitted-box" role="status" aria-live="polite">
                   <div className="contact-submitted-icon" aria-hidden="true">✓</div>
-                  <h3 className="contact-submitted-title">Inquiry Ready to Send</h3>
+                  <h3 className="contact-submitted-title">WhatsApp Brief Ready</h3>
                   <p className="contact-submitted-desc">
-                    Thank you, <strong>{formData.name}</strong>. Send your brief via Email or WhatsApp below.
+                    Thank you, <strong>{formData.name}</strong>. Send your brief via WhatsApp or Email below.
                   </p>
                   <div className="contact-submitted-actions">
-                    <a href={mailtoHref} className="btn btn-pill-dark">
-                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
-                      <span>Open Mail App</span>
-                    </a>
                     <a
                       href={`https://wa.me/918891790094?text=${encodeURIComponent(whatsappSummary)}`}
                       target="_blank"
@@ -144,6 +141,10 @@ export default function ContactPage({ onBackToHome }) {
                     >
                       <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
                       <span>Send via WhatsApp</span>
+                    </a>
+                    <a href={mailtoHref} className="btn btn-pill-dark">
+                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                      <span>Send via Mail</span>
                     </a>
                     <button
                       type="button"
@@ -173,7 +174,7 @@ export default function ContactPage({ onBackToHome }) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="contact-minimal-form" noValidate>
+                <form onSubmit={handleWhatsAppSubmit} className="contact-minimal-form" noValidate>
                   <div className="form-group">
                     <label htmlFor="contact-page-name" className="form-label">Full Name *</label>
                     <input
@@ -281,18 +282,18 @@ export default function ContactPage({ onBackToHome }) {
 
                   <div className="contact-form-submit-row">
                     <button type="submit" className="btn btn-pill-sage" style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}>
-                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
-                      <span>Send Mail Inquiry</span>
+                      <i className="fa-brands fa-whatsapp" style={{ color: '#1b6e3c' }} aria-hidden="true"></i>
+                      <span>Send via WhatsApp</span>
                       <span className="arrow-icon" aria-hidden="true">➔</span>
                     </button>
                     <button
                       type="button"
                       className="btn btn-pill-dark"
-                      onClick={handleWhatsAppSubmit}
+                      onClick={handleMailFallback}
                       style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}
                     >
-                      <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i>
-                      <span>Send via WhatsApp</span>
+                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                      <span>Send via Mail</span>
                     </button>
                   </div>
                 </form>
@@ -325,7 +326,12 @@ export default function ContactPage({ onBackToHome }) {
               </div>
 
               <div className="contact-dir-item">
-                <span className="contact-dir-label">Workshop Address</span>
+                <span className="contact-dir-label">Workshop Hours</span>
+                <span className="contact-dir-text">Mon to Sat, 9:00 AM to 6:00 PM IST</span>
+              </div>
+
+              <div className="contact-dir-item">
+                <span className="contact-dir-label">Factory Location</span>
                 <span className="contact-dir-text">Nedumangad, Trivandrum, Kerala 695541</span>
                 <a
                   href="https://maps.google.com/?q=Nedumangad,Trivandrum,Kerala"
