@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -42,6 +41,9 @@ export default function ContactPage({ onBackToHome }) {
     }
   };
 
+  const whatsappSummary = `Hello Alliance Team, Project Inquiry from ${formData.name} (${formData.phone}, ${formData.email}) | Service: ${formData.serviceType} | Material: ${formData.materialPreference}. Details: ${formData.projectScope || 'Requesting consultation'}`;
+  const mailtoHref = `mailto:alliancecncworks@gmail.com?subject=${encodeURIComponent(`Project Inquiry: ${formData.serviceType} - ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.serviceType}\nSubstrate: ${formData.materialPreference}\n\nScope & Dimensions:\n${formData.projectScope || 'Please contact me to discuss requirements.'}`)}`;
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const validationErrors = validate();
@@ -79,14 +81,10 @@ export default function ContactPage({ onBackToHome }) {
     } catch {}
   };
 
-  const whatsappSummary = `Hello Alliance Team, Project Inquiry from ${formData.name} (${formData.phone}, ${formData.email}) — Service: ${formData.serviceType} | Material: ${formData.materialPreference}. Details: ${formData.projectScope || 'Requesting consultation'}`;
-  const mailtoHref = `mailto:alliancecncworks@gmail.com?subject=${encodeURIComponent(`Project Inquiry: ${formData.serviceType} - ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.serviceType}\nSubstrate: ${formData.materialPreference}\n\nScope & Dimensions:\n${formData.projectScope || 'Please contact me to discuss requirements.'}`)}`;
-
   return (
     <div className="dedicated-page-wrapper">
-      
-      {/* Direct Engineering Desk Dark Top Banner */}
-      <section className="subpage-hero-dark">
+      {/* Minimal Header */}
+      <section className="contact-minimal-hero">
         <div className="container">
           <div className="subpage-crumb-row">
             <button type="button" className="subpage-back-link" onClick={onBackToHome}>
@@ -96,120 +94,66 @@ export default function ContactPage({ onBackToHome }) {
             <div className="subpage-crumb-trail">
               <span onClick={onBackToHome} className="crumb-link">Home</span>
               <span className="crumb-sep">/</span>
-              <span className="crumb-current">Contact &amp; Inquiries</span>
+              <span className="crumb-current">Contact</span>
             </div>
           </div>
 
-          <div className="subpage-hero-split">
-            <div className="subpage-hero-split-copy">
-              <div className="section-subtitle-red">
-                <span>DIRECT CNC MACHINING &amp; DESIGN INQUIRIES</span>
-              </div>
-              <h1 className="subpage-hero-title-light">
-                Request CNC Machining &amp; <span className="text-crimson">Custom Design Estimates</span>
-              </h1>
-              <p className="subpage-hero-sub-light">
-                Connect directly with our Nedumangad factory engineering desk for industrial CNC routing, fiber laser metal cutting, DWG reviews, and factory-direct interior fitout quotes.
-              </p>
-            </div>
-
-            <div className="subpage-dark-metrics">
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">2 to 4 Hrs</span>
-                <span className="subpage-dark-metric-lbl">Initial CAD Review</span>
-              </div>
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">100%</span>
-                <span className="subpage-dark-metric-lbl">Factory Direct</span>
-              </div>
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">Trivandrum</span>
-                <span className="subpage-dark-metric-lbl">Nedumangad Hub</span>
-              </div>
-              <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">Mon to Sat</span>
-                <span className="subpage-dark-metric-lbl">9 AM to 6 PM IST</span>
-              </div>
-            </div>
+          <div className="contact-minimal-head">
+            <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · MON TO SAT, 9 AM TO 6 PM IST</span>
+            <h1 className="subpage-hero-title-dark">
+              Contact Alliance
+            </h1>
+            <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
+              Reach our engineering desk directly by phone, WhatsApp, or email for CNC cutting, laser work, and custom fabrication estimates.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Main Contact Section */}
-      <section style={{ padding: '5.5rem 0', background: '#FFFFFF', color: '#1d1f1d' }}>
+      {/* Minimal 2-Column Contact Directory + Inquiry Form */}
+      <section className="contact-minimal-main">
         <div className="container">
-          
           <div className="contact-page-layout-grid">
-            
-            {/* Left Column: Direct Channels & Map */}
-            <div style={{ minWidth: 0 }}>
-              <div className="section-subtitle-red">
-                <span>DIRECT COMMUNICATION</span>
+            {/* Left Column: Clean Direct Contact Directory */}
+            <div className="contact-minimal-directory">
+              <div className="contact-dir-item">
+                <span className="contact-dir-label">Phone Numbers</span>
+                <div className="contact-dir-phones">
+                  <a href="tel:+918891790094" className="contact-dir-value">+91 88917 90094</a>
+                  <a href="tel:+919746090044" className="contact-dir-value">+91 97460 90044</a>
+                </div>
               </div>
-              <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 800, color: '#1d1f1d', margin: '0.75rem 0 1.25rem' }}>
-                Factory Desk & Workshop Location
-              </h2>
-              <p style={{ color: '#353834', lineHeight: 1.7, marginBottom: '2.5rem', fontSize: '1.02rem' }}>
-                Visit our Nedumangad fabrication studio or reach our design engineers directly. We provide rapid feasibility assessments, material samples, and transparent itemized estimates.
-              </p>
 
-              {/* Contact Channels Grid */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2.5rem' }}>
-                
-                {/* Phone */}
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.2rem', background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.2rem 1.4rem' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d1f1d', fontSize: '1.15rem', flexShrink: 0 }}>
-                    <i className="fa-solid fa-phone"></i>
-                  </div>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                      KERALA FACTORY DIRECT HOTLINE
-                    </span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 1rem', alignItems: 'center' }}>
-                      <a href="tel:+918891790094" style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                        +91 88917 90094
-                      </a>
-                      <a href="tel:+919746090044" style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                        +91 97460 90044
-                      </a>
-                    </div>
-                    <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Mon to Sat, 9:00 AM to 6:00 PM (IST)</span>
-                  </div>
-                </div>
+              <div className="contact-dir-item">
+                <span className="contact-dir-label">WhatsApp</span>
+                <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="contact-dir-value is-inline-icon">
+                  <i className="fa-brands fa-whatsapp" style={{ color: '#1f8a4c' }} aria-hidden="true"></i>
+                  <span>+91 88917 90094 · Chat Now ➔</span>
+                </a>
+              </div>
 
-                {/* WhatsApp */}
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.2rem', background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.2rem 1.4rem' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#25D366', fontSize: '1.35rem', flexShrink: 0 }}>
-                    <i className="fa-brands fa-whatsapp"></i>
-                  </div>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                      WHATSAPP ENGINEERING CHAT
-                    </span>
-                    <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
-                      +91 88917 90094 · Chat on WhatsApp ➔
-                    </a>
-                    <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send photos, drawings, and dimension requests</span>
-                  </div>
-                </div>
+              <div className="contact-dir-item">
+                <span className="contact-dir-label">Mail Desk</span>
+                <a href="mailto:alliancecncworks@gmail.com" className="contact-dir-value" style={{ wordBreak: 'break-word' }}>
+                  alliancecncworks@gmail.com
+                </a>
+              </div>
 
-                {/* Email */}
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.2rem', background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.2rem 1.4rem' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d1f1d', fontSize: '1.15rem', flexShrink: 0 }}>
-                    <i className="fa-solid fa-envelope"></i>
-                  </div>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                      OFFICIAL MAIL DESK
-                    </span>
-                    <a href="mailto:alliancecncworks@gmail.com" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none', wordBreak: 'break-word' }}>
-                      alliancecncworks@gmail.com
-                    </a>
-                    <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send CAD DXF / DWG / PDF files</span>
-                  </div>
-                </div>
+              <div className="contact-dir-item">
+                <span className="contact-dir-label">Workshop Address</span>
+                <span className="contact-dir-text">Nedumangad, Trivandrum, Kerala 695541</span>
+                <a
+                  href="https://maps.google.com/?q=Nedumangad,Trivandrum,Kerala"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-dir-sublink"
+                >
+                  Open in Google Maps ➔
+                </a>
+              </div>
 
-                {/* Social Channels: Instagram & LinkedIn */}
+              <div className="contact-dir-item">
+                <span className="contact-dir-label">Social Profiles</span>
                 <div className="contact-social-grid">
                   <a
                     href="https://www.instagram.com/"
@@ -221,8 +165,8 @@ export default function ContactPage({ onBackToHome }) {
                       <i className="fa-brands fa-instagram"></i>
                     </div>
                     <div style={{ minWidth: 0 }}>
-                      <span className="contact-social-label">INSTAGRAM</span>
-                      <span className="contact-social-val">Recent CNC &amp; Laser Work ➔</span>
+                      <span className="contact-social-label">Instagram</span>
+                      <span className="contact-social-val">Follow Projects ➔</span>
                     </div>
                   </a>
 
@@ -236,124 +180,33 @@ export default function ContactPage({ onBackToHome }) {
                       <i className="fa-brands fa-linkedin-in"></i>
                     </div>
                     <div style={{ minWidth: 0 }}>
-                      <span className="contact-social-label">LINKEDIN</span>
-                      <span className="contact-social-val">Alliance Company Profile ➔</span>
+                      <span className="contact-social-label">LinkedIn</span>
+                      <span className="contact-social-val">Company Profile ➔</span>
                     </div>
                   </a>
                 </div>
-
               </div>
-
-              {/* Styled Kerala Vector Map Container */}
-              <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid #dbe5d8', background: '#1d1f1d' }}>
-                <div style={{ height: '220px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <div className="map-grid-mesh"></div>
-                  <div className="map-roads-vector"></div>
-                  <div className="map-pin-pulse">
-                    <div className="pin-circle">
-                      <i className="fa-solid fa-location-dot"></i>
-                    </div>
-                  </div>
-                  <div className="map-label-chip">
-                    <span>📍 Nedumangad, Trivandrum, Kerala</span>
-                  </div>
-                </div>
-                <div style={{ padding: '0.9rem 1.25rem', background: '#f7faf5', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #dbe5d8' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#1d1f1d', fontWeight: 600 }}>Alliance Production Studio</span>
-                  <a 
-                    href="https://maps.google.com/?q=Nedumangad,Trivandrum,Kerala" 
-                    target="_blank" 
-                    rel="noreferrer"
-                    style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1d1f1d', textDecoration: 'none' }}
-                  >
-                    Open in Google Maps ➔
-                  </a>
-                </div>
-              </div>
-
-              {/* Facility & Office Visual Guide */}
-              <div className="contact-facility-preview-grid">
-                <div className="workshop-img-frame contact-facility-card">
-                  <img
-                    src="/images/facility/alliance-building.webp"
-                    srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
-                    sizes="(max-width: 640px) 100vw, 280px"
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Full Alliance CNC Manufacturing Complex in Nedumangad"
-                    className="workshop-main-img"
-                  />
-                  <div className="workshop-caption-overlay">
-                    <span>Full Alliance Facility</span>
-                  </div>
-                </div>
-                <div className="workshop-img-frame contact-facility-card">
-                  <img
-                    src="/images/facility/alliance-office.webp"
-                    srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
-                    sizes="(max-width: 640px) 100vw, 280px"
-                    width="1280"
-                    height="853"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Alliance Front Office Entrance in Nedumangad"
-                    className="workshop-main-img"
-                  />
-                  <div className="workshop-caption-overlay">
-                    <span>Alliance Front Office</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* CAD Submission & Quotation Guidelines */}
-              <div style={{ marginTop: '1.5rem', background: '#edf1ea', border: '1px solid #dbe5d8', borderRadius: '16px', padding: '1.35rem 1.5rem' }}>
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1d1f1d', margin: '0 0 0.75rem', fontFamily: 'var(--font-heading)' }}>
-                  CAD File &amp; Quote Submission Guide
-                </h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.84rem', color: '#353834', lineHeight: 1.5 }}>
-                  <li><strong>Supported CAD Formats:</strong> DWG, DXF, STEP, STL, AI, CDR, and vector PDF drawings.</li>
-                  <li><strong>Include for Instant Estimate:</strong> Substrate type, sheet thickness (mm), dimensions, and finish preference.</li>
-                  <li><strong>Turnaround SLA:</strong> Technical feasibility check &amp; factory direct quotation within 2 to 4 business hours.</li>
-                  <li><strong>Service Reach:</strong> Measurement across Nedumangad &amp; Trivandrum with Kerala dispatch.</li>
-                </ul>
-              </div>
-
             </div>
 
-            {/* Right Column: Detailed Project Inquiry Form */}
-            <div style={{ background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '20px', padding: 'clamp(1.5rem, 4vw, 2.8rem)', boxShadow: '0 10px 30px rgba(29,31,29,0.05)' }}>
-              
-              <div style={{ marginBottom: '1.75rem' }}>
-                <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  MAIL &amp; PROJECT INQUIRY FORM
-                </span>
-                <h3 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1d1f1d', marginTop: '0.25rem' }}>
-                  Send Your Project Details
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: '#60685f', marginTop: '0.35rem' }}>
-                  Dispatches directly to <strong>alliancecncworks@gmail.com</strong> or WhatsApp with replies within 2 to 4 business hours.
+            {/* Right Column: Clean Mail & WhatsApp Inquiry Form */}
+            <div className="contact-minimal-form-card">
+              <div className="contact-minimal-form-head">
+                <span className="contact-dir-label">MAIL &amp; PROJECT INQUIRY FORM</span>
+                <h2 className="contact-minimal-form-title">Send Your Project Details</h2>
+                <p className="contact-minimal-form-sub">
+                  Sends to <strong>alliancecncworks@gmail.com</strong> or WhatsApp. Replies within 2 to 4 business hours.
                 </p>
               </div>
 
               {submitted ? (
-                <div style={{ background: '#e6f4ea', border: '1px solid #34a853', borderRadius: '12px', padding: '2rem', textAlign: 'center' }} role="status" aria-live="polite">
-                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#34a853', color: '#fff', fontSize: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }} aria-hidden="true">
-                    ✓
-                  </div>
-                  <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1e4620', marginBottom: '0.5rem' }}>
-                    Mail Inquiry Ready to Send
-                  </h4>
-                  <p style={{ color: '#2d6a30', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                    Thank you, <strong>{formData.name}</strong>. Use your preferred channel below to dispatch your inquiry to <strong>alliancecncworks@gmail.com</strong> or WhatsApp.
+                <div className="contact-submitted-box" role="status" aria-live="polite">
+                  <div className="contact-submitted-icon" aria-hidden="true">✓</div>
+                  <h3 className="contact-submitted-title">Inquiry Ready to Send</h3>
+                  <p className="contact-submitted-desc">
+                    Thank you, <strong>{formData.name}</strong>. Send your brief via Email or WhatsApp below.
                   </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                    <a
-                      href={mailtoHref}
-                      className="btn btn-pill-dark"
-                      style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                    >
+                  <div className="contact-submitted-actions">
+                    <a href={mailtoHref} className="btn btn-pill-dark">
                       <i className="fa-solid fa-envelope" aria-hidden="true"></i>
                       <span>Open Mail App</span>
                     </a>
@@ -368,9 +221,8 @@ export default function ContactPage({ onBackToHome }) {
                     </a>
                     <button
                       type="button"
-                      className="btn-pill-dark"
+                      className="btn-pill-dark contact-copy-btn"
                       onClick={handleCopyBrief}
-                      style={{ background: '#FFFFFF', color: '#1d1f1d', border: '1px solid #cbd9c7' }}
                     >
                       <i className="fa-regular fa-copy" aria-hidden="true"></i>
                       <span>{copied ? 'Copied!' : 'Copy Brief'}</span>
@@ -379,21 +231,30 @@ export default function ContactPage({ onBackToHome }) {
                   <button
                     type="button"
                     className="form-reset-link dark-surface"
-                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', serviceType: 'CNC Cutting & 3D Routing', materialPreference: 'Wood', projectScope: '' }); }}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({
+                        name: '',
+                        email: '',
+                        phone: '',
+                        serviceType: 'CNC Cutting & 3D Routing',
+                        materialPreference: 'Wood',
+                        projectScope: ''
+                      });
+                    }}
                   >
                     Submit Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }} noValidate>
-                  
+                <form onSubmit={handleSubmit} className="contact-minimal-form" noValidate>
                   <div className="form-group">
                     <label htmlFor="contact-page-name" className="form-label">Full Name *</label>
-                    <input 
+                    <input
                       id="contact-page-name"
-                      type="text" 
-                      required 
-                      placeholder="Enter your name" 
+                      type="text"
+                      required
+                      placeholder="Enter your name"
                       aria-invalid={Boolean(errors.name)}
                       className={`craft-input ${errors.name ? 'is-invalid' : ''}`}
                       value={formData.name}
@@ -405,11 +266,11 @@ export default function ContactPage({ onBackToHome }) {
                   <div className="contact-form-row-2col">
                     <div className="form-group">
                       <label htmlFor="contact-page-email" className="form-label">Email Address *</label>
-                      <input 
+                      <input
                         id="contact-page-email"
-                        type="email" 
-                        required 
-                        placeholder="mail@gmail.com" 
+                        type="email"
+                        required
+                        placeholder="mail@gmail.com"
                         aria-invalid={Boolean(errors.email)}
                         className={`craft-input ${errors.email ? 'is-invalid' : ''}`}
                         value={formData.email}
@@ -419,12 +280,12 @@ export default function ContactPage({ onBackToHome }) {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="contact-page-phone" className="form-label">Phone / WhatsApp Number *</label>
-                      <input 
+                      <label htmlFor="contact-page-phone" className="form-label">Phone / WhatsApp *</label>
+                      <input
                         id="contact-page-phone"
-                        type="tel" 
-                        required 
-                        placeholder="+91 00000 00000" 
+                        type="tel"
+                        required
+                        placeholder="+91 00000 00000"
                         aria-invalid={Boolean(errors.phone)}
                         className={`craft-input ${errors.phone ? 'is-invalid' : ''}`}
                         value={formData.phone}
@@ -436,32 +297,32 @@ export default function ContactPage({ onBackToHome }) {
 
                   <div className="contact-form-row-2col">
                     <div className="form-group">
-                      <label className="form-label">Service Required</label>
-                      <select 
+                      <label htmlFor="contact-page-service" className="form-label">Service Required</label>
+                      <select
+                        id="contact-page-service"
                         className="craft-input"
                         value={formData.serviceType}
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                        style={{ cursor: 'pointer' }}
                       >
                         <option value="CNC Cutting & 3D Routing">CNC Cutting &amp; 3D Routing</option>
-                        <option value="Cutting & Engraving">Cutting & Engraving (Wood, Acrylic, ACP, Metal, etc.)</option>
-                        <option value="Fiber Laser Metal Cutting">Fiber Laser Metal Cutting (SS & GI Sheet)</option>
+                        <option value="Cutting & Engraving">Cutting &amp; Engraving</option>
+                        <option value="Fiber Laser Metal Cutting">Fiber Laser Metal Cutting</option>
                         <option value="Engraving Only (Glass, No Cutting)">Engraving Only (Glass, No Cutting)</option>
-                        <option value="Turnkey Interior & Exterior Execution">Turnkey Interior & Exterior Execution</option>
+                        <option value="Turnkey Interior & Exterior Execution">Turnkey Interior &amp; Exterior</option>
                       </select>
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Primary Substrate</label>
-                      <select 
+                      <label htmlFor="contact-page-substrate" className="form-label">Primary Substrate</label>
+                      <select
+                        id="contact-page-substrate"
                         className="craft-input"
                         value={formData.materialPreference}
                         onChange={(e) => setFormData({ ...formData, materialPreference: e.target.value })}
-                        style={{ cursor: 'pointer' }}
                       >
                         <option value="Wood">Wood</option>
                         <option value="Acrylic">Acrylic</option>
-                        <option value="ACP">ACP (Aluminium Composite Panel)</option>
+                        <option value="ACP">ACP</option>
                         <option value="MDF">MDF</option>
                         <option value="Plywood">Plywood</option>
                         <option value="WPC">WPC</option>
@@ -474,16 +335,17 @@ export default function ContactPage({ onBackToHome }) {
                         <option value="Forex sheet">Forex sheet</option>
                         <option value="Mirror (Cutting & Engraving)">Mirror (Cutting &amp; Engraving)</option>
                         <option value="Glass (Engraving Only, No Cutting)">Glass (Engraving Only, No Cutting)</option>
-                        <option value="Other / Need Recommendation">Other / Need Recommendation</option>
+                        <option value="Other">Other</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Project Scope & Dimensions</label>
-                    <textarea 
+                    <label htmlFor="contact-page-scope" className="form-label">Project Details</label>
+                    <textarea
+                      id="contact-page-scope"
                       rows={4}
-                      placeholder="Tell us about your project dimensions, timeline, site location, or attach CAD requirements..." 
+                      placeholder="Dimensions, thickness, material, or CAD notes..."
                       className="craft-input"
                       value={formData.projectScope}
                       onChange={(e) => setFormData({ ...formData, projectScope: e.target.value })}
@@ -495,7 +357,7 @@ export default function ContactPage({ onBackToHome }) {
                     <button type="submit" className="btn btn-pill-sage" style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}>
                       <i className="fa-solid fa-envelope" aria-hidden="true"></i>
                       <span>Send Mail Inquiry</span>
-                      <span className="arrow-icon">➔</span>
+                      <span className="arrow-icon" aria-hidden="true">➔</span>
                     </button>
                     <button
                       type="button"
@@ -507,45 +369,12 @@ export default function ContactPage({ onBackToHome }) {
                       <span>Send via WhatsApp</span>
                     </button>
                   </div>
-
-                  <p style={{ fontSize: '0.78rem', color: '#60685f', textAlign: 'center', margin: 0 }}>
-                    🔒 Direct factory engineering confidentiality. Your drawings are protected by NDA.
-                  </p>
                 </form>
               )}
-
             </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Bottom CTA Banner */}
-      <section style={{ padding: '4.5rem 0', background: '#1d1f1d', color: '#f2f7f0', borderTop: '1px solid rgba(207,227,200,0.15)' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 800, marginBottom: '1.25rem', fontFamily: 'var(--font-heading)' }}>
-            Need Immediate Factory Assistance?
-          </h2>
-          <p style={{ color: '#c8d8c6', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-            Call or WhatsApp our managing desk directly for urgent architectural site cutovers.
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="tel:+918891790094" className="btn btn-pill-sage" style={{ textDecoration: 'none' }}>
-              <span>Call +91 88917 90094</span>
-              <span className="arrow-icon">➔</span>
-            </a>
-            <a href="tel:+919746090044" className="btn btn-pill-sage" style={{ textDecoration: 'none' }}>
-              <span>Call +91 97460 90044</span>
-              <span className="arrow-icon">➔</span>
-            </a>
-            <button className="btn-pill-dark" onClick={onBackToHome}>
-              <span>Return to Home Overview</span>
-            </button>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

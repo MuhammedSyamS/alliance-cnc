@@ -6299,12 +6299,180 @@ i.text-crimson {
   }
 }
 
-/* 4. Contact Page: 2-Column Desktop to 1-Column Mobile */
+/* 4. Contact Page: Minimal Directory & Inquiry Form */
+.contact-minimal-hero {
+  background: #f7faf5;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid #dbe5d8;
+}
+
+.contact-minimal-head {
+  max-width: 660px;
+}
+
+.contact-minimal-main {
+  padding: clamp(2.75rem, 5vw, 4.5rem) 0;
+  background: #FFFFFF;
+  color: #1d1f1d;
+}
+
 .contact-page-layout-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: flex-start;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  align-items: start;
+}
+
+.contact-minimal-directory {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-dir-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact-dir-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b655a;
+}
+
+.contact-dir-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  align-items: center;
+}
+
+.contact-dir-value {
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  font-weight: 800;
+  color: #1d1f1d;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.contact-dir-value:hover {
+  color: #4f634c;
+}
+
+.contact-dir-value.is-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: normal;
+}
+
+.contact-dir-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d1f1d;
+  line-height: 1.45;
+}
+
+.contact-dir-sublink {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4f634c;
+  text-decoration: none;
+  margin-top: 0.15rem;
+}
+
+.contact-dir-sublink:hover {
+  color: #1d1f1d;
+}
+
+.contact-minimal-form-card {
+  background: #f7faf5;
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  min-width: 0;
+}
+
+.contact-minimal-form-head {
+  margin-bottom: 1.5rem;
+}
+
+.contact-minimal-form-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  color: #1d1f1d;
+  margin: 0.3rem 0 0.35rem;
+  font-family: var(--font-heading);
+}
+
+.contact-minimal-form-sub {
+  font-size: 0.88rem;
+  color: #495248;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.contact-minimal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-submitted-box {
+  background: #e6f4ea;
+  border: 1px solid #34a853;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.contact-submitted-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #34a853;
+  color: #fff;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.9rem;
+}
+
+.contact-submitted-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1e4620;
+  margin: 0 0 0.45rem;
+}
+
+.contact-submitted-desc {
+  color: #2d6a30;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0 0 1.25rem;
+}
+
+.contact-submitted-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.contact-copy-btn {
+  background: #FFFFFF;
+  color: #1d1f1d;
+  border: 1px solid #cbd9c7;
 }
 
 .contact-form-row-2col {
