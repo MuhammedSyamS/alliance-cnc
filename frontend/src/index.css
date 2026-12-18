@@ -127,7 +127,7 @@ button, input, select, textarea {
 
 .subpage-hero-light .text-crimson {
   color: #1d1f1d;
-  background: linear-gradient(180deg, transparent 65%, #cfe3c8 65%);
+  background: none;
   display: inline;
 }
 
@@ -136,7 +136,7 @@ button, input, select, textarea {
 .about-main-heading .text-crimson,
 .contact-main-heading .text-crimson {
   color: #1d1f1d;
-  background: linear-gradient(180deg, transparent 65%, #cfe3c8 65%);
+  background: none;
   display: inline;
 }
 
