@@ -3,7 +3,7 @@ export const MACHINERY_FLEET = [
     id: 'fiber-laser-machine',
     title: 'Fiber Laser Machine',
     category: 'Metal Sheet Cutting',
-    img: '/images/machines/fiber-laser-machine.webp',
+    img: '/images/machines/fiber-laser-v2.webp',
     specs: [
       'Burr-free Stainless Steel, GI sheet & brass slicing',
       'High-pressure nitrogen assist for clean oxide-free edges',
@@ -16,7 +16,7 @@ export const MACHINERY_FLEET = [
     id: 'co2-laser-machine',
     title: 'CO2 Laser Machine',
     category: 'Acrylic • Wood • Glass Engraving',
-    img: '/images/machines/co2-laser-machine.webp',
+    img: '/images/machines/co2-laser-v2.webp',
     specs: [
       'Flame-polished acrylic edge cutting & dimensional signage',
       'Precision surface engraving on Mirror and Glass',
@@ -29,7 +29,7 @@ export const MACHINERY_FLEET = [
     id: 'wood-engraving-rotary',
     title: 'Wood Engraving & Rotary Machine',
     category: '4-Axis CNC & Rotary Carving',
-    img: '/images/machines/wood-rotary-machine.webp',
+    img: '/images/machines/wood-rotary-v2.webp',
     specs: [
       '360° inline rotary spindle for turned wooden pillars & posts',
       'Heavy-duty flatbed 2D/3D CNC relief wood carving',
@@ -42,7 +42,7 @@ export const MACHINERY_FLEET = [
     id: '3d-printing-machine',
     title: '3D Printing',
     category: 'Additive Rapid Prototyping',
-    img: '/images/machines/3d-printing-machine.webp',
+    img: '/images/machines/3d-printing-v2.webp',
     specs: [
       'Large-volume build plate for architectural scale models',
       'Custom sculptural fixtures, lettering & fabrication molds',
