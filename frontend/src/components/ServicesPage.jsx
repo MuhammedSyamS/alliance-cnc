@@ -1,5 +1,6 @@
 import React from 'react';
 import AutoCarousel from './AutoCarousel';
+import MaterialsTicker from './MaterialsTicker';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
@@ -422,58 +423,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       </section>
 
       {/* Complete Substrate & Tolerance Reference Matrix */}
-      <section style={{ padding: 'clamp(3rem, 5vw, 4.5rem) 0', background: '#edf1ea', color: '#1d1f1d', borderTop: '1px solid #dbe5d8' }}>
-        <div className="container">
-          <div style={{ marginBottom: '2rem', maxWidth: '760px' }}>
-            <div className="section-subtitle-red">
-              <span>TECHNICAL SUBSTRATE GUIDE</span>
-            </div>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.25rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.35rem 0 0.65rem' }}>
-              Full Material Process Breakdown
-            </h2>
-            <p style={{ color: '#353834', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
-              CNC cutting is our #1 priority. Review which substrates support full 2D/3D cutting &amp; engraving versus surface engraving only.
-            </p>
-          </div>
-
-          <div className="about-story-grid" style={{ gap: '1.5rem' }}>
-            <div style={{ background: '#FFFFFF', border: '1px solid #dbe5d8', borderRadius: '16px', padding: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
-                1. Full Cutting &amp; Engraving (13 Substrates)
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: '#4f584e', marginBottom: '1rem', lineHeight: 1.55 }}>
-                Executed on our 2500×1300mm CNC routers, CO2 laser cutters, and high-power fiber laser beds:
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                {['Wood', 'Acrylic', 'ACP', 'MDF', 'Plywood', 'WPC', 'PVC', 'Gypsum Board', 'Stainless Steel', 'Metal', 'GI Sheet', 'Foam Board', 'Forex Sheet'].map((mat) => (
-                  <span key={mat} style={{ background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '6px', padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700, color: '#1d1f1d' }}>
-                    {mat}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ background: '#FFFFFF', border: '1px solid #dbe5d8', borderRadius: '16px', padding: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
-                2. Surface Engraving Only (Mirror &amp; Glass)
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: '#4f584e', marginBottom: '1rem', lineHeight: 1.55 }}>
-                Precision frosted surface etching, architectural patterns, logos, and monogramming only — glass &amp; mirror cutting is not offered:
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1rem' }}>
-                {['Mirror (Engraving Only)', 'Glass (Engraving Only)'].map((mat) => (
-                  <span key={mat} style={{ background: '#edf1ea', border: '1px solid #cfe3c8', borderRadius: '6px', padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700, color: '#1d1f1d' }}>
-                    {mat}
-                  </span>
-                ))}
-              </div>
-              <p style={{ fontSize: '0.82rem', color: '#353834', margin: 0, lineHeight: 1.5 }}>
-                <strong>Bed &amp; Tolerance Reference:</strong> ±0.05mm CNC routing • ±0.03mm Fiber Laser • Up to 12mm Brass/SS metal cut.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MaterialsTicker onNavigateToContact={onNavigateToContact} />
 
       {/* Bottom CTA Banner */}
       <section style={{ padding: '4.5rem 0', background: '#1d1f1d', color: '#f2f7f0', borderTop: '1px solid rgba(207,227,200,0.15)' }}>

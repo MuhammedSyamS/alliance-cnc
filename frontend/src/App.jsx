@@ -169,11 +169,14 @@ export default function App() {
             onNavigateToPortfolio={() => navigateTo('work')}
           />
 
+          <MaterialsTicker
+            summaryOnly
+            onNavigateToServices={() => navigateTo('services')}
+          />
+
           <QuoteContact
             onNavigateToContact={() => navigateTo('contact')}
           />
-
-          <MaterialsTicker onNavigateToContact={() => navigateTo('contact')} />
         </main>
       )}
 
