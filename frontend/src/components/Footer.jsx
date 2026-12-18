@@ -103,7 +103,6 @@ export default function Footer({ onNavigate = () => {}, onNavigateToTestimonials
           </div>
           <div className="footer-bottom-badges">
             <span className="craft-badge-item">FACTORY: NEDUMANGAD, TRIVANDRUM, KERALA</span>
-            <span className="craft-badge-item">100% FACTORY DIRECT PRICING</span>
           </div>
         </div>
 
