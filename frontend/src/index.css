@@ -5969,20 +5969,10 @@ textarea:focus-visible,
   }
 }
 
-/* Respect Reduced Motion Accessibility Preference */
+/* Respect Reduced Motion Accessibility Preference without freezing core showcases */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-scroll-left,
-  .marquee-scroll-right,
-  .minimal-hero-baseline,
-  .priority-pulse-dot,
-  .auto-carousel-mover {
+  .priority-pulse-dot {
     animation: none !important;
-  }
-
-  .auto-carousel-track,
-  .marquee-outer-container,
-  .minimal-hero-baseline-wrapper {
-    overflow-x: auto;
   }
 
   *, *::before, *::after {

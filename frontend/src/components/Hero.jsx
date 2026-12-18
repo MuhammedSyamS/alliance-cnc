@@ -15,6 +15,7 @@ export default function Hero({ onNavigate }) {
     return window.matchMedia(MOBILE_VIDEO_QUERY).matches;
   });
   const videoRef = useRef(null);
+  const videoSrc = isMobileVideo ? MOBILE_VIDEO_SRC : LANDSCAPE_VIDEO_SRC;
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
@@ -34,35 +35,28 @@ export default function Hero({ onNavigate }) {
     return () => mql.removeListener(updateVideoSource);
   }, []);
 
-  // Defer background video fetch until initial paint & main thread settle
+  // Defer video mount briefly past first paint so WebP poster paints LCP immediately, then start playback
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
-    if (reducedMotion || saveData) return undefined;
 
-    let cancelled = false;
-    let timerId = 0;
-    const activate = () => {
-      if (!cancelled) setEnableVideo(true);
-    };
-
-    const scheduleAfterLoad = () => {
-      timerId = window.setTimeout(activate, 2200);
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleAfterLoad();
-    } else {
-      window.addEventListener('load', scheduleAfterLoad, { once: true });
-    }
+    const timerId = window.setTimeout(() => {
+      setEnableVideo(true);
+    }, 150);
 
     return () => {
-      cancelled = true;
       window.clearTimeout(timerId);
-      window.removeEventListener('load', scheduleAfterLoad);
     };
   }, []);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!enableVideo || !vid) return;
+    vid.muted = true;
+    vid.defaultMuted = true;
+    if (window.scrollY <= 40) {
+      vid.play().catch(() => {});
+    }
+  }, [enableVideo, videoSrc]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,8 +80,6 @@ export default function Hero({ onNavigate }) {
       window.removeEventListener('scroll', handleScroll);
     };
   }, [isMobileVideo, enableVideo]);
-
-  const videoSrc = isMobileVideo ? MOBILE_VIDEO_SRC : LANDSCAPE_VIDEO_SRC;
 
   const baselineSpecs = [
     { tag: 'PRIORITY CAPABILITY', detail: 'CNC Cutting (Primary Priority)' },
@@ -120,8 +112,16 @@ export default function Hero({ onNavigate }) {
             loop
             muted
             playsInline
-            preload="metadata"
-            onCanPlay={() => setVideoReady(true)}
+            preload="auto"
+            onLoadedData={(e) => {
+              setVideoReady(true);
+              if (window.scrollY <= 40) e.currentTarget.play().catch(() => {});
+            }}
+            onCanPlay={(e) => {
+              setVideoReady(true);
+              if (window.scrollY <= 40) e.currentTarget.play().catch(() => {});
+            }}
+            onPlaying={() => setVideoReady(true)}
             className={`minimal-hero-video minimal-hero-video-stream ${videoReady ? 'is-ready' : ''}`}
           >
             <source src={videoSrc} type="video/mp4" />
