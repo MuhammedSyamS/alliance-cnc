@@ -3,8 +3,8 @@ import React from 'react';
 export default function TrustPillars() {
   const pillars = [
     {
-      title: 'CNC Cutting (Priority #1)',
-      desc: 'Heavy-duty 2D/3D CNC sheet cutting, routing & precision sizing'
+      title: 'Industrial CNC Cutting',
+      desc: 'Heavy duty CNC sheet cutting, routing & precision sizing'
     },
     {
       title: 'Cutting & Engraving',
@@ -16,7 +16,7 @@ export default function TrustPillars() {
     },
     {
       title: 'Turnkey Architectural Design',
-      desc: 'CAD drafting, bespoke interior fit-outs & on-site assembly'
+      desc: 'CAD drafting, bespoke interior fitouts & site assembly'
     }
   ];
 

@@ -37,7 +37,7 @@ export default function MaterialsTicker({
                 Substrates &amp; Processes We Execute
               </h2>
               <p className="materials-section-sub">
-                CNC cutting is our primary priority across architectural, commercial, and industrial sheet substrates.
+                Factory direct CNC cutting, routing, and surface engraving across architectural, commercial, and industrial sheet substrates.
               </p>
             </div>
             {onNavigateToServices && (
@@ -100,13 +100,8 @@ export default function MaterialsTicker({
                 Substrates &amp; Processes We Execute
               </h2>
               <p className="materials-section-sub">
-                Factory-direct fabrication in Nedumangad, Trivandrum. Precision tooling calibrated for ±0.05mm CNC routing and ±0.03mm fiber laser kerf.
+                Factory direct fabrication in Nedumangad, Trivandrum. Precision tooling calibrated for ±0.05mm CNC routing and ±0.03mm fiber laser kerf.
               </p>
-            </div>
-            
-            <div className="cnc-priority-badge">
-              <span className="priority-pulse-dot"></span>
-              <span className="priority-badge-text">CNC Cutting is Our Primary Priority</span>
             </div>
           </div>
         </div>
@@ -121,7 +116,7 @@ export default function MaterialsTicker({
               </h3>
             </div>
             <span className="materials-group-note">
-              2D/3D CNC cutting, sizing, routing, and high-accuracy laser surface engraving
+              2D/3D CNC cutting, sizing, routing, and precision laser surface engraving
             </span>
           </div>
 

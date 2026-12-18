@@ -7,7 +7,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
   const capabilityHighlights = [
     {
       id: 'cap-cnc',
-      tag: 'PRIORITY #1',
+      tag: 'INDUSTRIAL CNC',
       title: 'CNC Sheet Cutting',
       desc: 'Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum Board, Foam Board & Forex Sheet',
       img: '/assets/images/cnc_machinery.webp'
@@ -16,7 +16,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       id: 'cap-laser',
       tag: 'FIBER LASER',
       title: 'Metal Sheet Slicing',
-      desc: 'Stainless Steel, GI Sheet, Brass & Aluminum with clean burr-free edges',
+      desc: 'Stainless Steel, GI Sheet, Brass & Aluminum with clean burr free edges',
       img: '/images/craft/hero_laser_sparks.webp'
     },
     {
@@ -39,21 +39,21 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
     {
       id: 'cnc-engraving',
       num: '01',
-      title: 'Industrial CNC Cutting & 3D Routing (Priority #1)',
-      tagline: 'Primary Heavy-Duty CNC Cutting, Sizing & High-Accuracy 3D Routing',
-      desc: 'CNC cutting is our primary facility priority. Our industrial CNC machining systems execute precision sizing, sheet nesting, multi-depth relief carving, parametric wave contours, and intricate jali fretwork across all architectural flat sheets.',
+      title: 'Industrial CNC Cutting & 3D Routing',
+      tagline: 'Heavy Duty CNC Cutting, Sizing & Precision 3D Routing',
+      desc: 'Our industrial CNC machining systems execute precision sizing, sheet nesting, multi depth relief carving, parametric wave contours, and intricate jali fretwork across architectural flat sheets.',
       img: '/images/craft/laser_wood_plaque.webp',
       substrates: ['Wood (Solid & Engineered)', 'Acrylic Sheets', 'ACP (Aluminium Composite)', 'MDF & Plywood', 'WPC & PVC Boards', 'Gypsum Board', 'Foam Board & Forex Sheet'],
       applications: [
         '3D Parametric Wall & Ceiling Acoustic Baffles',
-        'Deep-Fluted Wall Paneling for Luxury Retail & Boutiques',
+        'Fluted Wall Paneling for Luxury Retail & Boutiques',
         'Intricate Architectural Jali Lattice Screens',
-        'Custom Curvilinear Joinery & Cash-Wrap Counter Substructures'
+        'Custom Curvilinear Joinery & Cash Counter Substructures'
       ],
       specs: [
-        'Bed Working Area: 2500mm × 1300mm × 300mm Z-clearance',
-        'Spindle: 24,000 RPM Liquid-Cooled Ceramic Bearings',
-        'Tooling: Ball-nose, V-groove, flat end-mills, dovetail cutters',
+        'Bed Working Area: 2500mm × 1300mm × 300mm Z clearance',
+        'Spindle: 24,000 RPM Liquid Cooled Ceramic Bearings',
+        'Tooling: Ball nose, V groove, flat end mills, dovetail cutters',
         'Tolerances: Repeatable to ±0.05mm across entire panel'
       ]
     },
@@ -61,20 +61,20 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       id: 'laser-cutting',
       num: '02',
       title: 'Precision Fiber Laser Metal Cutting',
-      tagline: 'High-Output Sheet Metal, GI Sheet & Stainless Steel Slicing',
-      desc: 'Utilizing state-of-the-art fiber laser cutting technology with high-purity nitrogen assist gas, Alliance cuts sheet metals with zero thermal distortion, razor-sharp geometric corners, and burr-free edges ready for immediate assembly.',
+      tagline: 'High Output Sheet Metal, GI Sheet & Stainless Steel Slicing',
+      desc: 'Utilizing fiber laser cutting technology with high purity nitrogen assist gas, Alliance cuts sheet metals cleanly with crisp geometric corners and smooth edges ready for assembly.',
       img: '/images/craft/hero_laser_sparks.webp',
       substrates: ['Stainless Steel (SS 304 / SS 316)', 'GI Sheet (Galvanised Iron)', 'Industrial Metal & Carbon Steel', 'Architectural Brass & Bronze'],
       applications: [
         'Luxury Villa Main Entry Doors & Ornate Metal Gates',
         'Perforated Architectural Facade Envelopes & Sunshades',
         'Custom Brass Inlay Strips for Floors & Cabinetry',
-        'Laser-Cut Decorative Ceiling Light Grilles'
+        'Laser Cut Decorative Ceiling Light Grilles'
       ],
       specs: [
         'Cutting Thickness: Up to 12mm in Brass & Stainless Steel',
-        'Beam Spot: Ultra-focused micro-kerf for fine filigree details',
-        'Assist Gas: High-pressure Nitrogen for oxide-free cut face',
+        'Beam Spot: Focused micro beam for fine filigree details',
+        'Assist Gas: High pressure Nitrogen for oxide free cut face',
         'Edge Quality: Eliminates manual grinding or deburring'
       ]
     },
@@ -83,7 +83,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       num: '03',
       title: 'Mirror Cutting & Precision Glass Engraving',
       tagline: 'Cutting & Engraving on Mirror • Engraving Only on Glass (No Glass Cutting)',
-      desc: 'Full cutting and engraving across architectural Mirror panels, combined with high-detail surface engraving only for Glass (we do not offer glass cutting) plus relief engraving on Wood, Acrylic, and metals.',
+      desc: 'Full cutting and engraving across architectural Mirror panels, combined with detailed surface engraving only for Glass (we do not offer glass cutting) plus relief engraving on Wood, Acrylic, and metals.',
       img: '/images/craft/laser_metal_ornate.webp',
       substrates: ['Mirror (Cutting & Engraving)', 'Glass (Engraving Only, No Cutting)', 'Clear & Frosted Acrylic', 'Natural Wood & Veneer', 'Stainless Steel & Metals'],
       applications: [
@@ -93,41 +93,41 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
         'Corporate Identity Logos & Embossed Brand Walls'
       ],
       specs: [
-        'Print Resolution: Up to 1440 × 1440 DPI micro-piezo tech',
-        'Ink Configuration: CMYK + High-Opacity White + Clear Gloss',
-        'Embossing: Multi-pass layered ink for 3D tactile textures',
-        'Durability: Outdoor UV-rated for 5+ years without fading'
+        'Print Resolution: Up to 1440 × 1440 DPI micro piezo tech',
+        'Ink Configuration: CMYK + High Opacity White + Clear Gloss',
+        'Embossing: Layered ink for tactile surface textures',
+        'Durability: Outdoor UV rated for lasting clarity'
       ]
     },
     {
       id: 'custom-projects',
       num: '04',
-      title: 'Turnkey Luxury Interior Fit-Outs & Custom Millwork',
-      tagline: 'End-to-End Architectural Execution for Flagships & Luxury Residences',
-      desc: 'Alliance engineers complete turnkey interior spatial packages. We combine our in-house CNC and laser manufacturing with experienced Kerala joinery masters to fabricate display islands, acoustic ceilings, and luxury architectural fitouts.',
+      title: 'Turnkey Luxury Interior Fitouts & Custom Millwork',
+      tagline: 'Complete Architectural Execution for Flagships & Luxury Residences',
+      desc: 'Alliance engineers complete turnkey interior spatial packages. We combine in house CNC and laser manufacturing with experienced Kerala joinery masters to fabricate display islands, acoustic ceilings, and luxury architectural fitouts.',
       img: '/assets/images/commercial_fitout.webp',
-      substrates: ['Mixed Media: Hardwood + Brass + Acrylic + Glass', 'Corian Curved Solid Surface', 'High-Pressure Laminates', 'Powder-Coated Structural Steel'],
+      substrates: ['Mixed Media: Hardwood + Brass + Acrylic + Glass', 'Corian Curved Solid Surface', 'High Pressure Laminates', 'Powder Coated Structural Steel'],
       applications: [
         'International Retail Boutiques (Adidas, Bain de Mer, Artdeco, Reebok)',
         'Executive Corporate Boardrooms & Reception Feature Walls',
-        'High-End Residential Master Suites & Private Home Theaters',
-        'Luxury Hotel Lobbies & Bespoke Hospitality Lounges'
+        'Residential Master Suites & Private Home Theaters',
+        'Hotel Lobbies & Bespoke Hospitality Lounges'
       ],
       specs: [
-        'Handover: Fully modular ready-to-assemble shop drawings',
-        'Hardware: Soft-close Austrian/German engineered hardware',
+        'Handover: Fully modular assembly ready shop drawings',
+        'Hardware: Soft close Austrian & German engineered hardware',
         'Wiring: Integrated recessed LED channels and driver pockets',
-        'Quality: 100% factory trial assembly before on-site delivery'
+        'Quality: 100% factory trial assembly before site delivery'
       ]
     },
     {
       id: 'architectural-facades',
       num: '05',
       title: 'Architectural Exterior Facades & Ceilings',
-      tagline: 'Engineered Weather-Proof Building Envelopes & Parametric Coffered Ceilings',
-      desc: 'We engineer large-format exterior perforated ACP envelopes, climate-resilient sunscreens, and 3D interlocking coffered ceiling matrices designed to withstand wind loads, monsoon humidity, and thermal expansion.',
+      tagline: 'Engineered Weatherproof Building Envelopes & Parametric Coffered Ceilings',
+      desc: 'We engineer large format exterior perforated ACP envelopes, climate resilient sunscreens, and 3D interlocking coffered ceiling matrices designed for wind loads, monsoon humidity, and thermal expansion.',
       img: '/images/Works Done/20220428_111750.webp',
-      substrates: ['Exterior Grade PVDF-Coated ACP', 'Structural Aluminum Sub-Framing', 'Monsoon-Treated Marine Timber', 'High-Density Compact Laminates'],
+      substrates: ['Exterior Grade PVDF Coated ACP', 'Structural Aluminum Subframing', 'Monsoon Treated Marine Timber', 'High Density Compact Laminates'],
       applications: [
         'Commercial Building Exterior Facades & Louver Screens',
         'Perforated Solar Shading & Climate Regulation Screens',
@@ -136,19 +136,19 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       ],
       specs: [
         'Wind Load: Engineered to coastal aerodynamic standards',
-        'Coating: 20-Year Warranty PVDF exterior grade finish',
-        'Fasteners: Stainless Steel 316 marine-grade hardware',
-        'Thermal: Calculated expansion gaps for hot/humid climates'
+        'Coating: 20 Year Warranty PVDF exterior grade finish',
+        'Fasteners: Stainless Steel 316 marine grade hardware',
+        'Thermal: Calculated expansion gaps for humid climates'
       ]
     },
     {
       id: 'rotary-wood-carving',
       num: '06',
-      title: '4-Axis Rotary Wood Carving & Column Milling',
+      title: '4 Axis Rotary Wood Carving & Column Milling',
       tagline: 'Cylindrical Pillars, Turned Balusters & Temple Architectural Profiles',
-      desc: 'Equipped with an industrial inline 4th-axis rotary attachment on our heavy-duty ANNAI A-1525 CNC platform, we carve continuous 360° fluted hardwood columns, classical balusters, stair newel posts, and traditional Kerala timber pillars.',
+      desc: 'Equipped with an industrial inline 4th axis rotary attachment on our heavy duty ANNAI CNC platform, we carve continuous 360° fluted hardwood columns, balusters, stair newel posts, and traditional Kerala timber pillars.',
       img: '/images/machines/wood-rotary-v2.webp',
-      substrates: ['Teak & Mahogany Hardwood', 'Acacia & Rubberwood Posts', 'Engineered Glulam Beams', 'High-Density Timber'],
+      substrates: ['Teak & Mahogany Hardwood', 'Acacia & Rubberwood Posts', 'Engineered Glulam Beams', 'High Density Timber'],
       applications: [
         'Fluted Cylindrical Verandah Columns & Pillars',
         'Carved Temple & Heritage Interior Pillars',
@@ -156,31 +156,31 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
         '360° Sculptural Wood Relief Artworks'
       ],
       specs: [
-        'Rotary Axis: 360° synchronized A-axis stepper spindle',
+        'Rotary Axis: 360° synchronized stepper spindle',
         'Max Diameter: Supports heavy cylindrical timber stock',
-        'Bed: Dual-spindle ANNAI A-1525 heavy steel frame',
-        'Surface Quality: Fine ball-nose finish ready for PU coat'
+        'Bed: Dual spindle ANNAI heavy steel frame',
+        'Surface Quality: Fine ball nose finish ready for PU coat'
       ]
     },
     {
       id: 'prototyping-resin-works',
       num: '07',
       title: '3D Printing & Epoxy Resin Inlay Works',
-      tagline: 'Additive Architectural Prototypes & Vacuum-Degassed Resin Slabs',
-      desc: 'Combining large-format industrial 3D printing for rapid architectural models, custom fixtures, and signage letters with our climate-controlled deep-pour epoxy resin and hardwood inlay workshop.',
+      tagline: 'Additive Architectural Prototypes & Vacuum Degassed Resin Slabs',
+      desc: 'Combining large format industrial 3D printing for architectural models, custom fixtures, and signage letters with our climate controlled deep pour epoxy resin and hardwood inlay workshop.',
       img: '/images/machines/resin-works-machine.webp',
-      substrates: ['Engineering 3D Filaments (PLA / PETG / ABS)', 'Optical Crystal-Clear Epoxy Resin', 'Live-Edge Teak & Walnut Slabs', 'Metallic & Pearl Pigments'],
+      substrates: ['Engineering 3D Filaments (PLA / PETG / ABS)', 'Optical Clear Epoxy Resin', 'Live Edge Teak & Walnut Slabs', 'Metallic & Pearl Pigments'],
       applications: [
         'Architectural Scale Models & 3D Lattice Prototypes',
         'Custom Epoxy River Tables & Reception Conference Slabs',
-        'CNC-Milled Wood Pocket & Brass Resin Inlays',
+        'CNC Milled Wood Pocket & Brass Resin Inlays',
         'Backlit Translucent Resin Wall Feature Panels'
       ],
       specs: [
-        'Degassing: Industrial vacuum chamber for bubble-free clarity',
-        '3D Build: Large-volume gantry for structural mockups',
-        'UV Stability: Non-yellowing marine-grade epoxy topcoat',
-        'Finish: Multi-stage progressive wet sanding & mirror buff'
+        'Degassing: Industrial vacuum chamber for bubble free clarity',
+        '3D Build: Large volume gantry for structural mockups',
+        'UV Stability: Non yellowing marine grade epoxy topcoat',
+        'Finish: Progressive wet sanding & mirror buff'
       ]
     }
   ];
@@ -212,7 +212,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
                 Industrial CNC Machining &amp; <span className="text-crimson">Custom Fabrication</span>
               </h1>
               <p className="subpage-hero-sub-light">
-                Multi-axis CNC routing, high-output fiber laser metal cutting, mirror cutting &amp; engraving, glass surface engraving, and turnkey interior-exterior execution from Nedumangad, Trivandrum.
+                Multi axis CNC routing, high output fiber laser metal cutting, mirror cutting &amp; engraving, glass surface engraving, and turnkey interior and exterior execution from Nedumangad, Trivandrum.
               </p>
             </div>
 

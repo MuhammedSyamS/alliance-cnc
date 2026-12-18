@@ -8,7 +8,7 @@ export default function ContactPage({ onBackToHome }) {
     name: '',
     email: '',
     phone: '',
-    serviceType: 'CNC Cutting (Priority #1)',
+    serviceType: 'CNC Cutting & 3D Routing',
     materialPreference: 'Wood',
     projectScope: ''
   });
@@ -115,7 +115,7 @@ export default function ContactPage({ onBackToHome }) {
 
             <div className="subpage-dark-metrics">
               <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">2–4 Hrs</span>
+                <span className="subpage-dark-metric-val">2 to 4 Hrs</span>
                 <span className="subpage-dark-metric-lbl">Initial CAD Review</span>
               </div>
               <div className="subpage-dark-metric-box">
@@ -127,8 +127,8 @@ export default function ContactPage({ onBackToHome }) {
                 <span className="subpage-dark-metric-lbl">Nedumangad Hub</span>
               </div>
               <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">Mon – Sat</span>
-                <span className="subpage-dark-metric-lbl">9 AM – 6 PM IST</span>
+                <span className="subpage-dark-metric-val">Mon to Sat</span>
+                <span className="subpage-dark-metric-lbl">9 AM to 6 PM IST</span>
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@ export default function ContactPage({ onBackToHome }) {
                         +91 97460 90044
                       </a>
                     </div>
-                    <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Mon - Sat, 9:00 AM - 6:00 PM (IST)</span>
+                    <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Mon to Sat, 9:00 AM to 6:00 PM (IST)</span>
                   </div>
                 </div>
 
@@ -187,7 +187,7 @@ export default function ContactPage({ onBackToHome }) {
                       WHATSAPP ENGINEERING CHAT
                     </span>
                     <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
-                      +91 88917 90094 — Chat on WhatsApp ➔
+                      +91 88917 90094 · Chat on WhatsApp ➔
                     </a>
                     <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send photos, drawings, and dimension requests</span>
                   </div>
@@ -315,8 +315,8 @@ export default function ContactPage({ onBackToHome }) {
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.84rem', color: '#353834', lineHeight: 1.5 }}>
                   <li><strong>Supported CAD Formats:</strong> DWG, DXF, STEP, STL, AI, CDR, and vector PDF drawings.</li>
                   <li><strong>Include for Instant Estimate:</strong> Substrate type, sheet thickness (mm), dimensions, and finish preference.</li>
-                  <li><strong>Turnaround SLA:</strong> Technical feasibility check &amp; factory-direct quotation within 2–4 business hours.</li>
-                  <li><strong>Service Reach:</strong> On-site measurement across Nedumangad &amp; Trivandrum, pan-Kerala dispatch, and GCC coordination.</li>
+                  <li><strong>Turnaround SLA:</strong> Technical feasibility check &amp; factory direct quotation within 2 to 4 business hours.</li>
+                  <li><strong>Service Reach:</strong> Measurement across Nedumangad &amp; Trivandrum with Kerala dispatch.</li>
                 </ul>
               </div>
 
@@ -333,7 +333,7 @@ export default function ContactPage({ onBackToHome }) {
                   Send Your Project Details
                 </h3>
                 <p style={{ fontSize: '0.88rem', color: '#60685f', marginTop: '0.35rem' }}>
-                  Dispatches directly to <strong>alliancecncworks@gmail.com</strong> or WhatsApp — replies within 2–4 business hours.
+                  Dispatches directly to <strong>alliancecncworks@gmail.com</strong> or WhatsApp with replies within 2 to 4 business hours.
                 </p>
               </div>
 
@@ -379,7 +379,7 @@ export default function ContactPage({ onBackToHome }) {
                   <button
                     type="button"
                     className="form-reset-link dark-surface"
-                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', serviceType: 'CNC Cutting (Priority #1)', materialPreference: 'Wood', projectScope: '' }); }}
+                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', serviceType: 'CNC Cutting & 3D Routing', materialPreference: 'Wood', projectScope: '' }); }}
                   >
                     Submit Another Inquiry
                   </button>
@@ -443,7 +443,7 @@ export default function ContactPage({ onBackToHome }) {
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
                         style={{ cursor: 'pointer' }}
                       >
-                        <option value="CNC Cutting (Priority #1)">CNC Cutting (Priority #1)</option>
+                        <option value="CNC Cutting & 3D Routing">CNC Cutting &amp; 3D Routing</option>
                         <option value="Cutting & Engraving">Cutting & Engraving (Wood, Acrylic, ACP, Metal, etc.)</option>
                         <option value="Fiber Laser Metal Cutting">Fiber Laser Metal Cutting (SS & GI Sheet)</option>
                         <option value="Engraving Only (Glass, No Cutting)">Engraving Only (Glass, No Cutting)</option>

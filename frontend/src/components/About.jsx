@@ -6,8 +6,8 @@ import { MACHINERY_FLEET } from '../data/machineryData';
 export default function About({ onNavigateToAbout }) {
   const values = [
     { title: 'Quality', desc: 'Strict material integrity & laser edge precision' },
-    { title: 'Innovation', desc: '3D CAD modeling & multi-axis CNC machining' },
-    { title: 'Customer Focus', desc: 'Concept-to-installation engineering support' },
+    { title: 'Innovation', desc: '3D CAD modeling & multi axis CNC machining' },
+    { title: 'Customer Focus', desc: 'Concept to installation engineering support' },
     { title: 'Sustainability', desc: 'Optimized sheet nesting reducing waste' }
   ];
 
@@ -39,7 +39,7 @@ export default function About({ onNavigateToAbout }) {
                 Industrial CNC Cutting &amp; Precision Fabrication
               </h2>
               <p className="about-main-desc">
-                Alliance operates an integrated CNC machining and fabrication studio delivering multi-axis cutting, fiber laser metal slicing, and engraving across wood, acrylic, ACP, metal, and mirror, plus precision engraving only on glass.
+                Alliance operates an integrated CNC machining and fabrication studio delivering multi axis cutting, fiber laser metal slicing, and engraving across wood, acrylic, ACP, metal, and mirror, plus precision engraving only on glass.
               </p>
 
               <div className="about-editorial-stats" aria-label="Facility track record">
@@ -76,7 +76,7 @@ export default function About({ onNavigateToAbout }) {
           <div className="home-machinery-showcase">
             <div className="home-machinery-header">
               <span className="about-eyebrow-plain">PRODUCTION EQUIPMENT</span>
-              <h3 className="home-machinery-title">In-House Machinery &amp; Specialized Systems</h3>
+              <h3 className="home-machinery-title">In House Machinery &amp; Specialized Systems</h3>
               <p className="home-machinery-sub">
                 Dedicated fiber laser cutting, CO2 laser engraving, rotary wood carving, industrial 3D printing, and epoxy resin stations under one roof.
               </p>

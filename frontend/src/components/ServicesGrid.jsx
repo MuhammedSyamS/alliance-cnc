@@ -7,14 +7,14 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
     {
       id: 'cnc-engraving',
       title: 'CNC Cutting & 3D Routing',
-      desc: 'High-speed CNC sheet cutting, sizing and 3D routing for Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Foam board, and Forex sheet.',
+      desc: 'CNC sheet cutting, sizing and 3D routing for Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum board, Foam board, and Forex sheet.',
       img: '/images/craft/laser_wood_plaque.webp',
-      tag: 'CNC CUTTING PRIORITY'
+      tag: 'INDUSTRIAL CNC ROUTING'
     },
     {
       id: 'laser-cutting',
       title: 'Fiber Laser Metal Cutting',
-      desc: 'Precision laser slicing for Stainless Steel, GI sheet, and metals with mirror-clean, burr-free edge tolerances.',
+      desc: 'Precision laser slicing for Stainless Steel, GI sheet, and metals with clean edge tolerances.',
       img: '/images/craft/hero_laser_sparks.webp',
       tag: 'STAINLESS STEEL • GI SHEET • METAL'
     },
@@ -28,7 +28,7 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
     {
       id: 'custom-projects',
       title: 'Interior & Facade Design',
-      desc: 'Complete architectural interior fit-outs, bespoke commercial joinery, parametric ceilings, and exterior facades.',
+      desc: 'Complete architectural interior fitouts, bespoke commercial joinery, parametric ceilings, and exterior facades.',
       img: '/assets/images/architectural_facade.webp',
       tag: 'INTERIOR • FACADE • JOINERY'
     }

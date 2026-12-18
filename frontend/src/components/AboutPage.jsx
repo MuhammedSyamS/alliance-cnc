@@ -8,22 +8,22 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
     {
       step: '01',
       title: 'CAD & 3D Drafting',
-      desc: 'In-house engineers review DWG, DXF, and 3D models to prepare production toolpaths.'
+      desc: 'In house engineers review DWG, DXF, and 3D models to prepare production toolpaths.'
     },
     {
       step: '02',
       title: 'Nesting & Sample Proof',
-      desc: 'Sheet layouts are optimized to cut waste, with physical samples produced for sign-off.'
+      desc: 'Sheet layouts are optimized to cut waste, with physical samples produced for approval.'
     },
     {
       step: '03',
       title: 'CNC & Laser Machining',
-      desc: 'Multi-axis routing and fiber laser cutting executed in Nedumangad under continuous tolerance checks.'
+      desc: 'Multi axis routing and fiber laser cutting executed in Nedumangad under continuous quality checks.'
     },
     {
       step: '04',
       title: 'Joinery & Finishing',
-      desc: 'Experienced craftsmen hand-sand, test-fit interlocking joints, and apply protective coatings.'
+      desc: 'Experienced craftsmen hand sand, test fit interlocking joints, and apply protective coatings.'
     },
     {
       step: '05',
@@ -33,10 +33,10 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
   ];
 
   const standards = [
-    { label: '±0.05mm CNC Repeatability', text: 'Liquid-cooled high-RPM ceramic spindles maintain crisp joinery across 2500×1300mm beds.' },
-    { label: '±0.03mm Fiber Laser Kerf', text: 'High-pressure nitrogen assist produces clean Stainless Steel, GI sheet, and brass cuts.' },
-    { label: 'Coastal Moisture Protection', text: 'Multi-stage polyurethane and marine epoxy finishes built for Kerala humidity.' },
-    { label: '100% Factory-Direct Team', text: 'Work directly with the machining engineers and joinery team fabricating your project.' }
+    { label: '±0.05mm CNC Repeatability', text: 'Liquid cooled high RPM ceramic spindles maintain crisp joinery across 2500×1300mm beds.' },
+    { label: '±0.03mm Fiber Laser Kerf', text: 'High pressure nitrogen assist produces clean Stainless Steel, GI sheet, and brass cuts.' },
+    { label: 'Coastal Moisture Protection', text: 'Multi stage polyurethane and marine epoxy finishes built for Kerala humidity.' },
+    { label: '100% Factory Direct Team', text: 'Work directly with the machining engineers and joinery team fabricating your project.' }
   ];
 
   return (
@@ -63,7 +63,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
                 Industrial CNC Machining &amp; Architectural Fabrication
               </h1>
               <p className="subpage-hero-sub-dark">
-                Multi-axis CNC routing, fiber laser sheet cutting, and turnkey architectural joinery executed 100% in-house at our Nedumangad factory.
+                Multi axis CNC routing, fiber laser sheet cutting, and turnkey architectural joinery executed 100% in house at our Nedumangad factory.
               </p>
 
               <div className="subpage-inline-kpis">
@@ -122,13 +122,13 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             <div>
               <span className="about-eyebrow-plain">OUR APPROACH</span>
               <h2 className="about-page-h2">
-                In-House Precision Without Outsourcing
+                In House Precision Without Outsourcing
               </h2>
               <p className="about-page-copy">
-                Every stage — from CAD drafting and sheet nesting to CNC cutting, fiber laser slicing, and fine joinery — runs under one roof in Nedumangad. Keeping machining and assembly together lets architects and builders achieve tight tolerances without third-party delays.
+                Every stage from CAD drafting and sheet nesting to CNC cutting, fiber laser slicing, and fine joinery runs under one roof in Nedumangad. Keeping machining and assembly together lets architects and builders achieve tight tolerances without third party delays.
               </p>
               <p className="about-page-copy">
-                Whether you bring standalone sheet-cutting files or a full residential or commercial interior brief, you collaborate directly with the engineers fabricating your project.
+                Whether you bring standalone sheet cutting files or a full residential or commercial interior brief, you collaborate directly with the engineers fabricating your project.
               </p>
               <p className="about-page-location">
                 <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -164,7 +164,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
         <div className="container">
           <div className="about-page-section-head">
             <span className="about-eyebrow-plain">PRODUCTION INFRASTRUCTURE</span>
-            <h2 className="about-page-h2">In-House Machinery &amp; Standards</h2>
+            <h2 className="about-page-h2">In House Machinery &amp; Standards</h2>
             <p className="about-page-sub">
               Dedicated CNC routing, fiber laser cutting, CO2 etching, 3D printing, and resin finishing stations calibrated for architectural work.
             </p>

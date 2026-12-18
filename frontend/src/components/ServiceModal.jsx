@@ -2,23 +2,23 @@ import React from 'react';
 
 const serviceModalData = {
   'cnc-engraving': {
-    title: 'CNC Cutting & 3D Routing (Priority #1)',
-    desc: 'Heavy-duty multi-axis CNC sheet cutting, sizing, 3D relief carving, and deep architectural fluting executed factory direct in Nedumangad, Trivandrum.',
+    title: 'CNC Cutting & 3D Routing',
+    desc: 'Heavy duty multi axis CNC sheet cutting, sizing, 3D relief carving, and deep architectural fluting executed factory direct in Nedumangad, Trivandrum.',
     specs: [
       'Substrates: Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Gypsum Board, Foam Board & Forex Sheet',
-      'Bed Working Area: 2500mm x 1300mm x 300mm Z-clearance with vacuum hold-down',
-      '24,000 RPM liquid-cooled spindle with repeatable +/-0.05mm precision',
+      'Bed Working Area: 2500mm x 1300mm x 300mm Z clearance with vacuum hold down',
+      '24,000 RPM liquid cooled spindle with repeatable ±0.05mm precision',
       'Optimized sheet nesting for minimal material wastage and fast turnaround'
     ]
   },
   'laser-cutting': {
     title: 'Fiber Laser Metal Cutting',
-    desc: 'High-output industrial fiber laser slicing for Stainless Steel, GI sheet, brass, and structural metals with clean, burr-free edges.',
+    desc: 'High output industrial fiber laser slicing for Stainless Steel, GI sheet, brass, and structural metals with clean, burr free edges.',
     specs: [
       'Substrates: Stainless Steel (SS 304 / SS 316), GI Sheet, Metal, Brass & Aluminum',
-      'High-purity nitrogen assist gas for oxide-free, mirror-clean cut faces',
-      'Ultra-narrow beam kerf for crisp geometric perforations and jali metalwork',
-      'Zero manual grinding required before powder coating or assembly'
+      'High purity nitrogen assist gas for clean oxide free cut faces',
+      'Micro beam kerf for crisp geometric perforations and jali metalwork',
+      'Minimal finishing required before powder coating or assembly'
     ]
   },
   'laser-printing': {
@@ -27,23 +27,23 @@ const serviceModalData = {
     specs: [
       'Engraving Only (No Cutting): Clear & Frosted Glass Panels',
       'Cutting & Engraving: Mirror, Wood, Acrylic & Metals',
-      'High-accuracy optical alignment for corporate branding, awards & luxury interiors',
-      'Permanent moisture-resistant and scratch-resistant surface marking'
+      'Precision optical alignment for corporate branding, awards & luxury interiors',
+      'Permanent moisture resistant and scratch resistant surface marking'
     ]
   },
   'custom-projects': {
     title: 'Custom Architectural & Interior Execution',
-    desc: 'Turnkey fabrication and installation combining CNC-machined components, decorative jali screens, commercial retail fixtures, and exterior ACP facades.',
+    desc: 'Turnkey fabrication and installation combining CNC machined components, decorative jali screens, commercial retail fixtures, and exterior ACP facades.',
     specs: [
-      'Parametric 3D ceilings, deep-fluted wall panels & jali partition screens',
-      'Commercial retail shopfronts, cash-wrap islands & branded display units',
+      'Parametric 3D ceilings, fluted wall panels & jali partition screens',
+      'Commercial retail shopfronts, cash wrap islands & branded display units',
       'Weatherproof exterior PVDF ACP building facades & solar shading louvers',
-      '100% factory trial assembly before delivery and on-site installation'
+      '100% factory trial assembly before delivery and site installation'
     ]
   },
   residential: {
     title: 'Residential Interior Fabrication',
-    desc: 'Complete CNC-machined wall backdrops, pooja room jalis, modular cabinetry, and bespoke residential millwork.',
+    desc: 'Complete CNC machined wall backdrops, pooja room jalis, modular cabinetry, and bespoke residential millwork.',
     specs: [
       '3D CAD drafting and custom architectural wall paneling',
       'Waterproof WPC and Marine Plywood built for Kerala humidity',
@@ -51,8 +51,8 @@ const serviceModalData = {
     ]
   },
   commercial: {
-    title: 'Commercial & Retail Fit-outs',
-    desc: 'High-impact retail shopfronts, flagship boutiques, and corporate office interiors engineered with factory precision.',
+    title: 'Commercial & Retail Fitouts',
+    desc: 'High impact retail shopfronts, flagship boutiques, and corporate office interiors engineered with factory precision.',
     specs: [
       'Parametric louvered CNC wooden ceiling ribs and acoustic baffles',
       'Custom cash counters with brass and acrylic accents',
@@ -61,7 +61,7 @@ const serviceModalData = {
   },
   jali: {
     title: 'Custom CNC Jali Screens & 3D Relief Panels',
-    desc: 'Architectural partition screens and relief wall panels milled on industrial multi-axis routers.',
+    desc: 'Architectural partition screens and relief wall panels milled on industrial multi axis routers.',
     specs: [
       'Geometric, Islamic, floral, and parametric CAD pattern libraries',
       'Thickness options from 6mm up to 50mm solid stock',
@@ -72,9 +72,9 @@ const serviceModalData = {
     title: 'Architectural Exterior Facades & Ceilings',
     desc: 'Weatherproof exterior ACP perforated building envelopes, sunshades, and backlit ceiling panels.',
     specs: [
-      'PVDF coated exterior-grade ACP and aluminum sheets',
-      'Laser-guided perforations for thermal and light control',
-      'Coastal wind-load and monsoon-resilient hardware'
+      'PVDF coated exterior grade ACP and aluminum sheets',
+      'Laser guided perforations for thermal and light control',
+      'Coastal wind load and weather resilient hardware'
     ]
   }
 };
