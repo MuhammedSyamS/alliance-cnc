@@ -1081,9 +1081,18 @@ i.text-crimson {
   filter: brightness(0.88) contrast(1.05);
 }
 
+.minimal-hero-poster {
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.minimal-hero-poster.is-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 .minimal-hero-video-stream {
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.35s ease;
 }
 
 .minimal-hero-video-stream.is-ready {

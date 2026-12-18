@@ -102,7 +102,7 @@ export default function Hero({ onNavigate }) {
           decoding="async"
           alt=""
           aria-hidden="true"
-          className="minimal-hero-video minimal-hero-poster"
+          className={`minimal-hero-video minimal-hero-poster ${videoReady ? 'is-hidden' : ''}`}
         />
         {enableVideo && (
           <video
