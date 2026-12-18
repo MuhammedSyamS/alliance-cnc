@@ -43,10 +43,10 @@ export default function MaterialsTicker({
             {onNavigateToServices && (
               <button
                 type="button"
-                className="btn btn-pill-sage"
+                className="btn btn-pill-sage section-cta-pill"
                 onClick={onNavigateToServices}
               >
-                <span>Explore Full Materials &amp; Services</span>
+                <span>Explore All Materials</span>
                 <span className="arrow-icon" aria-hidden="true">➔</span>
               </button>
             )}

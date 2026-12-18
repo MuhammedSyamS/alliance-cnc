@@ -143,7 +143,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
                   className="btn btn-pill-sage"
                   onClick={onNavigateToContact}
                 >
-                  <span>Consult Our Factory Team</span>
+                  <span>Contact Us</span>
                   <span className="arrow-icon" aria-hidden="true">➔</span>
                 </button>
                 <a

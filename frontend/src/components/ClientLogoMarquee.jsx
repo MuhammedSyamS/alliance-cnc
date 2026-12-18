@@ -114,12 +114,11 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
         <div className="client-marquee-bottom-actions">
           <button
             type="button"
-            className="btn btn-pill-sage client-view-all-btn"
+            className="btn btn-pill-sage client-view-all-btn section-cta-pill"
             onClick={onNavigateToTestimonials}
           >
-            <span className="client-btn-text-desktop">Explore More Client Stories &amp; Testimonials</span>
-            <span className="client-btn-text-mobile">Explore More Client Stories</span>
-            <span className="arrow-icon">➔</span>
+            <span>Explore Client Stories</span>
+            <span className="arrow-icon" aria-hidden="true">➔</span>
           </button>
         </div>
 

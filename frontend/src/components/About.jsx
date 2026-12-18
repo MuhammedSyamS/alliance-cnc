@@ -135,11 +135,11 @@ export default function About({ onNavigateToAbout }) {
             <div className="about-discover-wrap" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
               <button
                 type="button"
-                className="btn btn-pill-sage"
+                className="btn btn-pill-sage section-cta-pill"
                 onClick={onNavigateToAbout}
               >
-                <span>Explore More About Us &amp; CNC Machinery</span>
-                <span className="arrow-icon">➔</span>
+                <span>Explore About Us</span>
+                <span className="arrow-icon" aria-hidden="true">➔</span>
               </button>
             </div>
           )}

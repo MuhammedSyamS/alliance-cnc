@@ -109,10 +109,10 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
           <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
             <button
               type="button"
-              className="btn btn-pill-sage"
+              className="btn btn-pill-sage section-cta-pill"
               onClick={onNavigateToServices}
             >
-              <span>Explore More Services &amp; Technical Specs</span>
+              <span>Explore All Services</span>
               <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
           </div>

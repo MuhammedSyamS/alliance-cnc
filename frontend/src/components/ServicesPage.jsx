@@ -432,7 +432,10 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
                 role="tab"
                 aria-selected={activeDivision === 'all'}
                 className={`category-pill-btn ${activeDivision === 'all' ? 'active' : ''}`}
-                onClick={() => setActiveDivision('all')}
+                onClick={(e) => {
+                  setActiveDivision('all');
+                  e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }}
               >
                 <span>All Divisions (7)</span>
               </button>
@@ -443,7 +446,10 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
                   role="tab"
                   aria-selected={activeDivision === srv.id}
                   className={`category-pill-btn ${activeDivision === srv.id ? 'active' : ''}`}
-                  onClick={() => setActiveDivision(srv.id)}
+                  onClick={(e) => {
+                    setActiveDivision(srv.id);
+                    e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                  }}
                 >
                   <span className="pill-badge">{srv.num}</span>
                   <span>{srv.shortLabel}</span>
@@ -492,17 +498,17 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
 
                   <div className="service-detail-actions">
                     <button type="button" className="btn btn-pill-sage" onClick={onNavigateToContact}>
-                      <span>Inquire for {srv.shortLabel}</span>
+                      <span>Get Quote</span>
                       <span className="arrow-icon" aria-hidden="true">➔</span>
                     </button>
                     <a
                       href={`https://wa.me/918891790094?text=Hello%20Alliance,%20I%20am%20interested%20in%20${encodeURIComponent(srv.title)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn-pill-dark"
+                      className="btn btn-pill-dark"
                     >
                       <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i>
-                      <span>WhatsApp Inquiry</span>
+                      <span>WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -553,11 +559,11 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
           </p>
           <div className="about-page-cta-actions">
             <button type="button" className="btn btn-pill-sage" onClick={onNavigateToContact}>
-              <span>Request a Technical Quote</span>
+              <span>Request Quote</span>
               <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
-            <button type="button" className="btn-pill-dark" onClick={onBackToHome}>
-              <span>Return to Home Overview</span>
+            <button type="button" className="btn btn-pill-dark" onClick={onBackToHome}>
+              <span>Back to Home</span>
             </button>
           </div>
         </div>
