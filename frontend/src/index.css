@@ -2140,6 +2140,68 @@ i.text-crimson {
   box-shadow: 0 4px 20px rgba(29, 31, 29, 0.04);
 }
 
+/* Minimal About Variant */
+.about-precision-section {
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+}
+
+.about-minimal-grid {
+  align-items: stretch;
+  margin-bottom: 2.25rem;
+  gap: 1.75rem;
+}
+
+.about-minimal-frame {
+  min-height: 290px;
+}
+
+.about-minimal-values {
+  padding: 1.35rem 1.45rem;
+  border-radius: 16px;
+}
+
+.about-minimal-values .values-card-title {
+  font-size: 1.12rem;
+  margin-bottom: 0.9rem;
+}
+
+.values-list.about-values-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.value-item-row.about-value-tile {
+  background: #f7faf5;
+  border: 1px solid #dbe5d8;
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #dbe5d8;
+}
+
+.value-item-row.about-value-tile:last-child {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dbe5d8;
+}
+
+.about-value-tile .value-item-title {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.about-value-tile .value-item-desc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.about-minimal-contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
 .values-card-title {
   font-size: 1.35rem;
   font-weight: 800;
@@ -3670,17 +3732,43 @@ i.text-crimson {
     margin-bottom: 1.5rem;
   }
 
-  .company-hub-card {
-    order: 7;
+  .about-minimal-values {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .about-values-compact-grid {
+    gap: 0.55rem;
+  }
+
+  .about-value-tile {
+    background: #FFFFFF;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .about-value-tile .value-item-title {
+    font-size: 0.86rem;
+  }
+
+  .about-value-tile .value-item-desc {
+    font-size: 0.72rem;
+    line-height: 1.38;
+  }
+
+  .about-minimal-contact-strip {
+    margin-top: 0.85rem;
+    gap: 0.45rem;
   }
 
   .home-machinery-showcase {
-    order: 8;
-    margin-top: 1.75rem;
+    order: 7;
+    margin-top: 0.5rem;
   }
 
   .about-discover-wrap {
-    order: 9;
+    order: 8;
   }
 
   .about-main-desc {
