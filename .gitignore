@@ -68,6 +68,9 @@ dist/
 dist-ssr/
 *.local
 
+# Raw unoptimized source media folder (WebP assets live under images/machines/)
+frontend/public/images/Machinary/
+
 # IDE & OS
 .DS_Store
 Thumbs.db
