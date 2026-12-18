@@ -5,7 +5,7 @@ export const clientsData = [
   {
     id: 'adidas',
     name: 'Adidas Global',
-    logo: '/assets/client logo/Adidas_logo.webp',
+    logo: '/assets/client logo/Adidas_logo.webp?v=2',
     category: 'Sports & Retail',
     location: 'Kingdom of Bahrain & GCC',
     year: 'Multi-Store Rollouts',
