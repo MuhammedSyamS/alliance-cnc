@@ -14,96 +14,74 @@ export default function About({ onNavigateToAbout }) {
   return (
     <section className="about-precision-section" id="about-precision">
       <div className="container about-layout-flow">
-        {/* Minimal Header Row */}
-        <div className="about-header-row">
-          <div className="about-title-block">
-            <div className="section-subtitle-red">
-              <span>PRECISION CNC &amp; INDUSTRIAL FABRICATION</span>
+        {/* Clean Architectural 2-Column Editorial Layout: Single Facility Photo + Details */}
+        <div className="about-editorial-grid">
+          <figure className="about-editorial-figure">
+            <div className="about-office-photo-wrap">
+              <img
+                src="/images/facility/alliance-office.webp"
+                srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+                sizes="(max-width: 992px) 100vw, 580px"
+                width="1280"
+                height="853"
+                loading="lazy"
+                decoding="async"
+                alt="Alliance CNC Office and Architectural Consultation Studio in Nedumangad, Trivandrum"
+                className="about-office-photo"
+              />
             </div>
+            <figcaption className="about-office-caption">
+              Alliance Office &amp; CNC Consultation Desk — Nedumangad, Trivandrum
+            </figcaption>
+          </figure>
+
+          <div className="about-editorial-body">
+            <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · FACTORY DIRECT</span>
             <h2 className="about-main-heading">
-              Industrial CNC Cutting &amp; <span className="text-crimson">Precision Fabrication</span>
+              Industrial CNC Cutting &amp; Precision Fabrication
             </h2>
             <p className="about-main-desc">
-              Factory-direct CNC cutting, fiber laser slicing, and surface engraving across wood, acrylic, ACP, metal, and glass/mirror in Nedumangad, Trivandrum.
+              Factory-direct CNC cutting, fiber laser slicing, and surface engraving across wood, acrylic, ACP, metal, and glass/mirror.
             </p>
-          </div>
 
-          <div className="about-stats-badges">
-            <div className="about-stat-chip">
-              <span className="stat-number">100+</span>
-              <span className="stat-text">Projects</span>
+            <div className="about-editorial-stats" aria-label="Facility track record">
+              <div className="about-editorial-stat">
+                <span className="stat-number">100+</span>
+                <span className="stat-text">Projects Delivered</span>
+              </div>
+              <div className="about-editorial-stat">
+                <span className="stat-number">15+</span>
+                <span className="stat-text">Years Experience</span>
+              </div>
+              <div className="about-editorial-stat">
+                <span className="stat-number">100%</span>
+                <span className="stat-text">In-House Machining</span>
+              </div>
             </div>
-            <div className="about-stat-chip">
-              <span className="stat-number">15+</span>
-              <span className="stat-text">Years</span>
-            </div>
-            <div className="about-stat-chip">
-              <span className="stat-number">100%</span>
-              <span className="stat-text">Factory Direct</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Real Facility & Office Showcase + Values Strip */}
-        <div className="about-facility-pair">
-          <div className="workshop-img-frame about-facility-card">
-            <img
-              src="/images/facility/alliance-building.webp"
-              srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
-              sizes="(max-width: 768px) 100vw, 580px"
-              width="1280"
-              height="720"
-              loading="lazy"
-              decoding="async"
-              alt="Full Alliance CNC Manufacturing Facility and Office Complex in Nedumangad"
-              className="workshop-main-img"
-            />
-            <div className="workshop-caption-overlay">
-              <span>Full Alliance Complex — CNC Workshop Bay &amp; Office, Nedumangad</span>
-            </div>
-          </div>
-
-          <div className="workshop-img-frame about-facility-card">
-            <img
-              src="/images/facility/alliance-office.webp"
-              srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
-              sizes="(max-width: 768px) 100vw, 580px"
-              width="1280"
-              height="853"
-              loading="lazy"
-              decoding="async"
-              alt="Alliance Office and 3D Architectural Consultation Studio in Nedumangad"
-              className="workshop-main-img"
-            />
-            <div className="workshop-caption-overlay">
-              <span>Alliance Office &amp; Architectural Design Studio</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="about-values-col about-values-full">
-          <div className="values-card-container about-minimal-values">
-            <h3 className="values-card-title">Our Values</h3>
-            <div className="values-list about-values-compact-grid about-values-4col">
+            <div className="about-editorial-values">
               {values.map((v, i) => (
-                <div key={i} className="value-item-row about-value-tile">
-                  <h4 className="value-item-title">{v.title}</h4>
-                  <p className="value-item-desc">{v.desc}</p>
+                <div key={i} className="about-editorial-value-item">
+                  <h3 className="about-editorial-value-title">{v.title}</h3>
+                  <p className="about-editorial-value-desc">{v.desc}</p>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="about-minimal-contact-strip">
-            <a href="tel:+918891790094" className="founder-pill-link">
-              <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 88917 90094
-            </a>
-            <a href="tel:+919746090044" className="founder-pill-link">
-              <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 97460 90044
-            </a>
-            <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="founder-pill-link whatsapp">
-              <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i> WhatsApp
-            </a>
+            <div className="about-editorial-links">
+              <a href="tel:+918891790094" className="about-plain-link">
+                <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                <span>+91 88917 90094</span>
+              </a>
+              <a href="tel:+919746090044" className="about-plain-link">
+                <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                <span>+91 97460 90044</span>
+              </a>
+              <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="about-plain-link is-whatsapp">
+                <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp Desk</span>
+              </a>
+            </div>
           </div>
         </div>
 
