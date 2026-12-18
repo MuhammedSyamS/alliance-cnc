@@ -139,7 +139,7 @@ export default function About({ onNavigateToAbout }) {
               className="btn btn-pill-sage"
               onClick={onNavigateToAbout}
             >
-              <span>Discover Our Full Story & In-House CNC Machinery</span>
+              <span>Explore More About Us &amp; CNC Machinery</span>
               <span className="arrow-icon">➔</span>
             </button>
           </div>

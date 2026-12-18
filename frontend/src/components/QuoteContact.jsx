@@ -142,13 +142,14 @@ export default function QuoteContact({ onNavigateToContact }) {
             </div>
 
             {onNavigateToContact && (
-              <div style={{ marginTop: '1.25rem' }}>
+              <div style={{ marginTop: '1.4rem' }}>
                 <button
                   type="button"
-                  className="btn-inline-explore"
+                  className="btn btn-pill-sage"
                   onClick={onNavigateToContact}
                 >
-                  Open Full Contact Desk &amp; Inquiries <span className="arrow-icon" aria-hidden="true">➔</span>
+                  <span>Explore More Contact &amp; CAD Guidelines</span>
+                  <span className="arrow-icon" aria-hidden="true">➔</span>
                 </button>
               </div>
             )}

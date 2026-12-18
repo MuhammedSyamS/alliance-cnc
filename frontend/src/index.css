@@ -695,10 +695,20 @@ i.text-crimson {
   -webkit-backdrop-filter: none !important;
   filter: none !important;
   border-bottom: 1px solid rgba(207, 227, 200, 0.12);
-  transition: background-color 0.35s ease, height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
   height: 74px;
   display: flex;
   align-items: center;
+}
+
+.craft-header.header-hidden {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.craft-header:focus-within {
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .craft-header.hero-transparent {

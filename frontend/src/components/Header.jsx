@@ -8,9 +8,11 @@ export default function Header({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
+    setHeaderHidden(false);
     if (currentPage !== 'home') {
       setActiveSection(currentPage);
       setScrolled(true);
@@ -18,6 +20,7 @@ export default function Header({
     }
 
     let ticking = false;
+    let lastScrollY = window.scrollY || 0;
     let cachedHalfHero = window.innerHeight * 0.5;
     const heroEl = document.getElementById('hero');
     if (heroEl && heroEl.clientHeight) {
@@ -28,6 +31,15 @@ export default function Header({
       ticking = false;
       const y = window.scrollY;
       setScrolled(y >= cachedHalfHero);
+
+      if (y <= 90) {
+        setHeaderHidden(false);
+      } else if (y > lastScrollY + 6) {
+        setHeaderHidden(true);
+      } else if (y < lastScrollY - 4) {
+        setHeaderHidden(false);
+      }
+      lastScrollY = y;
 
       if (y <= 20) {
         setActiveSection('hero');
@@ -123,7 +135,7 @@ export default function Header({
 
   return (
     <>
-      <header className={`craft-header ${isTransparent ? 'hero-transparent' : 'scrolled'} ${mobileOpen ? 'mobile-menu-open' : ''}`} id="header">
+      <header className={`craft-header ${isTransparent ? 'hero-transparent' : 'scrolled'} ${mobileOpen ? 'mobile-menu-open' : ''} ${headerHidden && !mobileOpen ? 'header-hidden' : ''}`} id="header">
         <div className="container craft-header-container">
           
           {/* Brand Logo: Logo on top, ALLIANCE directly underneath */}

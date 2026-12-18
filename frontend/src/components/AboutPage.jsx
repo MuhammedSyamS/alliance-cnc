@@ -227,7 +227,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
         </div>
       </section>
 
-      {/* 5-Stage Execution Workflow */}
+      {/* 5-Stage Execution Workflow + Technical Quality Standards */}
       <section style={{ padding: '5.5rem 0', background: '#FFFFFF', color: '#1d1f1d' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
@@ -265,6 +265,33 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* Engineering Quality & Tolerance Standards */}
+          <div style={{ marginTop: '3.5rem', paddingTop: '3rem', borderTop: '1px solid #dbe5d8' }}>
+            <div style={{ marginBottom: '1.75rem' }}>
+              <span className="section-eyebrow-dark">QUALITY BENCHMARKS</span>
+              <h3 style={{ fontSize: 'clamp(1.45rem, 2.6vw, 2rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.25rem 0 0' }}>
+                Engineering Tolerances &amp; Facility Standards
+              </h3>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.15rem' }}>
+              {[
+                { label: '±0.05mm CNC Repeatability', text: 'Liquid-cooled high-RPM ceramic spindles maintain crisp interlocking joinery across 2500×1300mm beds.' },
+                { label: '±0.03mm Fiber Laser Kerf', text: 'High-pressure nitrogen assist gas produces burr-free Stainless Steel, GI sheet & brass cut faces.' },
+                { label: 'Kerala Coastal Moisture Seal', text: 'Multi-stage polyurethane & marine epoxy coatings protect timber slabs and interior millwork.' },
+                { label: 'Direct Factory Economics', text: 'Zero outsourcing middlemen — direct engineering coordination in Nedumangad & GCC dispatch.' }
+              ].map((std, i) => (
+                <div key={i} style={{ background: '#edf1ea', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.25rem' }}>
+                  <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.45rem', fontFamily: 'var(--font-heading)' }}>
+                    {std.label}
+                  </h4>
+                  <p style={{ fontSize: '0.84rem', color: '#353834', lineHeight: 1.55, margin: 0 }}>
+                    {std.text}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

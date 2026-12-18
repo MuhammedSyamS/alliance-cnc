@@ -139,6 +139,48 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
         'Fasteners: Stainless Steel 316 marine-grade hardware',
         'Thermal: Calculated expansion gaps for hot/humid climates'
       ]
+    },
+    {
+      id: 'rotary-wood-carving',
+      num: '06',
+      title: '4-Axis Rotary Wood Carving & Column Milling',
+      tagline: 'Cylindrical Pillars, Turned Balusters & Temple Architectural Profiles',
+      desc: 'Equipped with an industrial inline 4th-axis rotary attachment on our heavy-duty ANNAI A-1525 CNC platform, we carve continuous 360° fluted hardwood columns, classical balusters, stair newel posts, and traditional Kerala timber pillars.',
+      img: '/images/machines/wood-rotary-v2.webp',
+      substrates: ['Teak & Mahogany Hardwood', 'Acacia & Rubberwood Posts', 'Engineered Glulam Beams', 'High-Density Timber'],
+      applications: [
+        'Fluted Cylindrical Verandah Columns & Pillars',
+        'Carved Temple & Heritage Interior Pillars',
+        'Custom Staircase Newel Posts & Turnings',
+        '360° Sculptural Wood Relief Artworks'
+      ],
+      specs: [
+        'Rotary Axis: 360° synchronized A-axis stepper spindle',
+        'Max Diameter: Supports heavy cylindrical timber stock',
+        'Bed: Dual-spindle ANNAI A-1525 heavy steel frame',
+        'Surface Quality: Fine ball-nose finish ready for PU coat'
+      ]
+    },
+    {
+      id: 'prototyping-resin-works',
+      num: '07',
+      title: '3D Printing & Epoxy Resin Inlay Works',
+      tagline: 'Additive Architectural Prototypes & Vacuum-Degassed Resin Slabs',
+      desc: 'Combining large-format industrial 3D printing for rapid architectural models, custom fixtures, and signage letters with our climate-controlled deep-pour epoxy resin and hardwood inlay workshop.',
+      img: '/images/machines/resin-works-machine.webp',
+      substrates: ['Engineering 3D Filaments (PLA / PETG / ABS)', 'Optical Crystal-Clear Epoxy Resin', 'Live-Edge Teak & Walnut Slabs', 'Metallic & Pearl Pigments'],
+      applications: [
+        'Architectural Scale Models & 3D Lattice Prototypes',
+        'Custom Epoxy River Tables & Reception Conference Slabs',
+        'CNC-Milled Wood Pocket & Brass Resin Inlays',
+        'Backlit Translucent Resin Wall Feature Panels'
+      ],
+      specs: [
+        'Degassing: Industrial vacuum chamber for bubble-free clarity',
+        '3D Build: Large-volume gantry for structural mockups',
+        'UV Stability: Non-yellowing marine-grade epoxy topcoat',
+        'Finish: Multi-stage progressive wet sanding & mirror buff'
+      ]
     }
   ];
 
@@ -175,7 +217,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
 
             <div className="subpage-dark-metrics">
               <div className="subpage-dark-metric-box">
-                <span className="subpage-dark-metric-val">5</span>
+                <span className="subpage-dark-metric-val">7</span>
                 <span className="subpage-dark-metric-lbl">Core Divisions</span>
               </div>
               <div className="subpage-dark-metric-box">
@@ -376,6 +418,60 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* Complete Substrate & Tolerance Reference Matrix */}
+      <section style={{ padding: 'clamp(3rem, 5vw, 4.5rem) 0', background: '#edf1ea', color: '#1d1f1d', borderTop: '1px solid #dbe5d8' }}>
+        <div className="container">
+          <div style={{ marginBottom: '2rem', maxWidth: '760px' }}>
+            <div className="section-subtitle-red">
+              <span>TECHNICAL SUBSTRATE GUIDE</span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.25rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.35rem 0 0.65rem' }}>
+              Full Material Process Breakdown
+            </h2>
+            <p style={{ color: '#353834', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
+              CNC cutting is our #1 priority. Review which substrates support full 2D/3D cutting &amp; engraving versus surface engraving only.
+            </p>
+          </div>
+
+          <div className="about-story-grid" style={{ gap: '1.5rem' }}>
+            <div style={{ background: '#FFFFFF', border: '1px solid #dbe5d8', borderRadius: '16px', padding: '1.5rem' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
+                1. Full Cutting &amp; Engraving (13 Substrates)
+              </h3>
+              <p style={{ fontSize: '0.88rem', color: '#4f584e', marginBottom: '1rem', lineHeight: 1.55 }}>
+                Executed on our 2500×1300mm CNC routers, CO2 laser cutters, and high-power fiber laser beds:
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                {['Wood', 'Acrylic', 'ACP', 'MDF', 'Plywood', 'WPC', 'PVC', 'Gypsum Board', 'Stainless Steel', 'Metal', 'GI Sheet', 'Foam Board', 'Forex Sheet'].map((mat) => (
+                  <span key={mat} style={{ background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '6px', padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700, color: '#1d1f1d' }}>
+                    {mat}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ background: '#FFFFFF', border: '1px solid #dbe5d8', borderRadius: '16px', padding: '1.5rem' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
+                2. Surface Engraving Only (Mirror &amp; Glass)
+              </h3>
+              <p style={{ fontSize: '0.88rem', color: '#4f584e', marginBottom: '1rem', lineHeight: 1.55 }}>
+                Precision frosted surface etching, architectural patterns, logos, and monogramming only — glass &amp; mirror cutting is not offered:
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1rem' }}>
+                {['Mirror (Engraving Only)', 'Glass (Engraving Only)'].map((mat) => (
+                  <span key={mat} style={{ background: '#edf1ea', border: '1px solid #cfe3c8', borderRadius: '6px', padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700, color: '#1d1f1d' }}>
+                    {mat}
+                  </span>
+                ))}
+              </div>
+              <p style={{ fontSize: '0.82rem', color: '#353834', margin: 0, lineHeight: 1.5 }}>
+                <strong>Bed &amp; Tolerance Reference:</strong> ±0.05mm CNC routing • ±0.03mm Fiber Laser • Up to 12mm Brass/SS metal cut.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

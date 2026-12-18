@@ -184,21 +184,48 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
                     <span className="portfolio-project-cat">{project.category}</span>
                   </div>
 
-                  <div className="portfolio-project-body">
-                    <div className="portfolio-project-meta">
-                      <span>{project.client}</span> • <span>{project.location}</span>
+                    <div className="portfolio-project-body">
+                      <div className="portfolio-project-meta">
+                        <span>{project.client}</span> • <span>{project.location}</span>
+                      </div>
+                      <h3 className="portfolio-project-title">{project.title}</h3>
+                      <p style={{ fontSize: '0.78rem', fontWeight: 700, color: '#556254', margin: '0 0 0.5rem' }}>
+                        Substrates: {project.material}
+                      </p>
+                      <p className="portfolio-project-scope">{project.scope}</p>
+                      <div className="portfolio-project-specs">
+                        {project.specs.map((spec, sIdx) => (
+                          <span key={sIdx} className="portfolio-spec-chip">
+                            ✓ {spec}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <h3 className="portfolio-project-title">{project.title}</h3>
-                    <p className="portfolio-project-scope">{project.scope}</p>
-                    <div className="portfolio-project-specs">
-                      {project.specs.slice(0, 3).map((spec, sIdx) => (
-                        <span key={sIdx} className="portfolio-spec-chip">
-                          ✓ {spec}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+          {/* Project Execution Breakdown */}
+          <div style={{ marginTop: '3.5rem', paddingTop: '3rem', borderTop: '1px solid #dbe5d8' }}>
+            <div style={{ marginBottom: '1.75rem' }}>
+              <span className="section-eyebrow-dark">HOW WE DELIVER</span>
+              <h3 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.9rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.25rem 0 0' }}>
+                Architectural Fabrication &amp; Handover Standards
+              </h3>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+              {[
+                { step: '01', title: '3D Shop Drawings', desc: 'Every ceiling grid, wall panel, and metal trim is drafted to exact site laser measurements.' },
+                { step: '02', title: 'Material Mockups', desc: 'Physical cut and polish samples approved before full sheet production runs.' },
+                { step: '03', title: 'Factory Trial Fit', desc: 'Complex modules are dry-assembled on our Nedumangad shop floor to guarantee zero joint gaps.' },
+                { step: '04', title: 'Site Handover', desc: 'Protective crating and coordinated delivery across Trivandrum, Kerala & GCC flagship sites.' }
+              ].map((st) => (
+                <div key={st.step} style={{ background: '#f7faf5', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.25rem' }}>
+                  <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#7ea878', display: 'block', marginBottom: '0.35rem' }}>{st.step}</span>
+                  <h4 style={{ fontSize: '0.96rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.35rem', fontFamily: 'var(--font-heading)' }}>{st.title}</h4>
+                  <p style={{ fontSize: '0.82rem', color: '#353834', lineHeight: 1.5, margin: 0 }}>{st.desc}</p>
+                </div>
               ))}
             </div>
           </div>

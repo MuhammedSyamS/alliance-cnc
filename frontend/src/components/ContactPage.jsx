@@ -221,6 +221,19 @@ export default function ContactPage({ onBackToHome }) {
                 </div>
               </div>
 
+              {/* CAD Submission & Quotation Guidelines */}
+              <div style={{ marginTop: '1.5rem', background: '#edf1ea', border: '1px solid #dbe5d8', borderRadius: '16px', padding: '1.35rem 1.5rem' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1d1f1d', margin: '0 0 0.75rem', fontFamily: 'var(--font-heading)' }}>
+                  CAD File &amp; Quote Submission Guide
+                </h3>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.84rem', color: '#353834', lineHeight: 1.5 }}>
+                  <li><strong>Supported CAD Formats:</strong> DWG, DXF, STEP, STL, AI, CDR, and vector PDF drawings.</li>
+                  <li><strong>Include for Instant Estimate:</strong> Substrate type, sheet thickness (mm), dimensions, and finish preference.</li>
+                  <li><strong>Turnaround SLA:</strong> Technical feasibility check &amp; factory-direct quotation within 2–4 business hours.</li>
+                  <li><strong>Service Reach:</strong> On-site measurement across Nedumangad &amp; Trivandrum, pan-Kerala dispatch, and GCC coordination.</li>
+                </ul>
+              </div>
+
             </div>
 
             {/* Right Column: Detailed Project Inquiry Form */}

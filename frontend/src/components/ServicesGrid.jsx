@@ -54,18 +54,6 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
               From multi-axis CNC routing and high-power fiber laser cutting to precision surface engraving and turnkey interior fit-outs, we deliver factory-direct precision for architects, builders, and commercial brands.
             </p>
           </div>
-
-          <div className="services-header-action">
-            {onNavigateToServices ? (
-              <button type="button" className="btn-inline-explore" onClick={onNavigateToServices}>
-                Explore All Services <span className="arrow-icon" aria-hidden="true">➔</span>
-              </button>
-            ) : (
-              <a href="#services-deepdive" className="btn-inline-explore">
-                Explore All Services <span className="arrow-icon" aria-hidden="true">➔</span>
-              </a>
-            )}
-          </div>
         </div>
 
         <AutoCarousel
@@ -124,7 +112,7 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
               className="btn btn-pill-sage"
               onClick={onNavigateToServices}
             >
-              <span>Inspect Full Technical Service Divisions</span>
+              <span>Explore More Services &amp; Technical Specs</span>
               <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
           </div>

@@ -136,7 +136,7 @@ export default function Portfolio({ onNavigateToPortfolio }) {
               onClick={onNavigateToPortfolio}
               className="btn btn-pill-sage"
             >
-              <span>View Full Portfolio &amp; Case Studies</span>
+              <span>Explore More Works &amp; Case Studies</span>
               <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
           ) : (
