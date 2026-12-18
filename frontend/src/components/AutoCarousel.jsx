@@ -12,7 +12,6 @@ export default function AutoCarousel({
   const shellRef = useRef(null);
   const trackRef = useRef(null);
   const moverRef = useRef(null);
-  const stepWidthRef = useRef(360);
   const snapTimerRef = useRef(null);
   const dragRef = useRef({
     active: false,
@@ -30,6 +29,7 @@ export default function AutoCarousel({
   const logicalCount = items.length || 1;
   const loopLength = baseHalf.length || 1;
 
+  const [stepWidth, setStepWidth] = useState(360);
   const [stepIndex, setStepIndex] = useState(0);
   const [animateTransition, setAnimateTransition] = useState(true);
   const [dragOffset, setDragOffset] = useState(0);
@@ -42,12 +42,14 @@ export default function AutoCarousel({
     if (!mover || mover.children.length === 0) return;
     const first = mover.children[0];
     const second = mover.children[1];
+    let nextWidth = 0;
     if (first && second) {
-      const dist = second.offsetLeft - first.offsetLeft;
-      if (dist > 40) stepWidthRef.current = dist;
+      nextWidth = second.offsetLeft - first.offsetLeft;
     } else if (first) {
-      const w = first.getBoundingClientRect().width;
-      if (w > 40) stepWidthRef.current = w + 16;
+      nextWidth = first.getBoundingClientRect().width + 16;
+    }
+    if (nextWidth > 40) {
+      setStepWidth((prev) => (Math.abs(prev - nextWidth) > 0.5 ? nextWidth : prev));
     }
   }, []);
 
@@ -219,7 +221,7 @@ export default function AutoCarousel({
   if (!items || items.length === 0) return null;
 
   const activeLogical = stepIndex % logicalCount;
-  const translateX = -(stepIndex * stepWidthRef.current) + dragOffset;
+  const translateX = -(stepIndex * stepWidth) + dragOffset;
 
   return (
     <div
