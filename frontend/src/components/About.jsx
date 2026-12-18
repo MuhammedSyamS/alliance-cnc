@@ -2,13 +2,15 @@ import React from 'react';
 import AutoCarousel from './AutoCarousel';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
 import { MACHINERY_FLEET } from '../data/machineryData';
+import useIsMobile from '../utils/useIsMobile';
 
 export default function About({ onNavigateToAbout }) {
+  const isMobile = useIsMobile(767);
   const values = [
-    { title: 'Quality', desc: 'Strict material integrity & laser edge precision' },
-    { title: 'Innovation', desc: '3D CAD modeling & multi axis CNC machining' },
-    { title: 'Customer Focus', desc: 'Concept to installation engineering support' },
-    { title: 'Sustainability', desc: 'Optimized sheet nesting reducing waste' }
+    { id: 'quality', title: 'Quality', desc: 'Strict material integrity & laser edge precision' },
+    { id: 'innovation', title: 'Innovation', desc: '3D CAD modeling & multi axis CNC machining' },
+    { id: 'customer-focus', title: 'Customer Focus', desc: 'Concept to installation engineering support' },
+    { id: 'sustainability', title: 'Sustainability', desc: 'Optimized sheet nesting reducing waste' }
   ];
 
   return (
@@ -57,14 +59,30 @@ export default function About({ onNavigateToAbout }) {
                 </div>
               </div>
 
-              <div className="about-editorial-values">
-                {values.map((v, i) => (
-                  <div key={i} className="about-editorial-value-item">
-                    <h3 className="about-editorial-value-title">{v.title}</h3>
-                    <p className="about-editorial-value-desc">{v.desc}</p>
-                  </div>
-                ))}
-              </div>
+              {isMobile ? (
+                <AutoCarousel
+                  items={values}
+                  intervalMs={3200}
+                  ariaLabel="Alliance Core Values Carousel"
+                  className="about-values-carousel"
+                  itemClassName="carousel-slide-service"
+                  renderItem={(v) => (
+                    <div className="about-editorial-value-item carousel-card-fill">
+                      <h3 className="about-editorial-value-title">{v.title}</h3>
+                      <p className="about-editorial-value-desc">{v.desc}</p>
+                    </div>
+                  )}
+                />
+              ) : (
+                <div className="about-editorial-values">
+                  {values.map((v) => (
+                    <div key={v.id} className="about-editorial-value-item">
+                      <h3 className="about-editorial-value-title">{v.title}</h3>
+                      <p className="about-editorial-value-desc">{v.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

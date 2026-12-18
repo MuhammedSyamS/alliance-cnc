@@ -50,7 +50,7 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
               </p>
             </div>
 
-            <div className="subpage-inline-kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(140px, 1fr))', flex: '0 1 340px' }}>
+            <div className="subpage-inline-kpis subpage-inline-kpis-compact">
               <div className="subpage-kpi-tile">
                 <span className="subpage-kpi-val">20+</span>
                 <span className="subpage-kpi-lbl">Enterprise Clients</span>

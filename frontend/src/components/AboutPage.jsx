@@ -2,8 +2,10 @@ import React from 'react';
 import AutoCarousel from './AutoCarousel';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
 import { MACHINERY_FLEET } from '../data/machineryData';
+import useIsMobile from '../utils/useIsMobile';
 
 export default function AboutPage({ onBackToHome, onNavigateToContact }) {
+  const isMobile = useIsMobile(767);
   const workflowSteps = [
     {
       step: '01',
@@ -210,14 +212,30 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             )}
           />
 
-          <div className="about-standards-grid">
-            {standards.map((std, i) => (
-              <div key={i} className="about-standard-card">
-                <h3 className="about-standard-title">{std.label}</h3>
-                <p className="about-standard-desc">{std.text}</p>
-              </div>
-            ))}
-          </div>
+          {isMobile ? (
+            <AutoCarousel
+              items={standards}
+              intervalMs={3100}
+              ariaLabel="Engineering Standards Carousel"
+              className="about-standards-carousel"
+              itemClassName="carousel-slide-service"
+              renderItem={(std) => (
+                <div className="about-standard-card carousel-card-fill">
+                  <h3 className="about-standard-title">{std.label}</h3>
+                  <p className="about-standard-desc">{std.text}</p>
+                </div>
+              )}
+            />
+          ) : (
+            <div className="about-standards-grid">
+              {standards.map((std, i) => (
+                <div key={i} className="about-standard-card">
+                  <h3 className="about-standard-title">{std.label}</h3>
+                  <p className="about-standard-desc">{std.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -232,15 +250,31 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             </p>
           </div>
 
-          <div className="about-workflow-grid">
-            {workflowSteps.map((wf, idx) => (
-              <div key={idx} className="about-workflow-step-card">
-                <span className="about-workflow-num">{wf.step}</span>
-                <h3 className="about-workflow-title">{wf.title}</h3>
-                <p className="about-workflow-desc">{wf.desc}</p>
-              </div>
-            ))}
-          </div>
+          {isMobile ? (
+            <AutoCarousel
+              items={workflowSteps}
+              intervalMs={3000}
+              ariaLabel="5-Stage Fabrication Workflow Carousel"
+              itemClassName="carousel-slide-service"
+              renderItem={(wf) => (
+                <div className="about-workflow-step-card carousel-card-fill">
+                  <span className="about-workflow-num">{wf.step}</span>
+                  <h3 className="about-workflow-title">{wf.title}</h3>
+                  <p className="about-workflow-desc">{wf.desc}</p>
+                </div>
+              )}
+            />
+          ) : (
+            <div className="about-workflow-grid">
+              {workflowSteps.map((wf, idx) => (
+                <div key={idx} className="about-workflow-step-card">
+                  <span className="about-workflow-num">{wf.step}</span>
+                  <h3 className="about-workflow-title">{wf.title}</h3>
+                  <p className="about-workflow-desc">{wf.desc}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

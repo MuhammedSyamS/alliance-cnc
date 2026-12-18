@@ -1,5 +1,7 @@
 import React, { useState, lazy, Suspense } from 'react';
+import AutoCarousel from './AutoCarousel';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
+import useIsMobile from '../utils/useIsMobile';
 
 const LightboxModal = lazy(() => import('./LightboxModal'));
 
@@ -105,6 +107,14 @@ const CATEGORIES = [
 export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
   const [activeLightbox, setActiveLightbox] = useState(null);
   const [activeCategory, setActiveCategory] = useState('All Works');
+  const isMobile = useIsMobile(767);
+
+  const deliveryStages = [
+    { id: 'shop-drawings', step: '01', title: '3D Shop Drawings', desc: 'Every ceiling grid, wall panel, and metal trim is drafted to exact laser site measurements.' },
+    { id: 'mockups', step: '02', title: 'Material Mockups', desc: 'Physical cut and finish samples approved before full sheet production runs.' },
+    { id: 'trial-fit', step: '03', title: 'Factory Trial Fit', desc: 'Complex modules are dry assembled on our Nedumangad floor to guarantee seamless joints.' },
+    { id: 'handover', step: '04', title: 'Site Handover', desc: 'Protective crating and coordinated delivery directly to commercial and residential sites.' }
+  ];
 
   const handleOpenLightbox = (item) => {
     setActiveLightbox({
@@ -155,7 +165,7 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
               </p>
             </div>
 
-            <div className="subpage-inline-kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(140px, 1fr))', flex: '0 1 340px' }}>
+            <div className="subpage-inline-kpis subpage-inline-kpis-compact">
               <div className="subpage-kpi-tile">
                 <span className="subpage-kpi-val">100+</span>
                 <span className="subpage-kpi-lbl">Projects Delivered</span>
@@ -254,60 +264,119 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
             </article>
           )}
 
-          {/* Large 2-Column Portfolio Grid */}
+          {/* Large 2-Column Portfolio Grid (Horizontal AutoCarousel on Mobile) */}
           {gridProjects.length > 0 && (
-            <div className="portfolio-projects-grid">
-              {gridProjects.map((project) => (
-                <article
-                  key={project.id}
-                  className="portfolio-project-card"
-                  onClick={() => handleOpenLightbox(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleOpenLightbox(project);
-                    }
-                  }}
-                >
-                  <div className="portfolio-project-media">
-                    <img
-                      src={project.img}
-                      srcSet={getResponsiveSrcSet(project.img)}
-                      sizes="(max-width: 768px) 94vw, 580px"
-                      width="720"
-                      height="450"
-                      alt={`${project.title} for ${project.client}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+            isMobile && gridProjects.length > 1 ? (
+              <AutoCarousel
+                items={gridProjects}
+                intervalMs={3300}
+                ariaLabel="Portfolio Projects Showcase"
+                itemClassName="carousel-slide-project"
+                renderItem={(project) => (
+                  <article
+                    className="portfolio-project-card carousel-card-fill"
+                    onClick={() => handleOpenLightbox(project)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenLightbox(project);
+                      }
+                    }}
+                  >
+                    <div className="portfolio-project-media">
+                      <img
+                        src={project.img}
+                        srcSet={getResponsiveSrcSet(project.img)}
+                        sizes="82vw"
+                        width="720"
+                        height="450"
+                        alt={`${project.title} for ${project.client}`}
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
 
-                  <div className="portfolio-project-body">
-                    <span className="portfolio-card-eyebrow">{project.category}</span>
-                    <h3 className="portfolio-project-title">{project.title}</h3>
-                    <div className="portfolio-project-meta">
-                      <span>{project.client}</span> · <span>{project.location}</span>
+                    <div className="portfolio-project-body">
+                      <span className="portfolio-card-eyebrow">{project.category}</span>
+                      <h3 className="portfolio-project-title">{project.title}</h3>
+                      <div className="portfolio-project-meta">
+                        <span>{project.client}</span> · <span>{project.location}</span>
+                      </div>
+                      <p className="portfolio-project-scope">{project.scope}</p>
+                      <p className="portfolio-card-substrate">
+                        <strong>Substrates:</strong> {project.material}
+                      </p>
+                      <div className="portfolio-project-specs">
+                        {project.specs.map((spec, sIdx) => (
+                          <span key={sIdx} className="portfolio-spec-chip">
+                            ✓ {spec}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="portfolio-inspect-link">
+                        View Full Project ➔
+                      </span>
                     </div>
-                    <p className="portfolio-project-scope">{project.scope}</p>
-                    <p className="portfolio-card-substrate">
-                      <strong>Substrates:</strong> {project.material}
-                    </p>
-                    <div className="portfolio-project-specs">
-                      {project.specs.map((spec, sIdx) => (
-                        <span key={sIdx} className="portfolio-spec-chip">
-                          ✓ {spec}
-                        </span>
-                      ))}
+                  </article>
+                )}
+              />
+            ) : (
+              <div className="portfolio-projects-grid">
+                {gridProjects.map((project) => (
+                  <article
+                    key={project.id}
+                    className="portfolio-project-card"
+                    onClick={() => handleOpenLightbox(project)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenLightbox(project);
+                      }
+                    }}
+                  >
+                    <div className="portfolio-project-media">
+                      <img
+                        src={project.img}
+                        srcSet={getResponsiveSrcSet(project.img)}
+                        sizes="(max-width: 768px) 94vw, 580px"
+                        width="720"
+                        height="450"
+                        alt={`${project.title} for ${project.client}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
-                    <span className="portfolio-inspect-link">
-                      View Full Project ➔
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </div>
+
+                    <div className="portfolio-project-body">
+                      <span className="portfolio-card-eyebrow">{project.category}</span>
+                      <h3 className="portfolio-project-title">{project.title}</h3>
+                      <div className="portfolio-project-meta">
+                        <span>{project.client}</span> · <span>{project.location}</span>
+                      </div>
+                      <p className="portfolio-project-scope">{project.scope}</p>
+                      <p className="portfolio-card-substrate">
+                        <strong>Substrates:</strong> {project.material}
+                      </p>
+                      <div className="portfolio-project-specs">
+                        {project.specs.map((spec, sIdx) => (
+                          <span key={sIdx} className="portfolio-spec-chip">
+                            ✓ {spec}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="portfolio-inspect-link">
+                        View Full Project ➔
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )
           )}
         </div>
       </section>
@@ -323,20 +392,31 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
             </p>
           </div>
 
-          <div className="about-standards-grid" style={{ marginTop: 0 }}>
-            {[
-              { step: '01', title: '3D Shop Drawings', desc: 'Every ceiling grid, wall panel, and metal trim is drafted to exact laser site measurements.' },
-              { step: '02', title: 'Material Mockups', desc: 'Physical cut and finish samples approved before full sheet production runs.' },
-              { step: '03', title: 'Factory Trial Fit', desc: 'Complex modules are dry assembled on our Nedumangad floor to guarantee seamless joints.' },
-              { step: '04', title: 'Site Handover', desc: 'Protective crating and coordinated delivery directly to commercial and residential sites.' }
-            ].map((st) => (
-              <div key={st.step} className="about-standard-card">
-                <span className="about-workflow-num">{st.step}</span>
-                <h3 className="about-standard-title">{st.title}</h3>
-                <p className="about-standard-desc">{st.desc}</p>
-              </div>
-            ))}
-          </div>
+          {isMobile ? (
+            <AutoCarousel
+              items={deliveryStages}
+              intervalMs={3100}
+              ariaLabel="Architectural Fabrication and Handover Standards"
+              itemClassName="carousel-slide-service"
+              renderItem={(st) => (
+                <div className="about-standard-card carousel-card-fill">
+                  <span className="about-workflow-num">{st.step}</span>
+                  <h3 className="about-standard-title">{st.title}</h3>
+                  <p className="about-standard-desc">{st.desc}</p>
+                </div>
+              )}
+            />
+          ) : (
+            <div className="about-standards-grid" style={{ marginTop: 0 }}>
+              {deliveryStages.map((st) => (
+                <div key={st.step} className="about-standard-card">
+                  <span className="about-workflow-num">{st.step}</span>
+                  <h3 className="about-standard-title">{st.title}</h3>
+                  <p className="about-standard-desc">{st.desc}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

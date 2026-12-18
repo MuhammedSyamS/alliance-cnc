@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import MaterialsTicker from './MaterialsTicker';
+import AutoCarousel from './AutoCarousel';
 import { getResponsiveSrcSet } from '../utils/responsiveImage';
 import { MACHINERY_FLEET } from '../data/machineryData';
+import useIsMobile from '../utils/useIsMobile';
 
 export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
   const [activeDivision, setActiveDivision] = useState('all');
+  const isMobile = useIsMobile(767);
 
   const capabilityHighlights = [
     {
@@ -263,29 +266,60 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
             </p>
           </div>
 
-          <div className="services-capabilities-grid">
-            {capabilityHighlights.map((cap) => (
-              <article key={cap.id} className="capability-carousel-card">
-                <div className="capability-card-media">
-                  <img
-                    src={cap.img}
-                    srcSet={getResponsiveSrcSet(cap.img)}
-                    sizes="(max-width: 640px) 94vw, (max-width: 1080px) 46vw, 280px"
-                    width="640"
-                    height="400"
-                    alt={cap.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="capability-card-body">
-                  <span className="capability-card-inline-tag">{cap.tag}</span>
-                  <h3>{cap.title}</h3>
-                  <p>{cap.desc}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          {isMobile ? (
+            <AutoCarousel
+              items={capabilityHighlights}
+              intervalMs={3000}
+              ariaLabel="Core Machining and Fabrication Matrix"
+              itemClassName="carousel-slide-capability"
+              renderItem={(cap) => (
+                <article className="capability-carousel-card carousel-card-fill">
+                  <div className="capability-card-media">
+                    <img
+                      src={cap.img}
+                      srcSet={getResponsiveSrcSet(cap.img)}
+                      sizes="82vw"
+                      width="640"
+                      height="400"
+                      alt={cap.title}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <div className="capability-card-body">
+                    <span className="capability-card-inline-tag">{cap.tag}</span>
+                    <h3>{cap.title}</h3>
+                    <p>{cap.desc}</p>
+                  </div>
+                </article>
+              )}
+            />
+          ) : (
+            <div className="services-capabilities-grid">
+              {capabilityHighlights.map((cap) => (
+                <article key={cap.id} className="capability-carousel-card">
+                  <div className="capability-card-media">
+                    <img
+                      src={cap.img}
+                      srcSet={getResponsiveSrcSet(cap.img)}
+                      sizes="(max-width: 1080px) 46vw, 280px"
+                      width="640"
+                      height="400"
+                      alt={cap.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="capability-card-body">
+                    <span className="capability-card-inline-tag">{cap.tag}</span>
+                    <h3>{cap.title}</h3>
+                    <p>{cap.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -302,40 +336,82 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
             </p>
           </div>
 
-          <div className="services-machinery-grid">
-            {MACHINERY_FLEET.map((m) => (
-              <article key={m.id} className="machinery-carousel-card services-machinery-card">
-                <div className="machinery-card-media">
-                  <img
-                    src={m.img}
-                    srcSet={getResponsiveSrcSet(m.img)}
-                    sizes="(max-width: 640px) 94vw, (max-width: 1080px) 46vw, 380px"
-                    width="640"
-                    height="400"
-                    alt={m.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="machinery-card-img"
-                  />
-                </div>
-                <div className="machinery-card-body">
-                  <h3 className="machinery-card-title">{m.title}</h3>
-                  <p className="machinery-card-desc">{m.desc}</p>
-                  <div className="machinery-specs-box">
-                    <span className="machinery-specs-heading">KEY SPECIFICATIONS</span>
-                    <ul className="machinery-specs-list">
-                      {m.specs.map((spec, sIdx) => (
-                        <li key={sIdx}>
-                          <span className="spec-check" aria-hidden="true">✓</span>
-                          <span>{spec}</span>
-                        </li>
-                      ))}
-                    </ul>
+          {isMobile ? (
+            <AutoCarousel
+              items={MACHINERY_FLEET}
+              intervalMs={3200}
+              ariaLabel="In House Machinery and Specialized Systems"
+              itemClassName="carousel-slide-machinery"
+              renderItem={(m) => (
+                <article className="machinery-carousel-card services-machinery-card carousel-card-fill">
+                  <div className="machinery-card-media">
+                    <img
+                      src={m.img}
+                      srcSet={getResponsiveSrcSet(m.img)}
+                      sizes="82vw"
+                      width="640"
+                      height="400"
+                      alt={m.title}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                      className="machinery-card-img"
+                    />
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="machinery-card-body">
+                    <h3 className="machinery-card-title">{m.title}</h3>
+                    <p className="machinery-card-desc">{m.desc}</p>
+                    <div className="machinery-specs-box">
+                      <span className="machinery-specs-heading">KEY SPECIFICATIONS</span>
+                      <ul className="machinery-specs-list">
+                        {m.specs.map((spec, sIdx) => (
+                          <li key={sIdx}>
+                            <span className="spec-check" aria-hidden="true">✓</span>
+                            <span>{spec}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              )}
+            />
+          ) : (
+            <div className="services-machinery-grid">
+              {MACHINERY_FLEET.map((m) => (
+                <article key={m.id} className="machinery-carousel-card services-machinery-card">
+                  <div className="machinery-card-media">
+                    <img
+                      src={m.img}
+                      srcSet={getResponsiveSrcSet(m.img)}
+                      sizes="(max-width: 1080px) 46vw, 380px"
+                      width="640"
+                      height="400"
+                      alt={m.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="machinery-card-img"
+                    />
+                  </div>
+                  <div className="machinery-card-body">
+                    <h3 className="machinery-card-title">{m.title}</h3>
+                    <p className="machinery-card-desc">{m.desc}</p>
+                    <div className="machinery-specs-box">
+                      <span className="machinery-specs-heading">KEY SPECIFICATIONS</span>
+                      <ul className="machinery-specs-list">
+                        {m.specs.map((spec, sIdx) => (
+                          <li key={sIdx}>
+                            <span className="spec-check" aria-hidden="true">✓</span>
+                            <span>{spec}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

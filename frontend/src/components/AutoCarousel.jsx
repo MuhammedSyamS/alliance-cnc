@@ -13,6 +13,7 @@ export default function AutoCarousel({
   const trackRef = useRef(null);
   const moverRef = useRef(null);
   const snapTimerRef = useRef(null);
+  const resumeTimerRef = useRef(null);
   const dragRef = useRef({
     active: false,
     pointerId: null,
@@ -35,7 +36,22 @@ export default function AutoCarousel({
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isInteractionPaused, setIsInteractionPaused] = useState(false);
   const [isOffscreen, setIsOffscreen] = useState(true);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  const pauseBrieflyAfterInteraction = useCallback(() => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    setIsInteractionPaused(true);
+    resumeTimerRef.current = setTimeout(() => {
+      setIsInteractionPaused(false);
+    }, 3800);
+  }, []);
 
   const measureStepWidth = useCallback(() => {
     const mover = moverRef.current;
@@ -66,14 +82,30 @@ export default function AutoCarousel({
   }, [measureStepWidth, items.length]);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e) => setPrefersReducedMotion(e.matches);
+    setPrefersReducedMotion(mql.matches);
+    if (mql.addEventListener) {
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    }
+    mql.addListener(onChange);
+    return () => mql.removeListener(onChange);
+  }, []);
+
+  useEffect(() => {
     const shell = shellRef.current;
     if (!shell || typeof IntersectionObserver === 'undefined') {
       setIsOffscreen(false);
+      setHasEntered(true);
       return undefined;
     }
     const io = new IntersectionObserver(
       (entries) => {
-        setIsOffscreen(!entries[0]?.isIntersecting);
+        const visible = Boolean(entries[0]?.isIntersecting);
+        setIsOffscreen(!visible);
+        if (visible) setHasEntered(true);
       },
       { rootMargin: '120px 0px' }
     );
@@ -82,8 +114,13 @@ export default function AutoCarousel({
   }, []);
 
   useEffect(() => {
+    setStepIndex(0);
+  }, [items.length]);
+
+  useEffect(() => {
     return () => {
       if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     };
   }, []);
 
@@ -128,16 +165,24 @@ export default function AutoCarousel({
     [loopLength, measureStepWidth]
   );
 
-  // Automatic card-by-card timer when visible & idle
+  // Automatic card-by-card right-to-left timer when visible, idle, and motion is allowed
   useEffect(() => {
-    if (isOffscreen || isHovered || isDragging || items.length <= 1) {
+    if (
+      prefersReducedMotion ||
+      isOffscreen ||
+      isHovered ||
+      isFocused ||
+      isDragging ||
+      isInteractionPaused ||
+      items.length <= 1
+    ) {
       return undefined;
     }
     const id = window.setInterval(() => {
       stepBy(1);
     }, intervalMs);
     return () => window.clearInterval(id);
-  }, [isOffscreen, isHovered, isDragging, items.length, intervalMs, stepBy]);
+  }, [prefersReducedMotion, isOffscreen, isHovered, isFocused, isDragging, isInteractionPaused, items.length, intervalMs, stepBy]);
 
   // Pointer & touch swipe handlers (one-by-one snap on release)
   const onPointerDown = (e) => {
@@ -197,6 +242,7 @@ export default function AutoCarousel({
     } else if (dx > 42) {
       stepBy(-1);
     }
+    pauseBrieflyAfterInteraction();
 
     setTimeout(() => {
       d.didDrag = false;
@@ -218,18 +264,27 @@ export default function AutoCarousel({
   return (
     <div
       ref={shellRef}
-      className={`auto-carousel-shell ${isOffscreen ? 'is-offscreen' : ''} ${className}`}
+      className={`auto-carousel-shell ${isOffscreen ? 'is-offscreen' : ''} ${hasEntered ? 'has-entered' : ''} ${className}`}
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsFocused(false);
+        }
+      }}
     >
       {showArrows && items.length > 1 && (
         <button
           type="button"
           className="auto-carousel-arrow prev"
-          onClick={() => stepBy(-1)}
+          onClick={() => {
+            stepBy(-1);
+            pauseBrieflyAfterInteraction();
+          }}
           aria-label="Previous slide"
         >
           <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
@@ -270,7 +325,10 @@ export default function AutoCarousel({
         <button
           type="button"
           className="auto-carousel-arrow next"
-          onClick={() => stepBy(1)}
+          onClick={() => {
+            stepBy(1);
+            pauseBrieflyAfterInteraction();
+          }}
           aria-label="Next slide"
         >
           <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
