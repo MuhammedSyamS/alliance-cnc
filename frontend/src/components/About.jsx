@@ -44,51 +44,66 @@ export default function About({ onNavigateToAbout }) {
           </div>
         </div>
 
-        {/* Minimal Split: Workshop Image + 2x2 Values + Slim Direct Contact Bar */}
-        <div className="about-columns-grid about-minimal-grid">
-          <div className="about-media-col">
-            <div className="workshop-img-frame about-minimal-frame">
-              <img
-                src="/images/craft/workshop_craftsmen.webp"
-                srcSet={getResponsiveSrcSet('/images/craft/workshop_craftsmen.webp')}
-                sizes="(max-width: 992px) 100vw, 520px"
-                width="1200"
-                height="896"
-                loading="lazy"
-                decoding="async"
-                alt="Craftsmen and Engineers Reviewing Architectural CNC Drawings"
-                className="workshop-main-img"
-              />
-              <div className="workshop-caption-overlay">
-                <span>Nedumangad Factory &amp; 3D Drafting Studio</span>
-              </div>
+        {/* Real Facility & Office Showcase + Values Strip */}
+        <div className="about-facility-pair">
+          <div className="workshop-img-frame about-facility-card">
+            <img
+              src="/images/facility/alliance-building.webp"
+              srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
+              sizes="(max-width: 768px) 100vw, 580px"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              alt="Full Alliance CNC Manufacturing Facility and Office Complex in Nedumangad"
+              className="workshop-main-img"
+            />
+            <div className="workshop-caption-overlay">
+              <span>Full Alliance Complex — CNC Workshop Bay &amp; Office, Nedumangad</span>
             </div>
           </div>
 
-          <div className="about-values-col">
-            <div className="values-card-container about-minimal-values">
-              <h3 className="values-card-title">Our Values</h3>
-              <div className="values-list about-values-compact-grid">
-                {values.map((v, i) => (
-                  <div key={i} className="value-item-row about-value-tile">
-                    <h4 className="value-item-title">{v.title}</h4>
-                    <p className="value-item-desc">{v.desc}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="workshop-img-frame about-facility-card">
+            <img
+              src="/images/facility/alliance-office.webp"
+              srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+              sizes="(max-width: 768px) 100vw, 580px"
+              width="1280"
+              height="853"
+              loading="lazy"
+              decoding="async"
+              alt="Alliance Office and 3D Architectural Consultation Studio in Nedumangad"
+              className="workshop-main-img"
+            />
+            <div className="workshop-caption-overlay">
+              <span>Alliance Office &amp; Architectural Design Studio</span>
             </div>
+          </div>
+        </div>
 
-            <div className="about-minimal-contact-strip">
-              <a href="tel:+918891790094" className="founder-pill-link">
-                <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 88917 90094
-              </a>
-              <a href="tel:+919746090044" className="founder-pill-link">
-                <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 97460 90044
-              </a>
-              <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="founder-pill-link whatsapp">
-                <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i> WhatsApp
-              </a>
+        <div className="about-values-col about-values-full">
+          <div className="values-card-container about-minimal-values">
+            <h3 className="values-card-title">Our Values</h3>
+            <div className="values-list about-values-compact-grid about-values-4col">
+              {values.map((v, i) => (
+                <div key={i} className="value-item-row about-value-tile">
+                  <h4 className="value-item-title">{v.title}</h4>
+                  <p className="value-item-desc">{v.desc}</p>
+                </div>
+              ))}
             </div>
+          </div>
+
+          <div className="about-minimal-contact-strip">
+            <a href="tel:+918891790094" className="founder-pill-link">
+              <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 88917 90094
+            </a>
+            <a href="tel:+919746090044" className="founder-pill-link">
+              <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 97460 90044
+            </a>
+            <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="founder-pill-link whatsapp">
+              <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i> WhatsApp
+            </a>
           </div>
         </div>
 

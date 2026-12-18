@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getResponsiveSrcSet } from '../utils/responsiveImage';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -207,6 +208,42 @@ export default function ContactPage({ onBackToHome }) {
                   >
                     Open in Google Maps ➔
                   </a>
+                </div>
+              </div>
+
+              {/* Facility & Office Visual Guide */}
+              <div className="contact-facility-preview-grid">
+                <div className="workshop-img-frame contact-facility-card">
+                  <img
+                    src="/images/facility/alliance-building.webp"
+                    srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
+                    sizes="(max-width: 640px) 100vw, 280px"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Full Alliance CNC Manufacturing Complex in Nedumangad"
+                    className="workshop-main-img"
+                  />
+                  <div className="workshop-caption-overlay">
+                    <span>Full Alliance Facility</span>
+                  </div>
+                </div>
+                <div className="workshop-img-frame contact-facility-card">
+                  <img
+                    src="/images/facility/alliance-office.webp"
+                    srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+                    sizes="(max-width: 640px) 100vw, 280px"
+                    width="1280"
+                    height="853"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Alliance Front Office Entrance in Nedumangad"
+                    className="workshop-main-img"
+                  />
+                  <div className="workshop-caption-overlay">
+                    <span>Alliance Front Office</span>
+                  </div>
                 </div>
               </div>
 

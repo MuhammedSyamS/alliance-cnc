@@ -142,18 +142,39 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             </div>
 
             <div className="about-story-media">
-              <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 12px 35px rgba(0,0,0,0.1)', border: '1px solid #dbe5d8' }}>
-                <img
-                  src="/images/craft/workshop_craftsmen.webp"
-                  srcSet={getResponsiveSrcSet('/images/craft/workshop_craftsmen.webp')}
-                  sizes="(max-width: 992px) 100vw, 560px"
-                  width="1200"
-                  height="896"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Alliance In-House Craftsmen and Engineers Reviewing Architectural CNC Drawings"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                />
+              <div className="about-story-photo-stack">
+                <div className="workshop-img-frame about-story-frame">
+                  <img
+                    src="/images/facility/alliance-building.webp"
+                    srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
+                    sizes="(max-width: 992px) 100vw, 560px"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Full Alliance CNC Manufacturing Building and Machining Bay in Nedumangad"
+                    className="workshop-main-img"
+                  />
+                  <div className="workshop-caption-overlay">
+                    <span>Full Alliance Building — CNC Workshop Bay &amp; Office</span>
+                  </div>
+                </div>
+                <div className="workshop-img-frame about-story-frame">
+                  <img
+                    src="/images/facility/alliance-office.webp"
+                    srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+                    sizes="(max-width: 992px) 100vw, 560px"
+                    width="1280"
+                    height="853"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Alliance Front Office and Architectural Consultation Studio"
+                    className="workshop-main-img"
+                  />
+                  <div className="workshop-caption-overlay">
+                    <span>Alliance Office &amp; Design Consultation Studio</span>
+                  </div>
+                </div>
               </div>
               <div style={{ background: '#edf1ea', padding: '1.25rem 1.5rem', borderRadius: '12px', marginTop: '1.25rem', border: '1px solid #dbe5d8', display: 'flex', alignItems: 'center', gap: '1rem' }}>
                 <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

@@ -2165,6 +2165,61 @@ i.text-crimson {
   min-height: 290px;
 }
 
+.about-facility-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.65rem;
+}
+
+.workshop-img-frame.about-facility-card {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #dbe5d8;
+}
+
+.about-values-full {
+  margin-bottom: 2.25rem;
+}
+
+.values-list.about-values-compact-grid.about-values-4col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.about-story-photo-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.workshop-img-frame.about-story-frame {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #dbe5d8;
+}
+
+.contact-facility-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.workshop-img-frame.contact-facility-card {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  border: 1px solid #dbe5d8;
+}
+
+.workshop-img-frame.contact-facility-card .workshop-caption-overlay {
+  padding: 1rem 0.95rem 0.75rem;
+  font-size: 0.78rem;
+}
+
 .about-minimal-values {
   padding: 1.35rem 1.45rem;
   border-radius: 16px;
@@ -3718,6 +3773,17 @@ i.text-crimson {
   .about-media-col {
     order: 3;
     margin-bottom: 1rem;
+  }
+
+  .about-facility-pair {
+    order: 3;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .values-list.about-values-compact-grid.about-values-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .workshop-img-frame {
