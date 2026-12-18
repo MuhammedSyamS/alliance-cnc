@@ -82,6 +82,9 @@ export default function About({ onNavigateToAbout }) {
               <a href="tel:+918891790094" className="founder-pill-link">
                 <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 88917 90094
               </a>
+              <a href="tel:+919746090044" className="founder-pill-link">
+                <i className="fa-solid fa-phone text-crimson" aria-hidden="true"></i> +91 97460 90044
+              </a>
               <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="founder-pill-link whatsapp">
                 <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i> WhatsApp
               </a>

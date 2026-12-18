@@ -81,10 +81,15 @@ export default function QuoteContact({ onNavigateToContact }) {
                 <div className="channel-icon-box" aria-hidden="true">
                   <i className="fa-solid fa-phone"></i>
                 </div>
-                <div className="channel-text">
-                  <a href="tel:+918891790094" className="channel-primary-val">
-                    +91 88917 90094
-                  </a>
+                <div className="channel-text" style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 1rem', alignItems: 'center' }}>
+                    <a href="tel:+918891790094" className="channel-primary-val" style={{ whiteSpace: 'nowrap' }}>
+                      +91 88917 90094
+                    </a>
+                    <a href="tel:+919746090044" className="channel-primary-val" style={{ whiteSpace: 'nowrap' }}>
+                      +91 97460 90044
+                    </a>
+                  </div>
                   <span className="channel-secondary-note">Mon - Sat, 9:00 AM - 6:00 PM</span>
                 </div>
               </div>

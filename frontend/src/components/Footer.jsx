@@ -79,6 +79,10 @@ export default function Footer({ onNavigate = () => {}, onNavigateToTestimonials
                 <i className="fa-solid fa-phone text-crimson"></i>
                 <span>+91 88917 90094</span>
               </a>
+              <a href="tel:+919746090044" className="footer-contact-link">
+                <i className="fa-solid fa-phone text-crimson"></i>
+                <span>+91 97460 90044</span>
+              </a>
               <a href="mailto:alliancecncworks@gmail.com" className="footer-contact-link">
                 <i className="fa-solid fa-envelope text-crimson"></i>
                 <span>alliancecncworks@gmail.com</span>

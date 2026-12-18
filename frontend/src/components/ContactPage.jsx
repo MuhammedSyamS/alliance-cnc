@@ -114,7 +114,7 @@ export default function ContactPage({ onBackToHome }) {
           <div className="contact-page-layout-grid">
             
             {/* Left Column: Direct Channels & Map */}
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div className="section-subtitle-red">
                 <span>DIRECT COMMUNICATION</span>
               </div>
@@ -133,13 +133,18 @@ export default function ContactPage({ onBackToHome }) {
                   <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d1f1d', fontSize: '1.15rem', flexShrink: 0 }}>
                     <i className="fa-solid fa-phone"></i>
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
                       KERALA FACTORY DIRECT HOTLINE
                     </span>
-                    <a href="tel:+918891790094" style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
-                      +91 88917 90094
-                    </a>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 1rem', alignItems: 'center' }}>
+                      <a href="tel:+918891790094" style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                        +91 88917 90094
+                      </a>
+                      <a href="tel:+919746090044" style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                        +91 97460 90044
+                      </a>
+                    </div>
                     <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Mon - Sat, 9:00 AM - 6:00 PM (IST)</span>
                   </div>
                 </div>
