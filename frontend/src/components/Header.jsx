@@ -9,12 +9,10 @@ export default function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     setHeaderHidden(false);
     if (currentPage !== 'home') {
-      setActiveSection(currentPage);
       setScrolled(true);
       return undefined;
     }
@@ -40,21 +38,6 @@ export default function Header({
         setHeaderHidden(false);
       }
       lastScrollY = y;
-
-      if (y <= 20) {
-        setActiveSection('hero');
-        return;
-      }
-
-      const sections = ['hero', 'testimonials', 'about-precision', 'services-overview', 'our-work', 'contact'];
-      const scrollPos = y + 120;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
     };
 
     const handleScroll = () => {
@@ -77,7 +60,6 @@ export default function Header({
       handleScroll();
     } else {
       setScrolled(false);
-      setActiveSection('hero');
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -166,10 +148,7 @@ export default function Header({
 
             <div className="craft-nav-links">
               {navLinks.map((link) => {
-                const isActive =
-                  currentPage !== 'home'
-                    ? currentPage === link.page
-                    : activeSection === link.id || (activeSection === 'hero' && link.page === 'home');
+                const isActive = currentPage === link.page;
 
                 return (
                   <a
