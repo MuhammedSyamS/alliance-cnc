@@ -281,7 +281,7 @@ export default function ContactPage({ onBackToHome }) {
                   </div>
 
                   <div className="contact-form-submit-row">
-                    <button type="submit" className="btn btn-pill-sage" style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}>
+                    <button type="submit" className="btn btn-pill-sage">
                       <i className="fa-brands fa-whatsapp" style={{ color: '#1b6e3c' }} aria-hidden="true"></i>
                       <span>Send via WhatsApp</span>
                       <span className="arrow-icon" aria-hidden="true">➔</span>
@@ -290,7 +290,6 @@ export default function ContactPage({ onBackToHome }) {
                       type="button"
                       className="btn btn-pill-dark"
                       onClick={handleMailFallback}
-                      style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}
                     >
                       <i className="fa-solid fa-envelope" aria-hidden="true"></i>
                       <span>Send via Mail</span>
