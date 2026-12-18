@@ -7,10 +7,10 @@ export default function QuoteContact({ onNavigateToContact }) {
         <div className="quote-summary-card">
           <div className="quote-summary-copy">
             <div className="section-subtitle-red">
-              <span>DIRECT FACTORY DESK · NEDUMANGAD, TRIVANDRUM</span>
+              <span>DIRECT FACTORY DESK · NEDUMANGAD</span>
             </div>
             <h2 className="quote-summary-heading">
-              Ready to Start Your CNC or Fabrication Project?
+              Start Your CNC Project Today
             </h2>
             <p className="quote-summary-desc">
               Share your dimensions, DXF/DWG drawings, or material inquiry directly with our engineers for factory-direct estimates.

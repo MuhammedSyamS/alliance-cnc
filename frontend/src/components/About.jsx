@@ -36,9 +36,9 @@ export default function About({ onNavigateToAbout }) {
             </div>
 
             <div className="about-editorial-body">
-              <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · FACTORY DIRECT</span>
+              <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM</span>
               <h2 className="about-main-heading">
-                Industrial CNC Cutting &amp; Precision Fabrication
+                Industrial CNC &amp; Fabrication
               </h2>
               <p className="about-main-desc">
                 Alliance operates an integrated CNC machining and fabrication studio delivering multi axis cutting, fiber laser metal slicing, and engraving across wood, acrylic, ACP, metal, and mirror, plus precision engraving only on glass.
@@ -95,7 +95,7 @@ export default function About({ onNavigateToAbout }) {
           <div className="home-machinery-showcase">
             <div className="home-machinery-header">
               <span className="about-eyebrow-plain">PRODUCTION EQUIPMENT</span>
-              <h3 className="home-machinery-title">In House Machinery &amp; Specialized Systems</h3>
+              <h3 className="home-machinery-title">In House Machinery Fleet</h3>
               <p className="home-machinery-sub">
                 Dedicated fiber laser cutting, CO2 laser engraving, rotary wood carving, industrial 3D printing, and epoxy resin stations under one roof.
               </p>

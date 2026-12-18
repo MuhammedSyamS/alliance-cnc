@@ -44,11 +44,10 @@ export default function ServicesGrid({ onSelectService, onNavigateToServices }) 
         <div className="services-overview-header">
           <div className="services-header-text">
             <div className="section-subtitle-red">
-              <span>ADVANCED CNC &amp; FABRICATION CAPABILITIES</span>
+              <span>CNC &amp; FABRICATION CAPABILITIES</span>
             </div>
             <h2 className="services-main-heading">
-              Heavy-Duty CNC Machining &amp; <br />
-              <span className="text-crimson">Custom Fabrication</span>
+              CNC Machining &amp; Fabrication
             </h2>
             <p className="services-main-desc">
               From multi-axis CNC routing and high-power fiber laser cutting to precision surface engraving and turnkey interior fit-outs, we deliver factory-direct precision for architects, builders, and commercial brands.

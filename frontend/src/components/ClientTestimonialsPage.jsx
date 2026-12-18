@@ -217,7 +217,7 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
               <span>WORK WITH ALLIANCE</span>
             </div>
             <h2 className="cta-banner-heading">
-              Ready to Build Your Next <span className="text-crimson">Flagship Space</span>?
+              Build Your Next Flagship Space
             </h2>
             <p className="cta-banner-sub">
               Join leading retail giants, architectural firms, and luxury businesses that trust Alliance for factory-direct CNC machining, laser metal cutting, and spatial fabrication.

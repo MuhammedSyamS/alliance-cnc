@@ -155,10 +155,10 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
           <div className="subpage-hero-split">
             <div className="subpage-hero-split-copy">
               <div className="section-subtitle-red">
-                <span>COMPLETED CNC, LASER &amp; ARCHITECTURAL PROJECTS</span>
+                <span>CNC, LASER &amp; ARCHITECTURAL WORKS</span>
               </div>
               <h1 className="subpage-hero-title-dark">
-                Precision CNC Works &amp; <span className="text-crimson">Engineered Spaces</span>
+                Our Works &amp; Engineered Spaces
               </h1>
               <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
                 Large format project handovers across CNC milling, fiber laser cutting, luxury retail joinery, and commercial spatial fitouts.
@@ -367,7 +367,7 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
         <div className="container">
           <div className="about-page-section-head">
             <span className="about-eyebrow-plain">HOW WE DELIVER</span>
-            <h2 className="about-page-h2">Architectural Fabrication &amp; Handover Standards</h2>
+            <h2 className="about-page-h2">Delivery &amp; Handover Standards</h2>
             <p className="about-page-sub">
               Four structured checkpoints ensuring zero site fit issues from shop drawing to handover.
             </p>
@@ -406,7 +406,7 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
       <section className="about-page-cta-band">
         <div className="container about-page-cta-inner">
           <h2 className="about-page-cta-title">
-            Have a Commercial or Residential Project?
+            Discuss Your Upcoming Project
           </h2>
           <p className="about-page-cta-sub">
             We deliver complete shop drawings, precision CNC &amp; laser machining, and turnkey site installation.

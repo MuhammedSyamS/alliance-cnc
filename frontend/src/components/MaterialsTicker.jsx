@@ -34,7 +34,7 @@ export default function MaterialsTicker({
                 <span>MATERIALS &amp; CAPABILITIES</span>
               </div>
               <h2 className="materials-section-title">
-                Substrates &amp; Processes We Execute
+                Substrates We Machine
               </h2>
               <p className="materials-section-sub">
                 Factory direct CNC cutting, routing, and surface engraving across architectural, commercial, and industrial sheet substrates.
@@ -100,7 +100,7 @@ export default function MaterialsTicker({
           <div className="materials-title-row">
             <div>
               <h2 className="materials-section-title">
-                Substrates &amp; Processes We Execute
+                Substrates We Machine
               </h2>
               <p className="materials-section-sub">
                 Factory direct fabrication in Nedumangad, Trivandrum. Precision tooling calibrated for ±0.05mm CNC routing and ±0.03mm fiber laser kerf.

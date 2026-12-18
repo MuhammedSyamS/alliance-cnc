@@ -60,9 +60,9 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
 
           <div className="subpage-about-grid">
             <div>
-              <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · EST. 15+ YEARS</span>
+              <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · 15+ YEARS</span>
               <h1 className="subpage-hero-title-dark">
-                Industrial CNC Machining &amp; Architectural Fabrication
+                CNC &amp; Architectural Fabrication
               </h1>
               <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
                 Multi axis CNC routing, fiber laser sheet cutting, and turnkey architectural joinery executed 100% in house at our Nedumangad factory.
@@ -105,7 +105,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
             <div>
               <span className="about-eyebrow-plain">OUR APPROACH</span>
               <h2 className="about-page-h2">
-                In House Precision Without Outsourcing
+                In House Factory Precision
               </h2>
               <p className="about-page-copy">
                 Every stage from CAD drafting and sheet nesting to CNC cutting, fiber laser slicing, and fine joinery runs under one roof in Nedumangad. Keeping machining and assembly together lets architects and builders achieve tight tolerances without third party delays.
@@ -226,7 +226,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
         <div className="container">
           <div className="about-page-section-head">
             <span className="about-eyebrow-plain">HOW WE WORK</span>
-            <h2 className="about-page-h2">From CAD Drawing to Site Handover</h2>
+            <h2 className="about-page-h2">From CAD to Site Handover</h2>
             <p className="about-page-sub">
               Five streamlined stages from digital engineering review to on-site installation.
             </p>
@@ -265,7 +265,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
       <section className="about-page-cta-band">
         <div className="container about-page-cta-inner">
           <h2 className="about-page-cta-title">
-            Start Your Project with Alliance
+            Start Your CNC Project
           </h2>
           <p className="about-page-cta-sub">
             Send your CAD files or concept dimensions for direct engineering review and factory pricing.

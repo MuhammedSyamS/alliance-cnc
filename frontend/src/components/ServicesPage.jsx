@@ -221,10 +221,10 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
           <div className="subpage-hero-split">
             <div className="subpage-hero-split-copy">
               <div className="section-subtitle-red">
-                <span>COMPREHENSIVE CNC &amp; FABRICATION SERVICES</span>
+                <span>CNC &amp; FABRICATION SERVICES</span>
               </div>
               <h1 className="subpage-hero-title-light">
-                Industrial CNC Machining &amp; <span className="text-crimson">Custom Fabrication</span>
+                Our CNC &amp; Laser Services
               </h1>
               <p className="subpage-hero-sub-light">
                 Multi axis CNC routing, fiber laser metal cutting, mirror cutting &amp; engraving, glass surface engraving, and turnkey interior and exterior execution from Nedumangad, Trivandrum.
@@ -240,7 +240,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
           <div className="services-section-header-clean">
             <span className="section-eyebrow-dark">AT A GLANCE</span>
             <h2 className="services-band-heading">
-              Core Machining &amp; Fabrication Matrix
+              Core Machining Capabilities
             </h2>
             <p className="services-band-sub">
               Four primary execution pillars backed by calibrated CNC routers, fiber lasers, and finishing craftsmen.
@@ -310,7 +310,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
           <div className="services-section-header-clean">
             <span className="section-eyebrow-dark">PRODUCTION EQUIPMENT</span>
             <h2 className="services-band-heading">
-              In House Machinery &amp; Specialized Systems
+              In House Machinery Fleet
             </h2>
             <p className="services-band-sub">
               Every project is fabricated directly on our own fiber laser beds, CO2 laser systems, rotary CNC routers, 3D printers, and resin casting stations in Nedumangad.
@@ -403,7 +403,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
             <div>
               <span className="section-eyebrow-dark">DETAILED SPECIFICATIONS</span>
               <h2 className="services-band-heading">
-                Service Divisions &amp; Technical Scope
+                Service Divisions &amp; Specs
               </h2>
             </div>
 
@@ -533,7 +533,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
       <section className="about-page-cta-band">
         <div className="container about-page-cta-inner">
           <h2 className="about-page-cta-title">
-            Need Material Advice or Custom Machining Quotes?
+            Need a Custom Machining Quote?
           </h2>
           <p className="about-page-cta-sub">
             Send your CAD drawings or concept sketches for direct engineering review and factory pricing.

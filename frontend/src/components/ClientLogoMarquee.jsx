@@ -13,10 +13,10 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
         {/* Header Block */}
         <div className="client-marquee-header">
           <div className="section-subtitle-red">
-            <span>CLIENTS & TESTIMONIALS</span>
+            <span>CLIENTS &amp; TESTIMONIALS</span>
           </div>
           <h2 className="client-marquee-title">
-            Trusted by <span className="text-crimson">Industry Leaders</span> & Global Brands
+            Trusted by <span className="text-crimson">Global &amp; Industry</span> Brands
           </h2>
           <p className="client-marquee-sub">
             <span className="client-sub-desktop">
