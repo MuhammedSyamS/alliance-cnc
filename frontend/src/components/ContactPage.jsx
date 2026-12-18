@@ -300,83 +300,82 @@ export default function ContactPage({ onBackToHome }) {
             </div>
 
             {/* Right / Second Column: Clean Direct Contact Directory */}
-            <div className="contact-minimal-directory">
-              <div className="contact-dir-item">
-                <span className="contact-dir-label">Phone Numbers</span>
-                <div className="contact-dir-phones">
-                  <a href="tel:+918891790094" className="contact-dir-value">+91 88917 90094</a>
-                  <a href="tel:+919746090044" className="contact-dir-value">+91 97460 90044</a>
+            <aside className="contact-minimal-directory" aria-label="Direct Contact Information">
+              <div className="contact-dir-head">
+                <span className="contact-dir-label">DIRECT CHANNELS</span>
+                <h2 className="contact-dir-heading">Factory Desk &amp; Location</h2>
+              </div>
+
+              <div className="contact-dir-list">
+                <div className="contact-dir-item">
+                  <span className="contact-dir-label">Phone Numbers</span>
+                  <div className="contact-dir-phones">
+                    <a href="tel:+918891790094" className="contact-dir-value">+91 88917 90094</a>
+                    <a href="tel:+919746090044" className="contact-dir-value">+91 97460 90044</a>
+                  </div>
                 </div>
-              </div>
 
-              <div className="contact-dir-item">
-                <span className="contact-dir-label">WhatsApp</span>
-                <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="contact-dir-value is-inline-icon">
-                  <i className="fa-brands fa-whatsapp" style={{ color: '#1f8a4c' }} aria-hidden="true"></i>
-                  <span>+91 88917 90094 · Chat Now ➔</span>
-                </a>
-              </div>
-
-              <div className="contact-dir-item">
-                <span className="contact-dir-label">Mail Desk</span>
-                <a href="mailto:alliancecncworks@gmail.com" className="contact-dir-value" style={{ wordBreak: 'break-word' }}>
-                  alliancecncworks@gmail.com
-                </a>
-              </div>
-
-              <div className="contact-dir-item">
-                <span className="contact-dir-label">Workshop Hours</span>
-                <span className="contact-dir-text">Mon to Sat, 9:00 AM to 6:00 PM IST</span>
-              </div>
-
-              <div className="contact-dir-item">
-                <span className="contact-dir-label">Factory Location</span>
-                <span className="contact-dir-text">Nedumangad, Trivandrum, Kerala 695541</span>
-                <a
-                  href="https://maps.google.com/?q=Nedumangad,Trivandrum,Kerala"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-dir-sublink"
-                >
-                  Open in Google Maps ➔
-                </a>
-              </div>
-
-              <div className="contact-dir-item">
-                <span className="contact-dir-label">Social Profiles</span>
-                <div className="contact-social-grid">
-                  <a
-                    href="https://www.instagram.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-social-card"
-                  >
-                    <div className="contact-social-icon instagram" aria-hidden="true">
-                      <i className="fa-brands fa-instagram"></i>
-                    </div>
-                    <div style={{ minWidth: 0 }}>
-                      <span className="contact-social-label">Instagram</span>
-                      <span className="contact-social-val">Follow Projects ➔</span>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-social-card"
-                  >
-                    <div className="contact-social-icon linkedin" aria-hidden="true">
-                      <i className="fa-brands fa-linkedin-in"></i>
-                    </div>
-                    <div style={{ minWidth: 0 }}>
-                      <span className="contact-social-label">LinkedIn</span>
-                      <span className="contact-social-val">Company Profile ➔</span>
-                    </div>
+                <div className="contact-dir-item">
+                  <span className="contact-dir-label">WhatsApp</span>
+                  <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="contact-dir-value is-inline-icon">
+                    <i className="fa-brands fa-whatsapp" style={{ color: '#1f8a4c' }} aria-hidden="true"></i>
+                    <span>+91 88917 90094</span>
                   </a>
                 </div>
+
+                <div className="contact-dir-item">
+                  <span className="contact-dir-label">Mail Desk</span>
+                  <a href="mailto:alliancecncworks@gmail.com" className="contact-dir-value" style={{ wordBreak: 'break-word' }}>
+                    alliancecncworks@gmail.com
+                  </a>
+                </div>
+
+                <div className="contact-dir-item">
+                  <span className="contact-dir-label">Workshop Hours</span>
+                  <span className="contact-dir-text">Mon to Sat, 9:00 AM to 6:00 PM IST</span>
+                </div>
+
+                <div className="contact-dir-item">
+                  <span className="contact-dir-label">Factory Location</span>
+                  <span className="contact-dir-text">Nedumangad, Trivandrum, Kerala 695541</span>
+                  <a
+                    href="https://maps.google.com/?q=Nedumangad,Trivandrum,Kerala"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-dir-sublink"
+                  >
+                    Open in Google Maps ➔
+                  </a>
+                </div>
+
+                <div className="contact-dir-item">
+                  <span className="contact-dir-label">Social</span>
+                  <div className="contact-social-icons-row">
+                    <a
+                      href="https://www.instagram.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Instagram"
+                      title="Instagram"
+                      className="contact-social-icon-btn instagram"
+                    >
+                      <i className="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      href="https://www.linkedin.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="LinkedIn"
+                      title="LinkedIn"
+                      className="contact-social-icon-btn linkedin"
+                    >
+                      <i className="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
