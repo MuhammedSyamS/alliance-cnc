@@ -2197,13 +2197,6 @@ i.text-crimson {
   display: block;
 }
 
-.about-office-caption {
-  margin-top: 0.75rem;
-  font-size: 0.82rem;
-  color: #555e54;
-  font-weight: 500;
-}
-
 .about-editorial-body {
   min-width: 0;
 }
@@ -2253,7 +2246,7 @@ i.text-crimson {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
-  margin-bottom: 1.45rem;
+  margin-bottom: 0;
 }
 
 .about-editorial-value-item {
@@ -2275,53 +2268,6 @@ i.text-crimson {
   color: #4b534a;
   line-height: 1.42;
   margin: 0;
-}
-
-.about-editorial-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 1.25rem;
-}
-
-.about-corp-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: #1d1f1d;
-  color: #f2f7f0;
-  font-size: 0.86rem;
-  font-weight: 700;
-  text-decoration: none;
-  padding: 0.62rem 1.15rem;
-  border-radius: 999px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.about-corp-btn i {
-  color: #25D366;
-  font-size: 1rem;
-}
-
-.about-corp-btn:hover {
-  background: #2f352f;
-  transform: translateY(-1px);
-}
-
-.about-plain-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #1d1f1d;
-  text-decoration: none;
-  padding: 0.35rem 0;
-  transition: color 0.2s ease;
-}
-
-.about-plain-link:hover {
-  color: #4f634c;
 }
 
 /* Partitioned In-House Machinery Band */
@@ -3918,10 +3864,6 @@ i.text-crimson {
     margin-bottom: 1.15rem;
   }
 
-  .about-office-caption {
-    font-size: 0.78rem;
-  }
-
   .about-editorial-body .about-main-desc {
     order: 4;
     margin-bottom: 1.15rem;
@@ -3942,17 +3884,11 @@ i.text-crimson {
   .about-editorial-values {
     order: 6;
     gap: 0.6rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 0;
   }
 
   .about-editorial-value-item {
     padding: 0.75rem 0.8rem;
-  }
-
-  .about-editorial-links {
-    order: 7;
-    margin-bottom: 0;
-    gap: 0.55rem 1rem;
   }
 
   .home-machinery-section {

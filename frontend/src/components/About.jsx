@@ -17,7 +17,7 @@ export default function About({ onNavigateToAbout }) {
       <section className="about-precision-section" id="about-precision">
         <div className="container about-layout-flow">
           <div className="about-editorial-grid">
-            <figure className="about-editorial-figure">
+            <div className="about-editorial-figure">
               <div className="about-office-photo-wrap">
                 <img
                   src="/images/facility/alliance-office.webp"
@@ -31,10 +31,7 @@ export default function About({ onNavigateToAbout }) {
                   className="about-office-photo"
                 />
               </div>
-              <figcaption className="about-office-caption">
-                Alliance Office &amp; Consultation Studio — Nedumangad, Trivandrum
-              </figcaption>
-            </figure>
+            </div>
 
             <div className="about-editorial-body">
               <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · FACTORY DIRECT</span>
@@ -67,21 +64,6 @@ export default function About({ onNavigateToAbout }) {
                     <p className="about-editorial-value-desc">{v.desc}</p>
                   </div>
                 ))}
-              </div>
-
-              <div className="about-editorial-links">
-                <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" className="about-corp-btn">
-                  <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp Desk</span>
-                </a>
-                <a href="tel:+918891790094" className="about-plain-link">
-                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
-                  <span>+91 88917 90094</span>
-                </a>
-                <a href="tel:+919746090044" className="about-plain-link">
-                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
-                  <span>+91 97460 90044</span>
-                </a>
               </div>
             </div>
           </div>
