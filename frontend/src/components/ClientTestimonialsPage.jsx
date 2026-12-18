@@ -22,51 +22,51 @@ export default function ClientTestimonialsPage({ onBackToHome }) {
   return (
     <div className="testimonials-page-wrapper">
       
-      {/* Top Breadcrumb & Back Bar */}
-      <div className="testimonials-top-bar">
-        <div className="container testimonials-top-bar-container">
-          <button className="btn-back-home" onClick={onBackToHome}>
-            <i className="fa-solid fa-arrow-left"></i>
-            <span>Back to Home</span>
-          </button>
-          <div className="testimonials-breadcrumbs">
-            <span onClick={onBackToHome} className="crumb-link">Home</span>
-            <span className="crumb-sep">/</span>
-            <span className="crumb-current">Clients & Testimonials</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="testimonials-hero-section">
+      {/* Clean Pale-Sage Clients & Trust Top Section */}
+      <section className="subpage-hero-clients subpage-hero-light">
         <div className="container">
-          <div className="section-subtitle-red">
-            <span>CLIENT REPUTATION & CASE STUDIES</span>
+          <div className="subpage-crumb-row">
+            <button type="button" className="subpage-back-link" onClick={onBackToHome}>
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>Back to Home</span>
+            </button>
+            <div className="subpage-crumb-trail">
+              <span onClick={onBackToHome} className="crumb-link">Home</span>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-current">Clients &amp; Testimonials</span>
+            </div>
           </div>
-          <h1 className="testimonials-hero-title">
-            The Brands Behind <span className="text-crimson">Our Craft</span>
-          </h1>
-          <p className="testimonials-hero-sub">
-            Discover how Alliance engineers turnkey architectural spatial solutions, 3D CNC routing, industrial fiber laser cutting, and bespoke retail fitouts for over 20+ marquee commercial clients across India and the GCC.
-          </p>
 
-          {/* Metrics summary bar */}
-          <div className="testimonials-stats-bar">
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">20+</span>
-              <span className="stat-label">Enterprise Clients</span>
+          <div className="subpage-hero-split">
+            <div className="subpage-hero-split-copy">
+              <div className="section-subtitle-red">
+                <span>CLIENT REPUTATION &amp; CASE STUDIES</span>
+              </div>
+              <h1 className="subpage-hero-title-dark">
+                The Brands Behind <span className="text-crimson">Our Craft</span>
+              </h1>
+              <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
+                Discover how Alliance executes architectural spatial solutions, 3D CNC routing, fiber laser cutting, and commercial fitouts for 20+ enterprise brands across India and the GCC.
+              </p>
             </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">100+</span>
-              <span className="stat-label">Commercial Fitouts</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">100%</span>
-              <span className="stat-label">Factory Direct</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">5.0 ★</span>
-              <span className="stat-label">Client Trust Score</span>
+
+            <div className="subpage-inline-kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(140px, 1fr))', flex: '0 1 340px' }}>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">20+</span>
+                <span className="subpage-kpi-lbl">Enterprise Clients</span>
+              </div>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">100+</span>
+                <span className="subpage-kpi-lbl">Commercial Fitouts</span>
+              </div>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">100%</span>
+                <span className="subpage-kpi-lbl">Factory Direct</span>
+              </div>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">5.0 ★</span>
+                <span className="subpage-kpi-lbl">Client Trust Score</span>
+              </div>
             </div>
           </div>
         </div>

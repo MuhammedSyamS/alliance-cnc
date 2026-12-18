@@ -36,51 +36,64 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
   return (
     <div className="dedicated-page-wrapper">
       
-      {/* Top Breadcrumb & Back Bar */}
-      <div className="testimonials-top-bar">
-        <div className="container testimonials-top-bar-container">
-          <button className="btn-back-home" onClick={onBackToHome}>
-            <i className="fa-solid fa-arrow-left"></i>
-            <span>Back to Home</span>
-          </button>
-          <div className="testimonials-breadcrumbs">
-            <span onClick={onBackToHome} className="crumb-link">Home</span>
-            <span className="crumb-sep">/</span>
-            <span className="crumb-current">About Us</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="testimonials-hero-section">
+      {/* Editorial Workshop Split Top Section */}
+      <section className="subpage-hero-about subpage-hero-light">
         <div className="container">
-          <div className="section-subtitle-red">
-            <span>ABOUT ALLIANCE CNC & LASER SOLUTIONS</span>
+          <div className="subpage-crumb-row">
+            <button type="button" className="subpage-back-link" onClick={onBackToHome}>
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>Back to Home</span>
+            </button>
+            <div className="subpage-crumb-trail">
+              <span onClick={onBackToHome} className="crumb-link">Home</span>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-current">About Us</span>
+            </div>
           </div>
-          <h1 className="testimonials-hero-title">
-            Industrial CNC Machining & <span className="text-crimson">Architectural Fabrication</span>
-          </h1>
-          <p className="testimonials-hero-sub">
-            Alliance is a heavy-duty CNC routing, multi-axis milling, and industrial fiber laser cutting facility based in Nedumangad, Trivandrum. Backed by digital manufacturing machinery and high-tolerance fabrication systems, we deliver precision components and turnkey interior-exterior spatial execution.
-          </p>
 
-          {/* Metrics summary bar */}
-          <div className="testimonials-stats-bar">
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">5-Axis</span>
-              <span className="stat-label">Industrial CNC</span>
+          <div className="subpage-about-grid">
+            <div>
+              <div className="section-subtitle-red">
+                <span>ABOUT ALLIANCE CNC &amp; LASER SOLUTIONS</span>
+              </div>
+              <h1 className="subpage-hero-title-dark">
+                Industrial CNC Machining &amp; <span className="text-crimson">Architectural Fabrication</span>
+              </h1>
+              <p className="subpage-hero-sub-dark">
+                Heavy-duty CNC routing, multi-axis milling, and industrial fiber laser cutting facility in Nedumangad, Trivandrum delivering factory-direct spatial components and turnkey interiors.
+              </p>
+
+              <div className="subpage-inline-kpis">
+                <div className="subpage-kpi-tile">
+                  <span className="subpage-kpi-val">5-Axis</span>
+                  <span className="subpage-kpi-lbl">Industrial CNC</span>
+                </div>
+                <div className="subpage-kpi-tile">
+                  <span className="subpage-kpi-val">12mm</span>
+                  <span className="subpage-kpi-lbl">Fiber Laser</span>
+                </div>
+                <div className="subpage-kpi-tile">
+                  <span className="subpage-kpi-val">15+</span>
+                  <span className="subpage-kpi-lbl">Years Precision</span>
+                </div>
+                <div className="subpage-kpi-tile">
+                  <span className="subpage-kpi-val">100%</span>
+                  <span className="subpage-kpi-lbl">Factory Direct</span>
+                </div>
+              </div>
             </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">12mm</span>
-              <span className="stat-label">Fiber Laser Capacity</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">15+</span>
-              <span className="stat-label">Years CNC Precision</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">100%</span>
-              <span className="stat-label">Factory Direct Pricing</span>
+
+            <div className="subpage-about-media">
+              <img
+                src="/images/machines/wood-rotary-v2.webp"
+                srcSet={getResponsiveSrcSet('/images/machines/wood-rotary-v2.webp')}
+                sizes="(max-width: 992px) 94vw, 520px"
+                width="640"
+                height="400"
+                alt="Alliance CNC Machining Facility in Nedumangad, Trivandrum"
+                className="subpage-about-img"
+              />
+              <span className="subpage-about-tag">Nedumangad Factory Floor</span>
             </div>
           </div>
         </div>

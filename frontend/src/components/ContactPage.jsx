@@ -57,51 +57,51 @@ export default function ContactPage({ onBackToHome }) {
   return (
     <div className="dedicated-page-wrapper">
       
-      {/* Top Breadcrumb & Back Bar */}
-      <div className="testimonials-top-bar">
-        <div className="container testimonials-top-bar-container">
-          <button className="btn-back-home" onClick={onBackToHome}>
-            <i className="fa-solid fa-arrow-left"></i>
-            <span>Back to Home</span>
-          </button>
-          <div className="testimonials-breadcrumbs">
-            <span onClick={onBackToHome} className="crumb-link">Home</span>
-            <span className="crumb-sep">/</span>
-            <span className="crumb-current">Contact & Inquiries</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="testimonials-hero-section">
+      {/* Direct Engineering Desk Dark Top Banner */}
+      <section className="subpage-hero-dark">
         <div className="container">
-          <div className="section-subtitle-red">
-            <span>DIRECT CNC MACHINING & DESIGN INQUIRIES</span>
+          <div className="subpage-crumb-row">
+            <button type="button" className="subpage-back-link" onClick={onBackToHome}>
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>Back to Home</span>
+            </button>
+            <div className="subpage-crumb-trail">
+              <span onClick={onBackToHome} className="crumb-link">Home</span>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-current">Contact &amp; Inquiries</span>
+            </div>
           </div>
-          <h1 className="testimonials-hero-title">
-            Request CNC Machining & <span className="text-crimson">Custom Design Estimates</span>
-          </h1>
-          <p className="testimonials-hero-sub">
-            Directly connect with our Kerala factory engineering desk for industrial CNC routing, fiber laser metal cutting, and supporting turnkey interior fitouts. We offer instant WhatsApp estimates, DWG review, and factory-direct pricing.
-          </p>
 
-          {/* Quick Metrics Bar */}
-          <div className="testimonials-stats-bar">
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">2-4 Hrs</span>
-              <span className="stat-label">Initial CAD Review</span>
+          <div className="subpage-hero-split">
+            <div className="subpage-hero-split-copy">
+              <div className="section-subtitle-red">
+                <span>DIRECT CNC MACHINING &amp; DESIGN INQUIRIES</span>
+              </div>
+              <h1 className="subpage-hero-title-light">
+                Request CNC Machining &amp; <span className="text-crimson">Custom Design Estimates</span>
+              </h1>
+              <p className="subpage-hero-sub-light">
+                Connect directly with our Nedumangad factory engineering desk for industrial CNC routing, fiber laser metal cutting, DWG reviews, and factory-direct interior fitout quotes.
+              </p>
             </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">100%</span>
-              <span className="stat-label">Factory Direct</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">Trivandrum</span>
-              <span className="stat-label">Nedumangad Hub</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">GCC Desk</span>
-              <span className="stat-label">+973 35985107</span>
+
+            <div className="subpage-dark-metrics">
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">2–4 Hrs</span>
+                <span className="subpage-dark-metric-lbl">Initial CAD Review</span>
+              </div>
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">100%</span>
+                <span className="subpage-dark-metric-lbl">Factory Direct</span>
+              </div>
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">Trivandrum</span>
+                <span className="subpage-dark-metric-lbl">Nedumangad Hub</span>
+              </div>
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">GCC Desk</span>
+                <span className="subpage-dark-metric-lbl">+973 35985107</span>
+              </div>
             </div>
           </div>
         </div>

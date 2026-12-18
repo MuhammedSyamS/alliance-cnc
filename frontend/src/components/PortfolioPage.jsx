@@ -90,51 +90,51 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
   return (
     <div className="dedicated-page-wrapper">
       
-      {/* Top Breadcrumb & Back Bar */}
-      <div className="testimonials-top-bar">
-        <div className="container testimonials-top-bar-container">
-          <button className="btn-back-home" onClick={onBackToHome}>
-            <i className="fa-solid fa-arrow-left"></i>
-            <span>Back to Home</span>
-          </button>
-          <div className="testimonials-breadcrumbs">
-            <span onClick={onBackToHome} className="crumb-link">Home</span>
-            <span className="crumb-sep">/</span>
-            <span className="crumb-current">Our Work & Portfolio</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="testimonials-hero-section">
+      {/* Clean Architectural Gallery Header */}
+      <section className="subpage-hero-gallery subpage-hero-light">
         <div className="container">
-          <div className="section-subtitle-red">
-            <span>CNC MACHINING, LASER CUTTING & SPATIAL HANDOVERS</span>
+          <div className="subpage-crumb-row">
+            <button type="button" className="subpage-back-link" onClick={onBackToHome}>
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>Back to Home</span>
+            </button>
+            <div className="subpage-crumb-trail">
+              <span onClick={onBackToHome} className="crumb-link">Home</span>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-current">Our Work &amp; Portfolio</span>
+            </div>
           </div>
-          <h1 className="testimonials-hero-title">
-            Precision CNC Works & <span className="text-crimson">Engineered Spaces</span>
-          </h1>
-          <p className="testimonials-hero-sub">
-            Explore our curated portfolio of multi-axis CNC milling, high-output fiber laser metal cutting, architectural joinery, and custom residential and commercial spatial designs across India and the GCC.
-          </p>
 
-          {/* Quick Metrics Bar */}
-          <div className="testimonials-stats-bar">
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">100+</span>
-              <span className="stat-label">Handovers Completed</span>
+          <div className="subpage-hero-split">
+            <div className="subpage-hero-split-copy">
+              <div className="section-subtitle-red">
+                <span>CNC MACHINING, LASER CUTTING &amp; SPATIAL HANDOVERS</span>
+              </div>
+              <h1 className="subpage-hero-title-dark">
+                Precision CNC Works &amp; <span className="text-crimson">Engineered Spaces</span>
+              </h1>
+              <p className="subpage-hero-sub-dark" style={{ marginBottom: 0 }}>
+                Curated handovers across multi-axis CNC milling, high-output fiber laser metal cutting, architectural joinery, and bespoke commercial fitouts across India and the GCC.
+              </p>
             </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">GCC & India</span>
-              <span className="stat-label">Geographic Reach</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">4</span>
-              <span className="stat-label">MNC Flagships</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">100%</span>
-              <span className="stat-label">Turnkey Precision</span>
+
+            <div className="subpage-inline-kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(140px, 1fr))', flex: '0 1 340px' }}>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">100+</span>
+                <span className="subpage-kpi-lbl">Handovers Done</span>
+              </div>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">GCC &amp; India</span>
+                <span className="subpage-kpi-lbl">Project Reach</span>
+              </div>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">4</span>
+                <span className="subpage-kpi-lbl">MNC Flagships</span>
+              </div>
+              <div className="subpage-kpi-tile">
+                <span className="subpage-kpi-val">100%</span>
+                <span className="subpage-kpi-lbl">Turnkey Precision</span>
+              </div>
             </div>
           </div>
         </div>

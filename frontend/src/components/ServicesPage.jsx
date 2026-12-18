@@ -145,51 +145,51 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
   return (
     <div className="dedicated-page-wrapper">
       
-      {/* Top Breadcrumb & Back Bar */}
-      <div className="testimonials-top-bar">
-        <div className="container testimonials-top-bar-container">
-          <button className="btn-back-home" onClick={onBackToHome}>
-            <i className="fa-solid fa-arrow-left"></i>
-            <span>Back to Home</span>
-          </button>
-          <div className="testimonials-breadcrumbs">
-            <span onClick={onBackToHome} className="crumb-link">Home</span>
-            <span className="crumb-sep">/</span>
-            <span className="crumb-current">Our Services</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="testimonials-hero-section">
+      {/* Engineering Dark Top Banner */}
+      <section className="subpage-hero-dark">
         <div className="container">
-          <div className="section-subtitle-red">
-            <span>COMPREHENSIVE CNC & FABRICATION SERVICES</span>
+          <div className="subpage-crumb-row">
+            <button type="button" className="subpage-back-link" onClick={onBackToHome}>
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>Back to Home</span>
+            </button>
+            <div className="subpage-crumb-trail">
+              <span onClick={onBackToHome} className="crumb-link">Home</span>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-current">Our Services</span>
+            </div>
           </div>
-          <h1 className="testimonials-hero-title">
-            Industrial CNC Machining & <span className="text-crimson">Custom Fabrication</span>
-          </h1>
-          <p className="testimonials-hero-sub">
-            Specializing in multi-axis CNC router 3D milling, high-output fiber laser metal cutting, precision sheet nesting, and UV flatbed printing, complemented by turnkey architectural interior and exterior design execution. Manufactured factory-direct in Nedumangad, Trivandrum.
-          </p>
 
-          {/* Quick Metrics Bar */}
-          <div className="testimonials-stats-bar">
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">5</span>
-              <span className="stat-label">Core Divisions</span>
+          <div className="subpage-hero-split">
+            <div className="subpage-hero-split-copy">
+              <div className="section-subtitle-red">
+                <span>COMPREHENSIVE CNC &amp; FABRICATION SERVICES</span>
+              </div>
+              <h1 className="subpage-hero-title-light">
+                Industrial CNC Machining &amp; <span className="text-crimson">Custom Fabrication</span>
+              </h1>
+              <p className="subpage-hero-sub-light">
+                Multi-axis CNC routing, high-output fiber laser metal cutting, precision surface engraving on mirror and glass, and turnkey interior-exterior execution from Nedumangad, Trivandrum.
+              </p>
             </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">±0.05mm</span>
-              <span className="stat-label">Spindle Tolerance</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">12mm</span>
-              <span className="stat-label">Laser Metal Capacity</span>
-            </div>
-            <div className="stat-pill-box">
-              <span className="stat-bold-num">Direct</span>
-              <span className="stat-label">Factory Pricing</span>
+
+            <div className="subpage-dark-metrics">
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">5</span>
+                <span className="subpage-dark-metric-lbl">Core Divisions</span>
+              </div>
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">±0.05mm</span>
+                <span className="subpage-dark-metric-lbl">Spindle Tolerance</span>
+              </div>
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">12mm</span>
+                <span className="subpage-dark-metric-lbl">Laser Metal Cut</span>
+              </div>
+              <div className="subpage-dark-metric-box">
+                <span className="subpage-dark-metric-val">Direct</span>
+                <span className="subpage-dark-metric-lbl">Factory Pricing</span>
+              </div>
             </div>
           </div>
         </div>
