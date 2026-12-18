@@ -23,7 +23,7 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
 
   return (
     <section className="about-precision-section" id="about-precision">
-      <div className="container">
+      <div className="container about-layout-flow">
         
         {/* Top Header Row */}
         <div className="about-header-row">
@@ -136,7 +136,7 @@ export default function About({ onOpenAboutDetails, onNavigateToAbout }) {
 
         {/* View Full Story Action */}
         {onNavigateToAbout && (
-          <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
+          <div className="about-discover-wrap" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
             <button 
               type="button" 
               className="btn btn-pill-sage"
