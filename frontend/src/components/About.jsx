@@ -39,7 +39,7 @@ export default function About({ onNavigateToAbout }) {
                 Industrial CNC Cutting &amp; Precision Fabrication
               </h2>
               <p className="about-main-desc">
-                Alliance operates an integrated CNC machining and fabrication studio delivering multi-axis cutting, fiber laser metal slicing, and surface engraving across wood, acrylic, ACP, metal, and glass/mirror.
+                Alliance operates an integrated CNC machining and fabrication studio delivering multi-axis cutting, fiber laser metal slicing, and engraving across wood, acrylic, ACP, metal, and mirror, plus precision engraving only on glass.
               </p>
 
               <div className="about-editorial-stats" aria-label="Facility track record">

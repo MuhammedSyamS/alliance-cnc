@@ -21,9 +21,9 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
     },
     {
       id: 'cap-engrave',
-      tag: 'ENGRAVING ONLY',
-      title: 'Mirror & Glass Etching',
-      desc: 'High-detail surface engraving only for Mirror and Glass (no glass cutting)',
+      tag: 'ENGRAVING & MIRROR',
+      title: 'Mirror Cut & Glass Etching',
+      desc: 'Cutting & engraving on Mirror; precision surface engraving only on Glass (no glass cutting)',
       img: '/images/craft/laser_metal_ornate.webp'
     },
     {
@@ -81,11 +81,11 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
     {
       id: 'laser-printing',
       num: '03',
-      title: 'Precision Engraving (Mirror, Glass & Rigid Substrates)',
-      tagline: 'Surface Engraving Only on Glass & Mirror (No Glass Cutting)',
-      desc: 'Specializing in surface engraving only for Glass and Mirror panels (we do not offer glass or mirror cutting), along with high-definition deep relief engraving across Wood, Acrylic, and metals.',
+      title: 'Mirror Cutting & Precision Glass Engraving',
+      tagline: 'Cutting & Engraving on Mirror • Engraving Only on Glass (No Glass Cutting)',
+      desc: 'Full cutting and engraving across architectural Mirror panels, combined with high-detail surface engraving only for Glass (we do not offer glass cutting) plus relief engraving on Wood, Acrylic, and metals.',
       img: '/images/craft/laser_metal_ornate.webp',
-      substrates: ['Mirror (Engraving Only, No Cutting)', 'Glass (Engraving Only, No Cutting)', 'Clear & Frosted Acrylic', 'Natural Wood & Veneer', 'Stainless Steel & Metals'],
+      substrates: ['Mirror (Cutting & Engraving)', 'Glass (Engraving Only, No Cutting)', 'Clear & Frosted Acrylic', 'Natural Wood & Veneer', 'Stainless Steel & Metals'],
       applications: [
         'Flagship Retail Visual Merchandising Panels',
         'Backlit Acrylic Lightbox Displays & Wayfinding Signage',
@@ -212,7 +212,7 @@ export default function ServicesPage({ onBackToHome, onNavigateToContact }) {
                 Industrial CNC Machining &amp; <span className="text-crimson">Custom Fabrication</span>
               </h1>
               <p className="subpage-hero-sub-light">
-                Multi-axis CNC routing, high-output fiber laser metal cutting, precision surface engraving on mirror and glass, and turnkey interior-exterior execution from Nedumangad, Trivandrum.
+                Multi-axis CNC routing, high-output fiber laser metal cutting, mirror cutting &amp; engraving, glass surface engraving, and turnkey interior-exterior execution from Nedumangad, Trivandrum.
               </p>
             </div>
 

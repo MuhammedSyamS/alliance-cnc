@@ -22,11 +22,11 @@ const serviceModalData = {
     ]
   },
   'laser-printing': {
-    title: 'Precision Engraving (Mirror, Glass & Rigid Substrates)',
-    desc: 'Dedicated high-detail surface engraving only for Mirror and Glass panels (no glass or mirror cutting), plus precision surface engraving on Wood, Acrylic, and metals.',
+    title: 'Mirror Cutting & Precision Glass Engraving',
+    desc: 'Full cutting and engraving on Mirror, dedicated surface engraving only for Glass panels (no glass cutting), plus precision surface engraving on Wood, Acrylic, and metals.',
     specs: [
-      'Engraving Only (No Cutting): Architectural Mirrors & Frosted/Clear Glass Panels',
-      'Cutting & Engraving: Deep relief logos, signage, and inlays on Wood, Acrylic & Metals',
+      'Engraving Only (No Cutting): Clear & Frosted Glass Panels',
+      'Cutting & Engraving: Mirror, Wood, Acrylic & Metals',
       'High-accuracy optical alignment for corporate branding, awards & luxury interiors',
       'Permanent moisture-resistant and scratch-resistant surface marking'
     ]

@@ -446,7 +446,7 @@ export default function ContactPage({ onBackToHome }) {
                         <option value="CNC Cutting (Priority #1)">CNC Cutting (Priority #1)</option>
                         <option value="Cutting & Engraving">Cutting & Engraving (Wood, Acrylic, ACP, Metal, etc.)</option>
                         <option value="Fiber Laser Metal Cutting">Fiber Laser Metal Cutting (SS & GI Sheet)</option>
-                        <option value="Engraving Only (Mirror & Glass, No Cutting)">Engraving Only (Mirror &amp; Glass, No Cutting)</option>
+                        <option value="Engraving Only (Glass, No Cutting)">Engraving Only (Glass, No Cutting)</option>
                         <option value="Turnkey Interior & Exterior Execution">Turnkey Interior & Exterior Execution</option>
                       </select>
                     </div>
@@ -472,7 +472,7 @@ export default function ContactPage({ onBackToHome }) {
                         <option value="GI sheet">GI sheet</option>
                         <option value="Foam board">Foam board</option>
                         <option value="Forex sheet">Forex sheet</option>
-                        <option value="Mirror (Engraving Only, No Cutting)">Mirror (Engraving Only, No Cutting)</option>
+                        <option value="Mirror (Cutting & Engraving)">Mirror (Cutting &amp; Engraving)</option>
                         <option value="Glass (Engraving Only, No Cutting)">Glass (Engraving Only, No Cutting)</option>
                         <option value="Other / Need Recommendation">Other / Need Recommendation</option>
                       </select>

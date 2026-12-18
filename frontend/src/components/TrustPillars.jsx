@@ -8,11 +8,11 @@ export default function TrustPillars() {
     },
     {
       title: 'Cutting & Engraving',
-      desc: 'Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Metal, GI & Foam board'
+      desc: 'Wood, Acrylic, ACP, MDF, Plywood, WPC, PVC, Metal, GI, Foam & Mirror'
     },
     {
       title: 'Engraving Only',
-      desc: 'Precision surface engraving only for Mirror and Glass (no glass or mirror cutting)'
+      desc: 'Precision surface engraving only for Glass (no glass cutting)'
     },
     {
       title: 'Turnkey Architectural Design',

@@ -18,10 +18,11 @@ export default function MaterialsTicker({
     'Metal',
     'GI Sheet',
     'Foam Board',
-    'Forex Sheet'
+    'Forex Sheet',
+    'Mirror'
   ];
 
-  const engravingOnly = ['Mirror', 'Glass'];
+  const engravingOnly = ['Glass'];
 
   if (summaryOnly) {
     return (
@@ -55,7 +56,7 @@ export default function MaterialsTicker({
             <article className="materials-summary-card">
               <div className="materials-summary-card-top">
                 <h3 className="materials-summary-card-title">Cutting &amp; Engraving</h3>
-                <span className="group-count-badge">13 Substrates</span>
+                <span className="group-count-badge">14 Substrates</span>
               </div>
               <p className="materials-summary-card-list">
                 {cuttingAndEngraving.join(' · ')}
@@ -68,13 +69,13 @@ export default function MaterialsTicker({
             <article className="materials-summary-card is-specialty">
               <div className="materials-summary-card-top">
                 <h3 className="materials-summary-card-title">Engraving Only</h3>
-                <span className="group-count-badge gold">2 Substrates</span>
+                <span className="group-count-badge gold">1 Substrate</span>
               </div>
               <p className="materials-summary-card-list">
                 {engravingOnly.join(' · ')}
               </p>
               <span className="materials-summary-card-note">
-                Precision frosted surface etching &amp; monogramming (no cutting)
+                Precision frosted surface etching &amp; monogramming (no glass cutting)
               </span>
             </article>
           </div>
@@ -110,13 +111,13 @@ export default function MaterialsTicker({
           </div>
         </div>
 
-        {/* Group 1: Cutting & Engraving (13 Substrates) */}
+        {/* Group 1: Cutting & Engraving (14 Substrates) */}
         <div className="materials-group-block">
           <div className="materials-group-header">
             <div className="group-header-left">
               <h3 className="materials-group-title">
                 Cutting &amp; Engraving
-                <span className="group-count-badge">13 Substrates</span>
+                <span className="group-count-badge">14 Substrates</span>
               </h3>
             </div>
             <span className="materials-group-note">
@@ -136,17 +137,17 @@ export default function MaterialsTicker({
           </div>
         </div>
 
-        {/* Group 2: Engraving Only (Mirror & Glass) */}
+        {/* Group 2: Engraving Only (Glass) */}
         <div className="materials-group-block engraving-only-block">
           <div className="materials-group-header">
             <div className="group-header-left">
               <h3 className="materials-group-title">
                 Engraving Only
-                <span className="group-count-badge gold">2 Substrates</span>
+                <span className="group-count-badge gold">1 Substrate</span>
               </h3>
             </div>
             <span className="materials-group-note">
-              Precision surface engraving, monogramming, and frosted relief etching (no glass or mirror cutting)
+              Precision surface engraving, monogramming, and frosted relief etching on Glass (no glass cutting)
             </span>
           </div>
 

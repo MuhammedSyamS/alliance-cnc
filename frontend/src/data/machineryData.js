@@ -15,15 +15,15 @@ export const MACHINERY_FLEET = [
   {
     id: 'co2-laser-machine',
     title: 'CO2 Laser Machine',
-    category: 'Acrylic • Wood • Glass Engraving',
+    category: 'Acrylic • Wood • Mirror & Glass',
     img: '/images/machines/co2-laser-v2.webp',
     specs: [
       'Flame-polished acrylic edge cutting & dimensional signage',
-      'Precision surface engraving on Mirror and Glass',
+      'Mirror cutting & engraving, plus precision surface engraving on Glass',
       'Digital workstation CAD toolpath execution',
       'Clean vector detailing across MDF, PVC & wood veneers'
     ],
-    desc: 'Large-format flatbed CO2 laser system calibrated for acrylic signage cutting, fine timber etching, and surface engraving on mirror and glass.'
+    desc: 'Large-format flatbed CO2 laser system calibrated for acrylic & mirror cutting, fine timber etching, and surface engraving on glass.'
   },
   {
     id: 'wood-engraving-rotary',
