@@ -14,6 +14,7 @@ export default function ContactPage({ onBackToHome }) {
   });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const validate = () => {
     const nextErrors = {};
@@ -49,7 +50,33 @@ export default function ContactPage({ onBackToHome }) {
       return;
     }
     setErrors({});
+    setCopied(false);
     setSubmitted(true);
+    window.location.href = mailtoHref;
+  };
+
+  const handleWhatsAppSubmit = () => {
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+    setSubmitted(true);
+    window.open(
+      `https://wa.me/918891790094?text=${encodeURIComponent(whatsappSummary)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
+  const handleCopyBrief = async () => {
+    const summaryText = `To: alliancecncworks@gmail.com\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.serviceType}\nSubstrate: ${formData.materialPreference}\n\nScope & Dimensions:\n${formData.projectScope || 'Requesting consultation'}`;
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {}
   };
 
   const whatsappSummary = `Hello Alliance Team, Project Inquiry from ${formData.name} (${formData.phone}, ${formData.email}) — Service: ${formData.serviceType} | Material: ${formData.materialPreference}. Details: ${formData.projectScope || 'Requesting consultation'}`;
@@ -155,12 +182,12 @@ export default function ContactPage({ onBackToHome }) {
                   <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#25D366', fontSize: '1.35rem', flexShrink: 0 }}>
                     <i className="fa-brands fa-whatsapp"></i>
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                      INSTANT WHATSAPP ENGINEERING CHAT
+                      WHATSAPP ENGINEERING CHAT
                     </span>
                     <a href="https://wa.me/918891790094" target="_blank" rel="noreferrer" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
-                      Chat Directly with our Team ➔
+                      +91 88917 90094 — Chat on WhatsApp ➔
                     </a>
                     <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send photos, drawings, and dimension requests</span>
                   </div>
@@ -171,15 +198,48 @@ export default function ContactPage({ onBackToHome }) {
                   <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d1f1d', fontSize: '1.15rem', flexShrink: 0 }}>
                     <i className="fa-solid fa-envelope"></i>
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                      OFFICIAL INQUIRY DESK
+                      OFFICIAL MAIL DESK
                     </span>
-                    <a href="mailto:alliancecncworks@gmail.com" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none' }}>
+                    <a href="mailto:alliancecncworks@gmail.com" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', textDecoration: 'none', wordBreak: 'break-word' }}>
                       alliancecncworks@gmail.com
                     </a>
                     <span style={{ display: 'block', fontSize: '0.82rem', color: '#60685f', marginTop: '2px' }}>Send CAD DXF / DWG / PDF files</span>
                   </div>
+                </div>
+
+                {/* Social Channels: Instagram & LinkedIn */}
+                <div className="contact-social-grid">
+                  <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-social-card"
+                  >
+                    <div className="contact-social-icon instagram" aria-hidden="true">
+                      <i className="fa-brands fa-instagram"></i>
+                    </div>
+                    <div style={{ minWidth: 0 }}>
+                      <span className="contact-social-label">INSTAGRAM</span>
+                      <span className="contact-social-val">Recent CNC &amp; Laser Work ➔</span>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-social-card"
+                  >
+                    <div className="contact-social-icon linkedin" aria-hidden="true">
+                      <i className="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <div style={{ minWidth: 0 }}>
+                      <span className="contact-social-label">LINKEDIN</span>
+                      <span className="contact-social-val">Alliance Company Profile ➔</span>
+                    </div>
+                  </a>
                 </div>
 
               </div>
@@ -267,13 +327,13 @@ export default function ContactPage({ onBackToHome }) {
               
               <div style={{ marginBottom: '1.75rem' }}>
                 <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#60685f', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  PROJECT INQUIRY FORM
+                  MAIL &amp; PROJECT INQUIRY FORM
                 </span>
                 <h3 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1d1f1d', marginTop: '0.25rem' }}>
                   Send Your Project Details
                 </h3>
                 <p style={{ fontSize: '0.88rem', color: '#60685f', marginTop: '0.35rem' }}>
-                  Our technical engineers will review your request and reply within 2–4 business hours.
+                  Dispatches directly to <strong>alliancecncworks@gmail.com</strong> or WhatsApp — replies within 2–4 business hours.
                 </p>
               </div>
 
@@ -283,12 +343,20 @@ export default function ContactPage({ onBackToHome }) {
                     ✓
                   </div>
                   <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1e4620', marginBottom: '0.5rem' }}>
-                    Inquiry Ready to Dispatch
+                    Mail Inquiry Ready to Send
                   </h4>
                   <p style={{ color: '#2d6a30', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                    Thank you, <strong>{formData.name}</strong>. Send your prefilled technical brief directly via WhatsApp or Email for our Kerala engineering desk.
+                    Thank you, <strong>{formData.name}</strong>. Use your preferred channel below to dispatch your inquiry to <strong>alliancecncworks@gmail.com</strong> or WhatsApp.
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
+                    <a
+                      href={mailtoHref}
+                      className="btn btn-pill-dark"
+                      style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                      <span>Open Mail App</span>
+                    </a>
                     <a
                       href={`https://wa.me/918891790094?text=${encodeURIComponent(whatsappSummary)}`}
                       target="_blank"
@@ -298,14 +366,15 @@ export default function ContactPage({ onBackToHome }) {
                       <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
                       <span>Send via WhatsApp</span>
                     </a>
-                    <a
-                      href={mailtoHref}
-                      className="btn btn-pill-dark"
-                      style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    <button
+                      type="button"
+                      className="btn-pill-dark"
+                      onClick={handleCopyBrief}
+                      style={{ background: '#FFFFFF', color: '#1d1f1d', border: '1px solid #cbd9c7' }}
                     >
-                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
-                      <span>Send via Email</span>
-                    </a>
+                      <i className="fa-regular fa-copy" aria-hidden="true"></i>
+                      <span>{copied ? 'Copied!' : 'Copy Brief'}</span>
+                    </button>
                   </div>
                   <button
                     type="button"
@@ -422,10 +491,22 @@ export default function ContactPage({ onBackToHome }) {
                     ></textarea>
                   </div>
 
-                  <button type="submit" className="btn btn-pill-sage" style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}>
-                    <span>Submit Project Inquiry</span>
-                    <span className="arrow-icon">➔</span>
-                  </button>
+                  <div className="contact-form-submit-row">
+                    <button type="submit" className="btn btn-pill-sage" style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}>
+                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                      <span>Send Mail Inquiry</span>
+                      <span className="arrow-icon">➔</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-pill-dark"
+                      onClick={handleWhatsAppSubmit}
+                      style={{ width: '100%', justifyContent: 'center', minHeight: '48px' }}
+                    >
+                      <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i>
+                      <span>Send via WhatsApp</span>
+                    </button>
+                  </div>
 
                   <p style={{ fontSize: '0.78rem', color: '#60685f', textAlign: 'center', margin: 0 }}>
                     🔒 Direct factory engineering confidentiality. Your drawings are protected by NDA.
@@ -449,9 +530,13 @@ export default function ContactPage({ onBackToHome }) {
           <p style={{ color: '#c8d8c6', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
             Call or WhatsApp our managing desk directly for urgent architectural site cutovers.
           </p>
-          <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href="tel:+918891790094" className="btn btn-pill-sage" style={{ textDecoration: 'none' }}>
               <span>Call +91 88917 90094</span>
+              <span className="arrow-icon">➔</span>
+            </a>
+            <a href="tel:+919746090044" className="btn btn-pill-sage" style={{ textDecoration: 'none' }}>
+              <span>Call +91 97460 90044</span>
               <span className="arrow-icon">➔</span>
             </a>
             <button className="btn-pill-dark" onClick={onBackToHome}>

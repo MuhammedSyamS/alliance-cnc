@@ -119,6 +119,36 @@ export default function QuoteContact({ onNavigateToContact }) {
               </div>
             </div>
 
+            <div className="quote-social-strip" aria-label="Direct Social and Messaging Channels">
+              <a
+                href="https://wa.me/918891790094"
+                target="_blank"
+                rel="noreferrer"
+                className="quote-social-pill"
+              >
+                <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="quote-social-pill"
+              >
+                <i className="fa-brands fa-instagram" style={{ color: '#E1306C' }} aria-hidden="true"></i>
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="quote-social-pill"
+              >
+                <i className="fa-brands fa-linkedin-in" style={{ color: '#70B5F9' }} aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
             <div className="contact-map-card">
               <div className="map-inner-canvas">
                 <div className="map-grid-lines"></div>
