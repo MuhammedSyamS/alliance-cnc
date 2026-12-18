@@ -2,25 +2,22 @@ import React from 'react';
 
 export default function MaterialsTicker({ onNavigateToContact }) {
   const cuttingAndEngraving = [
-    { name: 'Wood', icon: 'fa-tree' },
-    { name: 'Acrylic', icon: 'fa-square' },
-    { name: 'ACP', icon: 'fa-layer-group' },
-    { name: 'MDF', icon: 'fa-bars-staggered' },
-    { name: 'Plywood', icon: 'fa-cubes-stacked' },
-    { name: 'WPC', icon: 'fa-shield-halved' },
-    { name: 'PVC', icon: 'fa-border-all' },
-    { name: 'Gypsum Board', icon: 'fa-table-cells-large' },
-    { name: 'Stainless Steel', icon: 'fa-cube' },
-    { name: 'Metal', icon: 'fa-cubes' },
-    { name: 'GI Sheet', icon: 'fa-sheet-plastic' },
-    { name: 'Foam Board', icon: 'fa-square-full' },
-    { name: 'Forex Sheet', icon: 'fa-file-lines' }
+    'Wood',
+    'Acrylic',
+    'ACP',
+    'MDF',
+    'Plywood',
+    'WPC',
+    'PVC',
+    'Gypsum Board',
+    'Stainless Steel',
+    'Metal',
+    'GI Sheet',
+    'Foam Board',
+    'Forex Sheet'
   ];
 
-  const engravingOnly = [
-    { name: 'Mirror', icon: 'fa-clone' },
-    { name: 'Glass', icon: 'fa-wine-glass' }
-  ];
+  const engravingOnly = ['Mirror', 'Glass'];
 
   return (
     <section className="materials-ticker-section" id="materials" aria-label="Materials and Capabilities">
@@ -65,13 +62,10 @@ export default function MaterialsTicker({ onNavigateToContact }) {
           </div>
 
           <div className="materials-chips-wrap">
-            {cuttingAndEngraving.map((mat, i) => (
+            {cuttingAndEngraving.map((name, i) => (
               <div key={i} className="material-substrate-chip">
-                <div className="substrate-icon-box">
-                  <i className={`fa-solid ${mat.icon}`}></i>
-                </div>
                 <div className="substrate-meta">
-                  <span className="substrate-name">{mat.name}</span>
+                  <span className="substrate-name">{name}</span>
                   <span className="substrate-capability">Cutting & Engraving</span>
                 </div>
               </div>
@@ -95,13 +89,10 @@ export default function MaterialsTicker({ onNavigateToContact }) {
           </div>
 
           <div className="materials-chips-wrap">
-            {engravingOnly.map((mat, i) => (
+            {engravingOnly.map((name, i) => (
               <div key={i} className="material-substrate-chip specialty-chip">
-                <div className="substrate-icon-box specialty-box">
-                  <i className={`fa-solid ${mat.icon}`}></i>
-                </div>
                 <div className="substrate-meta">
-                  <span className="substrate-name">{mat.name}</span>
+                  <span className="substrate-name">{name}</span>
                   <span className="substrate-capability engraving-tag">Engraving Only (No Cutting)</span>
                 </div>
               </div>
