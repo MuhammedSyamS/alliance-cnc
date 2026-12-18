@@ -4,39 +4,44 @@ import { getResponsiveSrcSet } from '../utils/responsiveImage';
 import { MACHINERY_FLEET } from '../data/machineryData';
 
 export default function AboutPage({ onBackToHome, onNavigateToContact }) {
-
   const workflowSteps = [
     {
       step: '01',
-      title: 'CAD & 3D Vector Drafting',
-      desc: 'Our in-house engineers review architectural DWG, DXF, and 3D Rhino/SketchUp models, translating concepts into toolpaths.'
+      title: 'CAD & 3D Drafting',
+      desc: 'In-house engineers review DWG, DXF, and 3D models to prepare production toolpaths.'
     },
     {
       step: '02',
-      title: 'Material Nesting & Sample Proof',
-      desc: 'We optimize sheet layouts to reduce waste and produce physical cut samples in specified substrates for architect sign-off.'
+      title: 'Nesting & Sample Proof',
+      desc: 'Sheet layouts are optimized to cut waste, with physical samples produced for sign-off.'
     },
     {
       step: '03',
-      title: 'Multi-Axis CNC & Laser Machining',
-      desc: 'High-precision machining runs in our Nedumangad facility with real-time spindle monitoring and continuous dimension checks.'
+      title: 'CNC & Laser Machining',
+      desc: 'Multi-axis routing and fiber laser cutting executed in Nedumangad under continuous tolerance checks.'
     },
     {
       step: '04',
-      title: 'Craft Joinery & Surface Finishing',
-      desc: 'Experienced Kerala craftsmen hand-sand, assemble interlocking joints, and apply multi-coat polyurethane polishes.'
+      title: 'Joinery & Finishing',
+      desc: 'Experienced craftsmen hand-sand, test-fit interlocking joints, and apply protective coatings.'
     },
     {
       step: '05',
-      title: 'Turnkey Handover & Site Assembly',
-      desc: 'Finished spatial components are protective-wrapped and delivered directly to the site for seamless installation.'
+      title: 'Site Handover',
+      desc: 'Finished components are securely packed and installed cleanly on site.'
     }
+  ];
+
+  const standards = [
+    { label: '±0.05mm CNC Repeatability', text: 'Liquid-cooled high-RPM ceramic spindles maintain crisp joinery across 2500×1300mm beds.' },
+    { label: '±0.03mm Fiber Laser Kerf', text: 'High-pressure nitrogen assist produces clean Stainless Steel, GI sheet, and brass cuts.' },
+    { label: 'Coastal Moisture Protection', text: 'Multi-stage polyurethane and marine epoxy finishes built for Kerala humidity.' },
+    { label: '100% Factory-Direct Team', text: 'Work directly with the machining engineers and joinery team fabricating your project.' }
   ];
 
   return (
     <div className="dedicated-page-wrapper">
-      
-      {/* Editorial Workshop Split Top Section */}
+      {/* Minimal Architectural Hero */}
       <section className="subpage-hero-about subpage-hero-light">
         <div className="container">
           <div className="subpage-crumb-row">
@@ -53,28 +58,26 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
 
           <div className="subpage-about-grid">
             <div>
-              <div className="section-subtitle-red">
-                <span>ABOUT ALLIANCE CNC &amp; LASER SOLUTIONS</span>
-              </div>
+              <span className="about-eyebrow-plain">NEDUMANGAD, TRIVANDRUM · EST. 15+ YEARS</span>
               <h1 className="subpage-hero-title-dark">
-                Industrial CNC Machining &amp; <span className="text-crimson">Architectural Fabrication</span>
+                Industrial CNC Machining &amp; Architectural Fabrication
               </h1>
               <p className="subpage-hero-sub-dark">
-                Heavy-duty CNC routing, multi-axis milling, and industrial fiber laser cutting facility in Nedumangad, Trivandrum delivering factory-direct spatial components and turnkey interiors.
+                Multi-axis CNC routing, fiber laser sheet cutting, and turnkey architectural joinery executed 100% in-house at our Nedumangad factory.
               </p>
 
               <div className="subpage-inline-kpis">
                 <div className="subpage-kpi-tile">
                   <span className="subpage-kpi-val">5-Axis</span>
-                  <span className="subpage-kpi-lbl">Industrial CNC</span>
+                  <span className="subpage-kpi-lbl">CNC Systems</span>
                 </div>
                 <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">12mm</span>
-                  <span className="subpage-kpi-lbl">Fiber Laser</span>
+                  <span className="subpage-kpi-val">±0.05mm</span>
+                  <span className="subpage-kpi-lbl">Tolerance</span>
                 </div>
                 <div className="subpage-kpi-tile">
-                  <span className="subpage-kpi-val">15+</span>
-                  <span className="subpage-kpi-lbl">Years Precision</span>
+                  <span className="subpage-kpi-val">15+ Yrs</span>
+                  <span className="subpage-kpi-lbl">Experience</span>
                 </div>
                 <div className="subpage-kpi-tile">
                   <span className="subpage-kpi-val">100%</span>
@@ -83,125 +86,87 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
               </div>
             </div>
 
-            <div className="subpage-about-media">
+            <div className="about-page-hero-photo">
               <img
-                src="/images/machines/wood-rotary-v2.webp"
-                srcSet={getResponsiveSrcSet('/images/machines/wood-rotary-v2.webp')}
-                sizes="(max-width: 992px) 94vw, 520px"
-                width="640"
-                height="400"
-                alt="Alliance CNC Machining Facility in Nedumangad, Trivandrum"
+                src="/images/facility/alliance-building.webp"
+                srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
+                sizes="(max-width: 992px) 94vw, 560px"
+                width="1280"
+                height="720"
+                alt="Full Alliance CNC Manufacturing Facility and Office Complex in Nedumangad"
                 className="subpage-about-img"
               />
-              <span className="subpage-about-tag">Nedumangad Factory Floor</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Story & Facility Overview Section */}
-      <section className="about-deepdive-section" style={{ padding: '5.5rem 0', background: '#FFFFFF', color: '#1d1f1d' }}>
+      {/* Studio & Manufacturing Philosophy */}
+      <section className="about-page-band is-stone">
         <div className="container">
           <div className="about-story-grid">
+            <div className="about-page-office-photo">
+              <img
+                src="/images/facility/alliance-office.webp"
+                srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+                sizes="(max-width: 992px) 94vw, 540px"
+                width="1280"
+                height="853"
+                loading="lazy"
+                decoding="async"
+                alt="Alliance Front Office and Architectural Consultation Studio in Nedumangad"
+                className="subpage-about-img"
+              />
+            </div>
+
             <div>
-              <div className="section-subtitle-red">
-                <span>OUR MANUFACTURING PHILOSOPHY</span>
-              </div>
-              <h2 className="heading-md" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)', fontWeight: 800, margin: '0.75rem 0 1.5rem', lineHeight: 1.2 }}>
-                High-Tolerance CNC & Laser Machining Powerhouse in Kerala
+              <span className="about-eyebrow-plain">OUR APPROACH</span>
+              <h2 className="about-page-h2">
+                In-House Precision Without Outsourcing
               </h2>
-              <p style={{ color: '#353834', lineHeight: 1.7, marginBottom: '1.25rem', fontSize: '1.02rem' }}>
-                Alliance is built from the ground up as a precision manufacturing powerhouse. Our facility is equipped with industrial 5-axis CNC routers, high-power fiber laser metal cutters, and automated nesting systems to handle the most demanding architectural challenges.
+              <p className="about-page-copy">
+                Every stage — from CAD drafting and sheet nesting to CNC cutting, fiber laser slicing, and fine joinery — runs under one roof in Nedumangad. Keeping machining and assembly together lets architects and builders achieve tight tolerances without third-party delays.
               </p>
-              <p style={{ color: '#353834', lineHeight: 1.7, marginBottom: '1.25rem', fontSize: '1.02rem' }}>
-                While traditional carpentry cannot achieve the sub-millimeter tolerances required for modern parametric architecture, and generic interior designers must outsource their machining to third parties, Alliance executes all cutting, routing, and fabrication in-house. In addition, our integrated design and joinery studio assists architects, builders, and brands with complete turnkey interior and exterior spatial execution.
+              <p className="about-page-copy">
+                Whether you bring standalone sheet-cutting files or a full residential or commercial interior brief, you collaborate directly with the engineers fabricating your project.
               </p>
-              <p style={{ color: '#353834', lineHeight: 1.7, marginBottom: '2rem', fontSize: '1.02rem' }}>
-                We operate on a <strong>100% factory-direct model</strong>. Whether you require standalone CNC routing components or a complete turnkey interior fitout, you work directly with our engineering machinists.
+              <p className="about-page-location">
+                <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Nedumangad, Trivandrum, Kerala 695541</span>
               </p>
 
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <button 
+              <div className="about-page-actions">
+                <button
+                  type="button"
                   className="btn btn-pill-sage"
                   onClick={onNavigateToContact}
                 >
                   <span>Consult Our Factory Team</span>
-                  <span className="arrow-icon">➔</span>
+                  <span className="arrow-icon" aria-hidden="true">➔</span>
                 </button>
-                <a 
-                  href="https://wa.me/918891790094" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="btn-pill-dark"
-                  style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                <a
+                  href="https://wa.me/918891790094"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-pill-dark"
                 >
-                  <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }}></i>
-                  <span>Direct WhatsApp Desk</span>
+                  <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }} aria-hidden="true"></i>
+                  <span>WhatsApp Desk</span>
                 </a>
-              </div>
-            </div>
-
-            <div className="about-story-media">
-              <div className="about-story-photo-stack">
-                <div className="workshop-img-frame about-story-frame">
-                  <img
-                    src="/images/facility/alliance-building.webp"
-                    srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
-                    sizes="(max-width: 992px) 100vw, 560px"
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Full Alliance CNC Manufacturing Building and Machining Bay in Nedumangad"
-                    className="workshop-main-img"
-                  />
-                  <div className="workshop-caption-overlay">
-                    <span>Full Alliance Building — CNC Workshop Bay &amp; Office</span>
-                  </div>
-                </div>
-                <div className="workshop-img-frame about-story-frame">
-                  <img
-                    src="/images/facility/alliance-office.webp"
-                    srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
-                    sizes="(max-width: 992px) 100vw, 560px"
-                    width="1280"
-                    height="853"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Alliance Front Office and Architectural Consultation Studio"
-                    className="workshop-main-img"
-                  />
-                  <div className="workshop-caption-overlay">
-                    <span>Alliance Office &amp; Design Consultation Studio</span>
-                  </div>
-                </div>
-              </div>
-              <div style={{ background: '#edf1ea', padding: '1.25rem 1.5rem', borderRadius: '12px', marginTop: '1.25rem', border: '1px solid #dbe5d8', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#cfe3c8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <i className="fa-solid fa-location-dot" style={{ color: '#1d1f1d' }}></i>
-                </div>
-                <div>
-                  <h4 style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1d1f1d', margin: 0 }}>Alliance Production & Engineering Hub</h4>
-                  <p style={{ fontSize: '0.82rem', color: '#60685f', margin: '2px 0 0 0' }}>Nedumangad, Trivandrum, Kerala 695541</p>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Machinery & Technology Deep Dive */}
-      <section className="about-machinery-section" style={{ padding: '5.5rem 0', background: '#edf1ea', color: '#1d1f1d', borderTop: '1px solid #dbe5d8', borderBottom: '1px solid #dbe5d8' }}>
+      {/* Machinery & Technical Standards */}
+      <section className="about-page-band is-sage">
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-            <div className="section-subtitle-red" style={{ justifyContent: 'center' }}>
-              <span>IN-HOUSE INFRASTRUCTURE</span>
-            </div>
-            <h2 className="heading-md" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.8rem)', fontWeight: 800, margin: '0.5rem 0 1rem' }}>
-              Industrial Machinery & Machining Capabilities
-            </h2>
-            <p style={{ color: '#353834', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Every cut, contour, and joinery component is produced on our own factory floor using state-of-the-art multi-axis CNC routers and high-output fiber lasers.
+          <div className="about-page-section-head">
+            <span className="about-eyebrow-plain">PRODUCTION INFRASTRUCTURE</span>
+            <h2 className="about-page-h2">In-House Machinery &amp; Standards</h2>
+            <p className="about-page-sub">
+              Dedicated CNC routing, fiber laser cutting, CO2 etching, 3D printing, and resin finishing stations calibrated for architectural work.
             </p>
           </div>
 
@@ -244,99 +209,61 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
               </article>
             )}
           />
+
+          <div className="about-standards-grid">
+            {standards.map((std, i) => (
+              <div key={i} className="about-standard-card">
+                <h3 className="about-standard-title">{std.label}</h3>
+                <p className="about-standard-desc">{std.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 5-Stage Execution Workflow + Technical Quality Standards */}
-      <section style={{ padding: '5.5rem 0', background: '#FFFFFF', color: '#1d1f1d' }}>
+      {/* 5-Stage Process */}
+      <section className="about-page-band is-white">
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-            <div className="section-subtitle-red" style={{ justifyContent: 'center' }}>
-              <span>FACTORY WORKFLOW</span>
-            </div>
-            <h2 className="heading-md" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.8rem)', fontWeight: 800, margin: '0.5rem 0 1rem' }}>
-              From Digital Concept to On-Site Reality
-            </h2>
-            <p style={{ color: '#353834', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Our 5-stage turnkey workflow guarantees architectural fidelity, tight tolerances, and predictable handover schedules.
+          <div className="about-page-section-head">
+            <span className="about-eyebrow-plain">HOW WE WORK</span>
+            <h2 className="about-page-h2">From CAD Drawing to Site Handover</h2>
+            <p className="about-page-sub">
+              Five streamlined stages from digital engineering review to on-site installation.
             </p>
           </div>
 
           <div className="about-workflow-grid">
             {workflowSteps.map((wf, idx) => (
-              <div 
-                key={idx} 
-                style={{ 
-                  background: '#f7faf5', 
-                  borderRadius: '14px', 
-                  padding: '1.75rem 1.4rem', 
-                  border: '1px solid #dbe5d8',
-                  position: 'relative'
-                }}
-              >
-                <span style={{ fontSize: '2rem', fontWeight: 900, color: '#b9d6b1', display: 'block', marginBottom: '0.5rem', lineHeight: 1 }}>
-                  {wf.step}
-                </span>
-                <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.75rem' }}>
-                  {wf.title}
-                </h4>
-                <p style={{ fontSize: '0.86rem', color: '#353834', lineHeight: 1.55 }}>
-                  {wf.desc}
-                </p>
+              <div key={idx} className="about-workflow-step-card">
+                <span className="about-workflow-num">{wf.step}</span>
+                <h3 className="about-workflow-title">{wf.title}</h3>
+                <p className="about-workflow-desc">{wf.desc}</p>
               </div>
             ))}
           </div>
-
-          {/* Engineering Quality & Tolerance Standards */}
-          <div style={{ marginTop: '3.5rem', paddingTop: '3rem', borderTop: '1px solid #dbe5d8' }}>
-            <div style={{ marginBottom: '1.75rem' }}>
-              <span className="section-eyebrow-dark">QUALITY BENCHMARKS</span>
-              <h3 style={{ fontSize: 'clamp(1.45rem, 2.6vw, 2rem)', fontWeight: 800, color: '#1d1f1d', fontFamily: 'var(--font-heading)', margin: '0.25rem 0 0' }}>
-                Engineering Tolerances &amp; Facility Standards
-              </h3>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.15rem' }}>
-              {[
-                { label: '±0.05mm CNC Repeatability', text: 'Liquid-cooled high-RPM ceramic spindles maintain crisp interlocking joinery across 2500×1300mm beds.' },
-                { label: '±0.03mm Fiber Laser Kerf', text: 'High-pressure nitrogen assist gas produces burr-free Stainless Steel, GI sheet & brass cut faces.' },
-                { label: 'Kerala Coastal Moisture Seal', text: 'Multi-stage polyurethane & marine epoxy coatings protect timber slabs and interior millwork.' },
-                { label: 'Direct Factory Economics', text: 'Zero outsourcing middlemen — direct engineering coordination in Nedumangad & GCC dispatch.' }
-              ].map((std, i) => (
-                <div key={i} style={{ background: '#edf1ea', border: '1px solid #dbe5d8', borderRadius: '14px', padding: '1.25rem' }}>
-                  <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#1d1f1d', marginBottom: '0.45rem', fontFamily: 'var(--font-heading)' }}>
-                    {std.label}
-                  </h4>
-                  <p style={{ fontSize: '0.84rem', color: '#353834', lineHeight: 1.55, margin: 0 }}>
-                    {std.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Bottom CTA Banner */}
-      <section style={{ padding: '4.5rem 0', background: '#1d1f1d', color: '#f2f7f0', borderTop: '1px solid rgba(207,227,200,0.15)' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 800, marginBottom: '1.25rem', fontFamily: 'var(--font-heading)' }}>
-            Start Your Custom Architectural Project with Alliance
+      {/* Minimal Dark Closing CTA */}
+      <section className="about-page-cta-band">
+        <div className="container about-page-cta-inner">
+          <h2 className="about-page-cta-title">
+            Start Your Project with Alliance
           </h2>
-          <p style={{ color: '#c8d8c6', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-            Send us your CAD drawings or concept sketches for instant engineer review and factory-direct pricing.
+          <p className="about-page-cta-sub">
+            Send your CAD files or concept dimensions for direct engineering review and factory pricing.
           </p>
-          <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn btn-pill-sage" onClick={onNavigateToContact}>
-              <span>Get in Touch with Our Team</span>
-              <span className="arrow-icon">➔</span>
+          <div className="about-page-cta-actions">
+            <button type="button" className="btn btn-pill-sage" onClick={onNavigateToContact}>
+              <span>Get in Touch</span>
+              <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
-            <button className="btn-pill-dark" onClick={onBackToHome}>
-              <span>Return to Home Overview</span>
+            <button type="button" className="btn-pill-dark" onClick={onBackToHome}>
+              <span>Return to Home</span>
             </button>
           </div>
         </div>
       </section>
-
     </div>
   );
 }
