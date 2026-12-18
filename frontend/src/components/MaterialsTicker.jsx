@@ -40,16 +40,6 @@ export default function MaterialsTicker({
                 Factory direct CNC cutting, routing, and surface engraving across architectural, commercial, and industrial sheet substrates.
               </p>
             </div>
-            {onNavigateToServices && (
-              <button
-                type="button"
-                className="btn btn-pill-sage section-cta-pill"
-                onClick={onNavigateToServices}
-              >
-                <span>Explore All Materials</span>
-                <span className="arrow-icon" aria-hidden="true">➔</span>
-              </button>
-            )}
           </div>
 
           <div className="materials-summary-grid">
@@ -79,6 +69,19 @@ export default function MaterialsTicker({
               </span>
             </article>
           </div>
+
+          {onNavigateToServices && (
+            <div className="materials-summary-footer">
+              <button
+                type="button"
+                className="btn btn-pill-sage section-cta-pill"
+                onClick={onNavigateToServices}
+              >
+                <span>Explore All Materials</span>
+                <span className="arrow-icon" aria-hidden="true">➔</span>
+              </button>
+            </div>
+          )}
         </div>
       </section>
     );

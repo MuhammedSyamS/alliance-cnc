@@ -2944,6 +2944,11 @@ i.text-crimson {
   line-height: 1.45;
 }
 
+.materials-summary-footer {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
 /* Homepage Compact Contact Summary */
 .quote-summary-section {
   background: #FFFFFF;
