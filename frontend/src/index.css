@@ -4484,7 +4484,7 @@ i.text-crimson {
   justify-content: center;
   align-items: center;
   margin-top: 0.5rem;
-  margin-bottom: 2.2rem;
+  margin-bottom: 0;
 }
 
 .client-view-all-btn {
@@ -4511,7 +4511,7 @@ i.text-crimson {
 }
 
 .marquee-outer-container.reverse-track {
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .marquee-track {
@@ -4681,7 +4681,7 @@ i.text-crimson {
 
   .client-marquee-bottom-actions {
     margin-top: 0.35rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0;
   }
 
   .marquee-outer-container {
@@ -4778,7 +4778,7 @@ i.text-crimson {
 
   .client-marquee-bottom-actions {
     margin-top: 0.2rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 0;
   }
 
   .marquee-outer-container {

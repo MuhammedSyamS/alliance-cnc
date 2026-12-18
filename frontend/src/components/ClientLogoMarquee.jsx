@@ -109,7 +109,7 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
         </div>
       </div>
 
-      {/* Action Button Under Scrolling Tracks & Proof Strip */}
+      {/* Action Button Under Scrolling Tracks */}
       <div className="container">
         <div className="client-marquee-bottom-actions">
           <button
@@ -120,22 +120,6 @@ export default function ClientLogoMarquee({ onNavigateToTestimonials }) {
             <span>Explore Client Stories</span>
             <span className="arrow-icon" aria-hidden="true">➔</span>
           </button>
-        </div>
-
-        {/* Bottom Proof Strip */}
-        <div className="client-proof-strip">
-          <div className="proof-item">
-            <i className="fa-solid fa-shield-halved text-crimson"></i>
-            <span>100% In-House Factory Direct Fabrication</span>
-          </div>
-          <div className="proof-item">
-            <i className="fa-solid fa-certificate text-crimson"></i>
-            <span>15+ Years Commercial Retail Architecture</span>
-          </div>
-          <div className="proof-item">
-            <i className="fa-solid fa-earth-americas text-crimson"></i>
-            <span>GCC & Pan-India Turnkey Deliveries</span>
-          </div>
         </div>
       </div>
 
