@@ -7,14 +7,14 @@ export default function About({ onNavigate, onNavigateToAbout }) {
   const facilityPhotos = [
     {
       id: 'alliance-office',
-      src: '/images/facility/alliance-office.webp',
+      src: '/images/facility/alliance-office-v3.webp',
       width: 1280,
-      height: 853,
+      height: 852,
       alt: 'Alliance CNC Office and Architectural Consultation Studio in Nedumangad, Trivandrum'
     },
     {
       id: 'alliance-building',
-      src: '/images/facility/alliance-building.webp',
+      src: '/images/facility/alliance-building-v3.webp',
       width: 1280,
       height: 720,
       alt: 'Alliance CNC Manufacturing Facility and Full Building Exterior in Nedumangad, Trivandrum'

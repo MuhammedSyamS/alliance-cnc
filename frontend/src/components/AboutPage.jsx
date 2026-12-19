@@ -71,8 +71,8 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
 
             <div className="about-page-hero-photo">
               <img
-                src="/images/facility/alliance-building.webp"
-                srcSet={getResponsiveSrcSet('/images/facility/alliance-building.webp')}
+                src="/images/facility/alliance-building-v3.webp"
+                srcSet={getResponsiveSrcSet('/images/facility/alliance-building-v3.webp')}
                 sizes="(max-width: 992px) 94vw, 560px"
                 width="1280"
                 height="720"
@@ -90,11 +90,11 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
           <div className="about-story-grid">
             <div className="about-page-office-photo">
               <img
-                src="/images/facility/alliance-office.webp"
-                srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
+                src="/images/facility/alliance-office-v3.webp"
+                srcSet={getResponsiveSrcSet('/images/facility/alliance-office-v3.webp')}
                 sizes="(max-width: 992px) 94vw, 540px"
                 width="1280"
-                height="853"
+                height="852"
                 loading="lazy"
                 decoding="async"
                 alt="Alliance Front Office and Architectural Consultation Studio in Nedumangad"
