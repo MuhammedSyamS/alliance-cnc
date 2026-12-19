@@ -7325,7 +7325,6 @@ textarea:focus-visible,
 }
 
 /* Offscreen Section Rendering Optimization (content-visibility) */
-.client-marquee-section,
 .home-machinery-section,
 .trust-pillars-section,
 .services-overview-section,
@@ -7934,9 +7933,13 @@ textarea:focus-visible,
     animation: none !important;
   }
 
-  .marquee-track,
   .minimal-hero-baseline {
     animation: none !important;
+  }
+
+  .marquee-scroll-left,
+  .marquee-scroll-right {
+    animation-duration: 54s !important;
   }
 
   .auto-carousel-shell,
