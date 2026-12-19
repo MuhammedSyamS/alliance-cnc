@@ -78,7 +78,7 @@ export default function About({ onNavigate, onNavigateToAbout }) {
                   className="facility-ed-btn-primary"
                   onClick={(e) => handleLink(e, 'contact')}
                 >
-                  <span>Request a Factory Quote</span>
+                  <span>Request Quote</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
                 <a

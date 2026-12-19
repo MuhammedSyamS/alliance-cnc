@@ -413,11 +413,11 @@ export default function PortfolioPage({ onBackToHome, onNavigateToContact }) {
           </p>
           <div className="about-page-cta-actions">
             <button type="button" className="btn btn-pill-sage" onClick={onNavigateToContact}>
-              <span>Start Your Project Consultation</span>
+              <span>Request Quote</span>
               <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
-            <button type="button" className="btn-pill-dark" onClick={onBackToHome}>
-              <span>Return to Home Overview</span>
+            <button type="button" className="btn btn-pill-dark" onClick={onBackToHome}>
+              <span>Return to Home</span>
             </button>
           </div>
         </div>

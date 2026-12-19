@@ -103,8 +103,8 @@ export default function AutoCarousel({
 
     const updateVisibility = () => {
       const rect = shell.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      const visible = rect.height > 0 && rect.bottom >= -120 && rect.top <= vh + 120;
+      const vh = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 800);
+      const visible = rect.height > 0 && rect.bottom >= -200 && rect.top <= vh + 200;
       setIsOffscreen(!visible);
       if (visible) {
         setHasEntered(true);
@@ -132,7 +132,7 @@ export default function AutoCarousel({
         () => {
           updateVisibility();
         },
-        { rootMargin: '120px 0px' }
+        { rootMargin: '200px 0px' }
       );
       io.observe(shell);
     }

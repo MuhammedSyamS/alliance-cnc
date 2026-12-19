@@ -275,7 +275,7 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
               <span>Get in Touch</span>
               <span className="arrow-icon" aria-hidden="true">➔</span>
             </button>
-            <button type="button" className="btn-pill-dark" onClick={onBackToHome}>
+            <button type="button" className="btn btn-pill-dark" onClick={onBackToHome}>
               <span>Return to Home</span>
             </button>
           </div>
