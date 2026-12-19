@@ -38,9 +38,6 @@ export default function About({ onNavigate, onNavigateToAbout }) {
             <span className="facility-ed-eyebrow">
               02 / OUR FACILITY &amp; CAPABILITIES &bull; NEDUMANGAD, TRIVANDRUM
             </span>
-            <span className="facility-ed-coords">
-              8.6083&deg; N, 76.9937&deg; E &bull; EST. 2009
-            </span>
           </div>
 
           <div className="facility-ed-grid">
