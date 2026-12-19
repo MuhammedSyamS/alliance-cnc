@@ -8,7 +8,8 @@ export default function AutoCarousel({
   ariaLabel = 'Showcase Carousel',
   className = '',
   itemClassName = '',
-  showArrows = true
+  showArrows = true,
+  respectReducedMotion = true
 }) {
   const isMobile = useIsMobile(767);
   const shellRef = useRef(null);
@@ -199,7 +200,7 @@ export default function AutoCarousel({
   // Automatic card-by-card right-to-left timer when visible, idle, and motion is allowed
   useEffect(() => {
     if (
-      prefersReducedMotion ||
+      (respectReducedMotion && prefersReducedMotion) ||
       isOffscreen ||
       isHovered ||
       isFocused ||
@@ -213,7 +214,7 @@ export default function AutoCarousel({
       stepBy(1);
     }, intervalMs);
     return () => window.clearInterval(id);
-  }, [prefersReducedMotion, isOffscreen, isHovered, isFocused, isDragging, isInteractionPaused, items.length, intervalMs, stepBy]);
+  }, [respectReducedMotion, prefersReducedMotion, isOffscreen, isHovered, isFocused, isDragging, isInteractionPaused, items.length, intervalMs, stepBy]);
 
   // Pointer & touch swipe handlers (one-by-one snap on release)
   const onPointerDown = (e) => {

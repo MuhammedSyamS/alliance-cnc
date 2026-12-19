@@ -7950,6 +7950,10 @@ textarea:focus-visible,
     transition: none !important;
   }
 
+  .about-facility-carousel .auto-carousel-mover.is-animated {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
   *, *::before, *::after {
     scroll-behavior: auto !important;
   }

@@ -38,8 +38,9 @@ export default function About({ onNavigateToAbout }) {
             <div className="about-editorial-figure">
               <AutoCarousel
                 items={facilityPhotos}
-                intervalMs={2600}
+                intervalMs={2200}
                 showArrows={false}
+                respectReducedMotion={false}
                 ariaLabel="Alliance Facility and Office Gallery"
                 className="about-facility-carousel"
                 itemClassName="carousel-slide-facility"
