@@ -98,22 +98,51 @@ export default function AutoCarousel({
 
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell || typeof IntersectionObserver === 'undefined') {
-      setIsOffscreen(false);
-      setHasEntered(true);
-      return undefined;
+    if (!shell) return undefined;
+
+    const updateVisibility = () => {
+      const rect = shell.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const visible = rect.height > 0 && rect.bottom >= -120 && rect.top <= vh + 120;
+      setIsOffscreen(!visible);
+      if (visible) {
+        setHasEntered(true);
+        measureStepWidth();
+      }
+    };
+
+    updateVisibility();
+
+    let rafId = 0;
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateVisibility();
+      });
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    let io;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        () => {
+          updateVisibility();
+        },
+        { rootMargin: '120px 0px' }
+      );
+      io.observe(shell);
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = Boolean(entries[0]?.isIntersecting);
-        setIsOffscreen(!visible);
-        if (visible) setHasEntered(true);
-      },
-      { rootMargin: '120px 0px' }
-    );
-    io.observe(shell);
-    return () => io.disconnect();
-  }, []);
+
+    return () => {
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (io) io.disconnect();
+    };
+  }, [measureStepWidth]);
 
   useEffect(() => {
     setStepIndex(0);

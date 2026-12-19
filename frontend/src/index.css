@@ -7247,6 +7247,33 @@ textarea:focus-visible,
   width: calc((100cqw - 2 * clamp(0.9rem, 1.8vw, 1.45rem)) / 3);
 }
 
+/* Full-frame circular photo carousel (About Facility Photos, dot-free & arrow-free) */
+.about-facility-carousel .auto-carousel-track {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(29, 31, 29, 0.08);
+}
+
+.about-facility-carousel .auto-carousel-mover {
+  gap: 0;
+}
+
+.about-facility-carousel .auto-carousel-slide,
+.about-facility-carousel .auto-carousel-slide.is-focused-slide {
+  opacity: 1;
+  transform: none;
+}
+
+.carousel-slide-facility {
+  width: 100cqw;
+}
+
+.about-facility-carousel .about-office-photo-wrap {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 @media (max-width: 1080px) {
   .carousel-slide-service,
   .carousel-slide-project,

@@ -6,6 +6,22 @@ import useIsMobile from '../utils/useIsMobile';
 
 export default function About({ onNavigateToAbout }) {
   const isMobile = useIsMobile(767);
+  const facilityPhotos = [
+    {
+      id: 'alliance-office',
+      src: '/images/facility/alliance-office.webp',
+      width: 1280,
+      height: 853,
+      alt: 'Alliance CNC Office and Architectural Consultation Studio in Nedumangad, Trivandrum'
+    },
+    {
+      id: 'alliance-building',
+      src: '/images/facility/alliance-building.webp',
+      width: 1280,
+      height: 720,
+      alt: 'Alliance CNC Manufacturing Facility and Full Building Exterior in Nedumangad, Trivandrum'
+    }
+  ];
   const values = [
     { id: 'quality', title: 'Quality', desc: 'Strict material integrity & laser edge precision' },
     { id: 'innovation', title: 'Innovation', desc: '3D CAD modeling & multi axis CNC machining' },
@@ -20,19 +36,30 @@ export default function About({ onNavigateToAbout }) {
         <div className="container about-layout-flow">
           <div className="about-editorial-grid">
             <div className="about-editorial-figure">
-              <div className="about-office-photo-wrap">
-                <img
-                  src="/images/facility/alliance-office.webp"
-                  srcSet={getResponsiveSrcSet('/images/facility/alliance-office.webp')}
-                  sizes="(max-width: 992px) 100vw, 580px"
-                  width="1280"
-                  height="853"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Alliance CNC Office and Architectural Consultation Studio in Nedumangad, Trivandrum"
-                  className="about-office-photo"
-                />
-              </div>
+              <AutoCarousel
+                items={facilityPhotos}
+                intervalMs={2600}
+                showArrows={false}
+                ariaLabel="Alliance Facility and Office Gallery"
+                className="about-facility-carousel"
+                itemClassName="carousel-slide-facility"
+                renderItem={(photo, _idx, meta) => (
+                  <div className="about-office-photo-wrap carousel-card-fill">
+                    <img
+                      src={photo.src}
+                      srcSet={getResponsiveSrcSet(photo.src)}
+                      sizes="(max-width: 992px) 100vw, 580px"
+                      width={photo.width}
+                      height={photo.height}
+                      loading={meta?.isClone ? 'lazy' : 'eager'}
+                      decoding="async"
+                      draggable="false"
+                      alt={meta?.isClone ? '' : photo.alt}
+                      className="about-office-photo"
+                    />
+                  </div>
+                )}
+              />
             </div>
 
             <div className="about-editorial-body">
