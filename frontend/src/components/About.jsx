@@ -36,7 +36,7 @@ export default function About({ onNavigate, onNavigateToAbout }) {
           {/* Architectural Top Rule & Metadata Strip */}
           <div className="facility-ed-topbar">
             <span className="facility-ed-eyebrow">
-              02 / OUR FACILITY &amp; CAPABILITIES &bull; NEDUMANGAD, TRIVANDRUM
+              NEDUMANGAD, TRIVANDRUM
             </span>
           </div>
 
@@ -44,7 +44,7 @@ export default function About({ onNavigate, onNavigateToAbout }) {
             {/* Editorial Copy, KPIs & CTAs */}
             <div className="facility-ed-content">
               <h2 className="facility-ed-title">
-                Industrial CNC Cutting &amp; Precision Fabrication.
+                Industrial CNC &amp; Fabrication
               </h2>
 
               <p className="facility-ed-desc">
