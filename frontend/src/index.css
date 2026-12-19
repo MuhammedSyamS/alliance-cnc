@@ -2234,7 +2234,7 @@ i.text-crimson {
   border-radius: 12px;
   overflow: hidden;
   background: #edf1ea;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   box-shadow: 0 14px 36px rgba(29, 31, 29, 0.08);
 }
 
@@ -2242,6 +2242,7 @@ i.text-crimson {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 48%;
   display: block;
 }
 
@@ -4033,7 +4034,7 @@ i.text-crimson {
 /* Standard Mobile Devices (<= 640px) */
 @media (max-width: 640px) {
   .about-office-photo-wrap {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
   }
 
   .services-cards-grid {
@@ -7325,7 +7326,6 @@ textarea:focus-visible,
 
 /* Offscreen Section Rendering Optimization (content-visibility) */
 .client-marquee-section,
-.about-precision-section,
 .home-machinery-section,
 .trust-pillars-section,
 .services-overview-section,
