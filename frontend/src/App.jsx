@@ -154,6 +154,7 @@ export default function App() {
           />
 
           <About
+            onNavigate={navigateTo}
             onOpenAboutDetails={() => setIsAboutModalOpen(true)}
             onNavigateToAbout={() => navigateTo('about')}
           />
