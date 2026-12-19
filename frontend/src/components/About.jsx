@@ -14,7 +14,7 @@ export default function About({ onNavigate, onNavigateToAbout }) {
     },
     {
       id: 'alliance-building',
-      src: '/images/facility/alliance-building-v3.webp',
+      src: '/images/facility/alliance-building-v4.webp',
       width: 1280,
       height: 720,
       alt: 'Alliance CNC Manufacturing Facility and Full Building Exterior in Nedumangad, Trivandrum'

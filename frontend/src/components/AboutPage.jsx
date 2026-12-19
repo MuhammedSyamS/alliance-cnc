@@ -71,8 +71,8 @@ export default function AboutPage({ onBackToHome, onNavigateToContact }) {
 
             <div className="about-page-hero-photo">
               <img
-                src="/images/facility/alliance-building-v3.webp"
-                srcSet={getResponsiveSrcSet('/images/facility/alliance-building-v3.webp')}
+                src="/images/facility/alliance-building-v4.webp"
+                srcSet={getResponsiveSrcSet('/images/facility/alliance-building-v4.webp')}
                 sizes="(max-width: 992px) 94vw, 560px"
                 width="1280"
                 height="720"
