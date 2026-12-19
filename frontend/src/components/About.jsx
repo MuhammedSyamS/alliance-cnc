@@ -30,93 +30,55 @@ export default function About({ onNavigate, onNavigateToAbout }) {
 
   return (
     <>
-      {/* Section 1: Full-Bleed Facility & Capabilities Showcase */}
-      <section className="about-precision-section facility-showcase-section" id="about-precision">
-        {/* Corner Registration Marks */}
-        <span className="facility-crosshair is-tl" aria-hidden="true"></span>
-        <span className="facility-crosshair is-tr" aria-hidden="true"></span>
-        <span className="facility-crosshair is-bl" aria-hidden="true"></span>
-        <span className="facility-crosshair is-br" aria-hidden="true"></span>
+      {/* Section 1: Architectural Facility & Capabilities Showcase */}
+      <section className="about-precision-section facility-editorial-section" id="about-precision">
+        <div className="container">
+          {/* Architectural Top Rule & Metadata Strip */}
+          <div className="facility-ed-topbar">
+            <span className="facility-ed-eyebrow">
+              02 / OUR FACILITY &amp; CAPABILITIES &bull; NEDUMANGAD, TRIVANDRUM
+            </span>
+            <span className="facility-ed-coords">
+              8.6083&deg; N, 76.9937&deg; E &bull; EST. 2009
+            </span>
+          </div>
 
-        <div className="container facility-showcase-inner">
-          {/* Top Bar: Coordinates Metadata + Architectural Copy */}
-          <div className="facility-showcase-top">
-            <div className="facility-meta-bar">
-              <span className="facility-meta-eyebrow">
-                02 / OUR FACILITY &amp; CAPABILITIES &bull; NEDUMANGAD, TRIVANDRUM
-              </span>
-              <span className="facility-meta-coords">
-                8.6083&deg; N, 76.9937&deg; E &bull; EST. 2009
-              </span>
-            </div>
-
-            <div className="facility-hero-copy">
-              <h2 className="facility-showcase-title">
-                Industrial CNC Cutting<br />&amp; Precision Fabrication.
+          <div className="facility-ed-grid">
+            {/* Editorial Copy, KPIs & CTAs */}
+            <div className="facility-ed-content">
+              <h2 className="facility-ed-title">
+                Industrial CNC Cutting &amp; Precision Fabrication.
               </h2>
-              <p className="facility-showcase-desc">
+
+              <p className="facility-ed-desc">
                 Multi axis cutting, fiber laser metal slicing, and precision engraving across wood, acrylic, ACP, metal, and mirror, plus glass engraving. Direct from our Trivandrum workshop.
               </p>
-            </div>
-          </div>
 
-          {/* Circular Dual-Photo Background / Mobile Media Stage (dot-free, arrow-free) */}
-          <div className="facility-showcase-media">
-            <AutoCarousel
-              items={facilityPhotos}
-              intervalMs={2600}
-              showArrows={false}
-              respectReducedMotion={false}
-              ariaLabel="Alliance Facility and Office Gallery"
-              className="about-facility-carousel facility-bg-carousel"
-              itemClassName="carousel-slide-facility"
-              renderItem={(photo, _idx, meta) => (
-                <div className="facility-bg-frame carousel-card-fill">
-                  <img
-                    src={photo.src}
-                    srcSet={getResponsiveSrcSet(photo.src)}
-                    sizes="100vw"
-                    width={photo.width}
-                    height={photo.height}
-                    loading={meta?.isClone ? 'lazy' : 'eager'}
-                    decoding="async"
-                    draggable="false"
-                    alt={meta?.isClone ? '' : photo.alt}
-                    className={`facility-bg-img ${photo.id === 'alliance-building' ? 'is-building' : 'is-office'}`}
-                  />
+              <div className="facility-ed-stats" aria-label="Facility track record">
+                <div className="facility-ed-stat">
+                  <span className="facility-ed-stat-val">15+ Years</span>
+                  <span className="facility-ed-stat-lbl">Experience</span>
                 </div>
-              )}
-            />
-            <div className="facility-showcase-scrim" aria-hidden="true"></div>
-          </div>
+                <div className="facility-ed-stat-sep" aria-hidden="true"></div>
+                <div className="facility-ed-stat">
+                  <span className="facility-ed-stat-val">100+ Projects</span>
+                  <span className="facility-ed-stat-lbl">Delivered</span>
+                </div>
+                <div className="facility-ed-stat-sep" aria-hidden="true"></div>
+                <div className="facility-ed-stat">
+                  <span className="facility-ed-stat-val">100% Direct</span>
+                  <span className="facility-ed-stat-lbl">Factory Direct</span>
+                </div>
+              </div>
 
-          {/* Bottom Frosted Dock: Stats + Materials + CTAs */}
-          <div className="facility-showcase-dock">
-            <div className="facility-dock-stats" aria-label="Facility track record">
-              <div className="facility-dock-stat">
-                <span className="facility-stat-val">15+ Years</span>
-                <span className="facility-stat-lbl">Experience</span>
-              </div>
-              <div className="facility-dock-divider" aria-hidden="true"></div>
-              <div className="facility-dock-stat">
-                <span className="facility-stat-val">100+ Projects</span>
-                <span className="facility-stat-lbl">Delivered</span>
-              </div>
-              <div className="facility-dock-divider" aria-hidden="true"></div>
-              <div className="facility-dock-stat">
-                <span className="facility-stat-val">100% Direct</span>
-                <span className="facility-stat-lbl">Factory Direct</span>
-              </div>
-            </div>
-
-            <div className="facility-dock-actions">
-              <span className="facility-dock-materials">
+              <div className="facility-ed-materials">
                 WOOD &bull; ACRYLIC &bull; ACP &bull; SHEET METAL &bull; METAL &bull; MIRROR &bull; GLASS
-              </span>
-              <div className="facility-dock-cta-row">
+              </div>
+
+              <div className="facility-ed-actions">
                 <a
                   href="#contact"
-                  className="facility-cta-solid"
+                  className="facility-ed-btn-primary"
                   onClick={(e) => handleLink(e, 'contact')}
                 >
                   <span>Request a Factory Quote</span>
@@ -124,11 +86,42 @@ export default function About({ onNavigate, onNavigateToAbout }) {
                 </a>
                 <a
                   href="#services"
-                  className="facility-cta-link"
+                  className="facility-ed-btn-secondary"
                   onClick={(e) => handleLink(e, 'services')}
                 >
                   View Capabilities
                 </a>
+              </div>
+            </div>
+
+            {/* Unobstructed 16:9 Circular Dual-Image Gallery Stage */}
+            <div className="facility-ed-media">
+              <div className="facility-ed-frame">
+                <AutoCarousel
+                  items={facilityPhotos}
+                  intervalMs={2600}
+                  showArrows={false}
+                  respectReducedMotion={false}
+                  ariaLabel="Alliance Facility and Office Gallery"
+                  className="about-facility-carousel facility-ed-carousel"
+                  itemClassName="carousel-slide-facility"
+                  renderItem={(photo, _idx, meta) => (
+                    <div className="facility-ed-photo-wrap carousel-card-fill">
+                      <img
+                        src={photo.src}
+                        srcSet={getResponsiveSrcSet(photo.src)}
+                        sizes="(max-width: 1023px) 94vw, 720px"
+                        width={photo.width}
+                        height={photo.height}
+                        loading={meta?.isClone ? 'lazy' : 'eager'}
+                        decoding="async"
+                        draggable="false"
+                        alt={meta?.isClone ? '' : photo.alt}
+                        className={`facility-ed-img ${photo.id === 'alliance-building' ? 'is-building' : 'is-office'}`}
+                      />
+                    </div>
+                  )}
+                />
               </div>
             </div>
           </div>
